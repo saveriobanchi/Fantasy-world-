@@ -1,0 +1,38 @@
+{
+  "name": "eskar-codex",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ESKAR — The Gilded Wound. A living codex and game of an original fantasy world.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run validate && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "validate": "tsx scripts/validate.ts",
+    "typecheck": "tsc --noEmit",
+    "artifact": "npm run validate && ESKAR_CDN=1 vite build --outDir dist-artifact --emptyOutDir && node scripts/artifact.mjs",
+    "new": "tsx scripts/new-entry.ts"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/markdown-it": "14.1.2",
+    "@types/markdown-it-container": "^4.0.1",
+    "@types/node": "22.15.3",
+    "@types/react": "18.3.20",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.4.1",
+    "gray-matter": "4.0.3",
+    "js-yaml": "4.1.0",
+    "markdown-it": "14.1.0",
+    "markdown-it-container": "4.0.0",
+    "rollup-plugin-external-globals": "0.13.0",
+    "tsx": "4.19.4",
+    "typescript": "5.8.3",
+    "vite": "6.3.5",
+    "zod": "3.24.4"
+  }
+}

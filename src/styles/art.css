@@ -1,0 +1,216 @@
+/* ESKAR · generative art: cracks, the vessel, sigils, the map */
+
+.crack-rule {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.crack-rule.is-drawing path {
+  stroke-dasharray: calc(var(--len) * 1px) calc(var(--len) * 1px);
+  stroke-dashoffset: calc(var(--len) * 1px);
+  animation: crack-draw 1400ms var(--delay, 0ms) var(--ease-out) forwards;
+}
+
+@keyframes crack-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* vessel */
+.vessel .vessel__crack {
+  stroke-dasharray: calc(var(--len) * 1px) calc(var(--len) * 1px);
+  stroke-dashoffset: 0;
+}
+
+.vessel.is-gilding .vessel__crack {
+  stroke-dashoffset: calc(var(--len) * 1px);
+  animation: crack-draw 1800ms var(--delay, 0ms) var(--ease-out) forwards;
+}
+
+.vessel__shard {
+  animation: shard-float 7s var(--ease-in-out) infinite alternate;
+  transform-origin: 520px 300px;
+}
+
+@keyframes shard-float {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(4px, -10px) rotate(2deg);
+  }
+}
+
+.vessel__pool {
+  animation: pool-breathe 5.5s var(--ease-in-out) infinite alternate;
+  transform-origin: 320px 260px;
+}
+
+@keyframes pool-breathe {
+  from {
+    opacity: 0.92;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.vessel__glint {
+  animation: glint 9s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes glint {
+  from {
+    transform: translateX(-30px);
+    opacity: 0.25;
+  }
+  to {
+    transform: translateX(60px);
+    opacity: 0.5;
+  }
+}
+
+.vessel__embers circle {
+  opacity: 0;
+  animation-name: ember;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes ember {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift, 0px), -230px);
+  }
+}
+
+.vessel__break {
+  opacity: 0.95;
+}
+
+/* sigils */
+.sigil {
+  display: block;
+  flex: none;
+}
+
+/* the Crazing */
+.crazing {
+  display: inline-block;
+  overflow: visible;
+  flex: none;
+}
+
+/* world map */
+.worldmap {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--ground);
+}
+
+.map-label {
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.32em;
+  fill: var(--ink-2);
+  paint-order: stroke;
+  stroke: var(--ground-3);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.map-label--gash {
+  fill: #fff4cf;
+  stroke: rgba(80, 50, 8, 0.6);
+  font-size: 13px;
+  letter-spacing: 0.5em;
+}
+
+.map-label--pale {
+  fill: var(--ink-2);
+  stroke: var(--pale);
+  stroke-width: 0;
+  font-size: 18px;
+  letter-spacing: 0.6em;
+  opacity: 0.8;
+}
+
+.map-note {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 12px;
+  fill: var(--ink-3);
+}
+
+.map-city {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14px;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--ground-3);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.map-dot {
+  fill: var(--gold);
+  stroke: var(--ground);
+  stroke-width: 1.5;
+}
+
+.map-place {
+  cursor: pointer;
+  outline: none;
+}
+
+.map-place:hover .map-label,
+.map-place:focus-visible .map-label,
+.map-place.is-active .map-label {
+  fill: var(--gold-ink);
+}
+
+.map-place:hover .map-city,
+.map-place:focus-visible .map-city,
+.map-place.is-active .map-city {
+  fill: var(--gold-ink);
+}
+
+.map-place:focus-visible circle:first-child {
+  stroke: var(--gold-hi);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+
+.map-place.is-active .map-dot {
+  fill: var(--gold-hi);
+  filter: drop-shadow(0 0 6px var(--gold-glow));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vessel.is-gilding .vessel__crack,
+  .crack-rule.is-drawing path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .vessel__shard,
+  .vessel__pool,
+  .vessel__glint,
+  .vessel__embers circle,
+  .boot svg {
+    animation: none;
+  }
+  .vessel__embers {
+    display: none;
+  }
+}

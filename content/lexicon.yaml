@@ -1,0 +1,391 @@
+# Lexicon of Eskar — glossary terms shown on the Lexicon page.
+# Fields: term, def, see (registry slug, optional), lang (optional), pron (optional)
+
+- term: Amber-eater
+  def: "One addicted to gold-dust, ground weepstone. Their teeth turn gold before the rest of them does."
+  see: weepstone
+
+- term: Ash
+  def: "Old Tongue root meaning grey, end or silence. As a prefix it negates: ashora, goldless; Ashsel, the Pale."
+  see: languages-and-the-crazing
+  lang: Old Tongue
+
+- term: Ashsteel
+  def: "Steel quenched in the differenceless ash of the Cicatrix. It cuts workings apart and dulls Laws. Only the Hollowborn can carry it without pain."
+  see: ashsteel
+
+- term: Ashveil
+  def: "A small personal field of stillness that dulls a Law where it touches the wearer; the standard defence against a Gilding."
+  see: ashveil
+
+- term: Awakening
+  def: "The First Crack: the moment a person's vessel cracks and they become able to work ichor. Comes to about one person in thirty."
+  see: awakening
+
+- term: BM
+  def: "Before Mending. Years counted backward from the founding of the Mended Throne. The Cracking fell in 3 BM."
+  see: reckoning-of-years
+
+- term: Blanched
+  def: "A person taken by the Pale: calm, mute, colourless, nameless, walking north."
+  see: the-blanched
+
+- term: Calamity
+  def: "The grade beyond Seventh Fire for creatures; adopted by the Collegium in 903 MC, after the Night of the Well."
+  see: grades-and-firings
+
+- term: Cauterist
+  def: "An inquisitor of the Church of the Golden Wound, hunting unlicensed gilders, Covenant-holders and Menders with ashsteel."
+  see: the-cauterists
+
+- term: Cicatrix
+  def: "The scholars' name for the Pale: the scar where the crust of the world has healed and all difference has died."
+  see: the-cicatrix
+
+- term: Closing breath
+  def: "The one to five breaths while a Gilding gathers, during which it can still be escaped by running."
+  see: gilding
+
+- term: Concord
+  def: "A working that blends two aspects from different Veins into a compound element, such as Storm or Blood."
+  see: the-grammar-of-ichor
+
+- term: Cone degree
+  def: "The Kilnborn unit of heat used to grade gilders; a Third Fire slumps the 900° witness cone."
+  see: grades-and-firings
+  lang: Kilnborn
+
+- term: Cooling
+  def: "The hours or days after a Gilding when the gilder's Mark burns and their Sigil will not answer."
+  see: gilding
+
+- term: Covenant
+  def: "A Stitch sworn with something that is not mortal, a Sunken or a Firstborn, in exchange for a hold."
+  see: stitches
+
+- term: Craze
+  def: "A blow and a flare of ichor landing in the same sliver of a heartbeat: gold cracks hang in the air and the strike lands two and a half times as hard."
+  see: the-craze
+
+- term: Crazing, the
+  def: "The script of the Old Tongue: single-stroke glyphs of straight lines drawn on a grid of nine points, like cracks in glaze."
+  see: languages-and-the-crazing
+
+- term: Crown
+  def: "The gold coin of Aurel, set with a chip of weepstone, which is why a crown is worth a crown."
+  see: weepstone
+
+- term: Delver
+  def: "A member of the Delvers' Compact, who explore and salvage the Gash."
+  see: the-delvers-compact
+
+- term: Depth
+  def: "How much ichor a vessel holds. Tested with the long lamp and recorded in sand-glasses."
+  see: ichor
+
+- term: Drift, the
+  def: "The shards of land that float above the Gash, held aloft by raw Heft."
+  see: the-open-vein
+
+- term: Equinox Night
+  def: "Twice-yearly Aureline festival: a cup of warm water and a cup of snow set on one sill a hand's breadth apart, for Ashkar and Nivelle."
+  see: ashkar-and-nivelle
+
+- term: Eskar
+  def: "The world. In the Old Tongue, es-kar: 'over the burn', the crust that formed over the wound."
+  see: cosmology
+  lang: Old Tongue
+  pron: ESS-kar
+
+- term: Firing
+  def: "A grade of power, named for a kiln temperature, from First Fire to Seventh Fire."
+  see: grades-and-firings
+
+- term: Flare
+  def: "A surge of ichor caused by strong emotion widening the inner wound. Powerful, coarse and hard to aim."
+  see: ichor
+
+- term: Flow
+  def: "How fast a vessel can draw and spend ichor. Tested with the ringing bowl."
+  see: ichor
+
+- term: Gash, the
+  def: "The Open Vein: the 1,100-mile chasm torn across Eskar by the Cracking, glowing with veinlight."
+  see: the-open-vein
+
+- term: Gilded
+  def: "The highest grade: a gilder who can Gild. Past the cone; every witness cone melts."
+  see: grades-and-firings
+
+- term: Gilder
+  def: "One who works ichor. Formally a Gilded Artisan; less formally, a goldblood or a bleeder."
+  see: the-grammar-of-ichor
+
+- term: Gilding
+  def: "The apex of the Art: filling a bounded space with one's own gold so that one's Sigil's Law becomes absolute within it."
+  see: gilding
+
+- term: Gilt Garden
+  def: "A field in the Riven Fields where forty-one gilders of the War of Seven Crowns stand in weepstone, exactly as they spilled."
+  see: the-war-of-seven-crowns
+
+- term: Gold-death
+  def: "The third fate of a spilled gilder: the body hardens into weepstone where it stands."
+  see: ichor
+
+- term: Goldmending
+  def: "The Kilnborn art of repairing broken things with gold, so the break becomes part of the thing."
+  see: goldmending
+
+- term: Goldstorm
+  def: "A cloud of loose ichor spilling from the Gash, making every difference it touches more extreme; it breeds Rawlings."
+  see: the-pale-and-the-raw
+
+- term: Grain
+  def: "How finely a gilder can shape ichor. Tested with the needle: an unbroken line etched along a single hair."
+  see: ichor
+
+- term: Grey ache
+  def: "The deadening pain felt by anyone with ichor who holds ashsteel."
+  see: ashsteel
+
+- term: Grey Cough
+  def: "Pale-sickness. The illness of King Aldemar IV since 1311 MC."
+  see: the-grey-cough
+
+- term: Greying
+  def: "A small patch of the Pale far from the north: a cellar with no echo, a field of white flowers."
+  see: the-pale-and-the-raw
+
+- term: Grip
+  def: "A gilder's natural Hand, the way their ichor most wants to move."
+  see: the-grammar-of-ichor
+
+- term: Grudge
+  def: "A creature woken from ichor leaked by long grief or hatred and pooled in one place."
+  see: grudge
+
+- term: Hand
+  def: "How ichor is expressed: Kindle, Loose, Bend, Forge, Ward or Etch. The verb of a working."
+  see: the-grammar-of-ichor
+
+- term: Hessari
+  def: "The Kilnborn's name for themselves and for their ringing, tonal tongue."
+  see: kilnborn
+  lang: Kilnborn
+  pron: heh-SAH-ree
+
+- term: Hold
+  def: "What a Covenant's other party takes in return: a name, a memory, a part of the body, or a door into the self. Every hold is a door."
+  see: stitches
+
+- term: Hollowborn
+  def: "One born with no ichor at all, about one birth in ten thousand. Unsensed, hard to grip, immune to Blanching."
+  see: hollowborn
+
+- term: Husher
+  def: "A tall, faceless Blanched that hums a silence able to snuff lanterns."
+  see: husher
+
+- term: Ichor
+  def: "Difference made substance: the gold that spilled from the First Cut and still runs beneath and through the world."
+  see: ichor
+
+- term: Ichor-burn
+  def: "The first stage of overdraw: gold veins glowing beneath the skin, fever, tremor, a taste of hot metal."
+  see: ichor
+
+- term: Issanë
+  def: "Old Tongue pair-word made of 'self' and 'other': the Eighth Day, and two people in love."
+  see: vein-of-self
+  lang: Old Tongue
+  pron: ISS-a-nuh
+
+- term: Kai
+  def: "Old Tongue root: break, broken, a break, to cut."
+  see: languages-and-the-crazing
+  lang: Old Tongue
+  pron: KYE
+
+- term: Kai, ora
+  def: "'Broken, golden.' Motto over every Kilnborn forge door."
+  see: kilnborn
+  lang: Old Tongue
+
+- term: Kaishen
+  def: "Old Tongue for the cutting knife: the Knife that made the First Cut."
+  see: the-knife-and-the-thread
+  lang: Old Tongue
+  pron: KYE-shen
+
+- term: Kiln
+  def: "The Kilnborn unit of years: one firing of the Great Kiln, every seven years."
+  see: reckoning-of-years
+  lang: Kilnborn
+
+- term: Kiln-heat
+  def: "The heightened state after a Craze, in which perception sharpens and the next Craze comes more easily."
+  see: the-craze
+
+- term: Lanternfast
+  def: "First day of Lanternmonth, when every Aureline household lights a lamp for the northern line and the Lantern Count is read in Tessara."
+  see: the-lantern-count
+
+- term: Law
+  def: "The rule reality obeys inside a Sigil. First of the three lines in the Register of Sigils."
+  see: sigils-and-laws
+
+- term: Ledges
+  def: "The seven descending shelves of the Gash mapped by the Delvers. Below the Seventh lies the Underflow."
+  see: the-open-vein
+
+- term: Limit
+  def: "What a Sigil's Law cannot do. Second of the three lines."
+  see: sigils-and-laws
+
+- term: Litany
+  def: "A full chanted incantation naming a working; strengthens it further than a spoken name."
+  see: the-naming
+
+- term: Mark
+  def: "The golden kintsugi-like line that appears on the skin at Awakening and encodes a gilder's Sigil."
+  see: awakening
+
+- term: MC
+  def: "The Mended Count: years since the founding of the Mended Throne. The present year is 1312 MC."
+  see: reckoning-of-years
+
+- term: Mender
+  def: "A follower of the Order of the Still Hand, who believe the wound should close."
+  see: the-order-of-the-still-hand
+
+- term: Ora
+  def: "Old Tongue root: gold, light."
+  see: languages-and-the-crazing
+  lang: Old Tongue
+  pron: OR-a
+
+- term: Ora en kai
+  def: "'Gold is in the break.' Motto of the Church of the Golden Wound."
+  see: the-church-of-the-golden-wound
+  lang: Old Tongue
+
+- term: Oraven
+  def: "Old Tongue for ichor: ora-ven, gold-blood."
+  see: ichor
+  lang: Old Tongue
+  pron: OR-a-ven
+
+- term: Paradox
+  def: "Mastery of both poles of one Vein at once. There are ten; the tenth caused the Cracking."
+  see: the-grammar-of-ichor
+
+- term: Price
+  def: "What a Sigil costs its gilder beyond ichor. Third of the three lines, and the one gilders will not say."
+  see: sigils-and-laws
+
+- term: Rawling
+  def: "A living thing twisted by a goldstorm or by spilling: more of everything it was, and rarely sane."
+  see: rawling
+
+- term: Seam-count
+  def: "The number of times a Kilnborn has been goldmended, carried in their name as an honour: Oru Seven-Seams."
+  see: kilnborn
+  lang: Kilnborn
+
+- term: Sel
+  def: "The Whole: the perfect sameness that existed before the First Cut. Old Tongue for whole, unbroken, still."
+  see: cosmology
+  lang: Old Tongue
+  pron: SELL
+
+- term: Shenvael
+  def: "Knife-vein. The forbidden true name of the Nameless House, the Gilt Emperors."
+  see: the-nameless-house
+  lang: Old Tongue
+  pron: SHEN-vale
+
+- term: Sherd-spirit
+  def: "In Tsugane belief, the spirit that lives in every broken object. A mended bowl is given a name of its own."
+  see: the-tsugane-isles
+  lang: Tsugane
+
+- term: Sigil
+  def: "A gilder's innate technique, written in the shape of their Mark, recorded as Law, Limit and Price."
+  see: sigils-and-laws
+
+- term: Spilling
+  def: "The catastrophic cracking of an overdrawn vessel; ichor pours out through the Mark, the eyes and the mouth."
+  see: ichor
+
+- term: Stitch
+  def: "A voluntary restriction that narrows the flow of ichor and so raises its pressure. A stitched wound bleeds harder through the gap."
+  see: stitches
+
+- term: Sunken
+  def: "Vast, hungry entities born in the Underflow, who cannot rise unaided and offer Covenants."
+  see: the-sunken
+
+- term: Tempering, the
+  def: "The old Gilt House practice of frightening or starving an unmarked child to force an Awakening. Forbidden by the Collegium in 1140 MC."
+  see: awakening
+
+- term: Ulvael
+  def: "'The deep vein': the Underflow, the sea of liquid ichor beneath the crust."
+  see: the-underflow
+  lang: Old Tongue
+  pron: OOL-vale
+
+- term: Unmarked
+  def: "Those who never Awaken: twenty-nine people in thirty, and the lesser half of Aurel in law and custom."
+  see: awakening
+
+- term: Unmended Days
+  def: "Five days at the turn of the Aureline year that belong to no month; no contracts, no weddings, no debts."
+  see: reckoning-of-years
+
+- term: Unravelling
+  def: "What follows a broken Stitch, in three degrees: the fray, the tear and the unmaking."
+  see: stitches
+
+- term: Veinlight
+  def: "The gold glow that rises from the Gash, and faintly from old imperial roads, after dark."
+  see: the-open-vein
+
+- term: Veinlines
+  def: "New branches that grow from a gilder's Mark as they mature in the Art; counted at every examination."
+  see: awakening
+
+- term: Vessel
+  def: "A person's inner reservoir of ichor, measured in depth, flow and grain."
+  see: ichor
+
+- term: Weepstone
+  def: "Ichor slowly cooled underground into amber-gold crystal: lantern fuel, Etching ink, coin, and drug."
+  see: weepstone
+
+- term: White Seam
+  def: "The heart of the Cicatrix, where the Blanched lie down and become ground."
+  see: the-cicatrix
+
+- term: Windscript
+  def: "Kharrani writing set on the wind itself by Tempest-gilders."
+  see: windscript
+  lang: Kharrani
+
+- term: Witness cone
+  def: "A slender cone of graded clay that slumps at a known heat; rings of them grade gilders at Collegium examinations."
+  see: grades-and-firings
+
+- term: Working
+  def: "A single spell: an aspect spoken through a Hand, with any clauses and Stitches."
+  see: the-grammar-of-ichor
+
+- term: Year of Glass
+  def: "The Sunscar reckoning, counted from the Cracking. 1312 MC is the 1,315th Year of Glass."
+  see: reckoning-of-years
+
+- term: Year of Paper
+  def: "The Tsugane reckoning, counted from the founding of the Paper Court. 1312 MC is the 1,162nd Year of Paper."
+  see: reckoning-of-years
+  lang: Tsugane

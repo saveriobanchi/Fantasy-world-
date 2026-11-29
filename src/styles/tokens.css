@@ -1,0 +1,155 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   ESKAR · design tokens
+   Concept: a scholar's lacquered codex of a broken world. Every page is a
+   shard; the gold runs in the cracks. Dark = urushi lacquer, light = washi.
+   Layout: a lacquered spine on the left, a reading column with a ledger beside it.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  color-scheme: dark;
+
+  /* grounds — urushi lacquer, warm brown-black */
+  --ground: #0e0b09;
+  --ground-2: #15110d;
+  --ground-3: #1d1712;
+  --ground-4: #271f18;
+  --ground-sheen: #2f2419;
+
+  /* ink — washi on lacquer */
+  --ink: #efe6d4;
+  --ink-2: #c4b8a2;
+  --ink-3: #958a78;
+
+  /* rules */
+  --rule: #33291f;
+  --rule-2: #4d3f2e;
+
+  /* gold leaf */
+  --gold: #e2ae48;
+  --gold-hi: #ffd98a;
+  --gold-lo: #8e6a22;
+  --gold-ink: #e9b954;
+  --gold-glow: rgba(255, 196, 92, 0.35);
+
+  /* seal vermilion, pale ash */
+  --seal: #d8452f;
+  --seal-ink: #f06a52;
+  --pale: #c9d0d2;
+
+  /* how strongly aspect pigments show as text/lines (dark shows them pure) */
+  --asp-mix: 100%;
+
+  --shadow: 0 1px 0 rgba(255, 220, 160, 0.04), 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+  --grain-opacity: 0.07;
+
+  /* type */
+  --font-display: 'Castoro Titling', 'Castoro', 'Iowan Old Style', Georgia, serif;
+  --font-serif: 'Castoro', 'Iowan Old Style', Georgia, serif;
+  --font-text: 'Literata', 'Iowan Old Style', Georgia, serif;
+  --font-brush: 'Yuji Syuku', 'Castoro', Georgia, serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* scale (1.25 minor third, big jump to display) */
+  --t-xs: 0.875rem;
+  --t-sm: 0.9375rem;
+  --t-md: 1.0625rem;
+  --t-lg: 1.3125rem;
+  --t-xl: 1.75rem;
+  --t-2xl: clamp(2rem, 3.4vw, 2.75rem);
+  --t-3xl: clamp(2.6rem, 6vw, 5rem);
+  --t-hero: clamp(4.2rem, 15vw, 13.5rem);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --space-9: 112px;
+
+  --radius: 2px;
+  --spine: 248px;
+  --measure: 68ch;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    color-scheme: light;
+    --ground: #f1e9da;
+    --ground-2: #e9dfcc;
+    --ground-3: #e0d4bd;
+    --ground-4: #d4c6ab;
+    --ground-sheen: #f8f2e6;
+    --ink: #1b1511;
+    --ink-2: #463b30;
+    --ink-3: #66594b;
+    --rule: #d3c4a8;
+    --rule-2: #b9a785;
+    --gold: #a8781c;
+    --gold-hi: #d29a33;
+    --gold-lo: #6e4e10;
+    --gold-ink: #85600f;
+    --gold-glow: rgba(190, 130, 30, 0.22);
+    --seal: #b4321f;
+    --seal-ink: #a92c1a;
+    --pale: #6c787d;
+    --asp-mix: 58%;
+    --shadow: 0 1px 0 rgba(255, 255, 255, 0.6), 0 16px 32px -20px rgba(60, 40, 10, 0.35);
+    --grain-opacity: 0.1;
+  }
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --ground: #f1e9da;
+  --ground-2: #e9dfcc;
+  --ground-3: #e0d4bd;
+  --ground-4: #d4c6ab;
+  --ground-sheen: #f8f2e6;
+  --ink: #1b1511;
+  --ink-2: #463b30;
+  --ink-3: #66594b;
+  --rule: #d3c4a8;
+  --rule-2: #b9a785;
+  --gold: #a8781c;
+  --gold-hi: #d29a33;
+  --gold-lo: #6e4e10;
+  --gold-ink: #85600f;
+  --gold-glow: rgba(190, 130, 30, 0.22);
+  --seal: #b4321f;
+  --seal-ink: #a92c1a;
+  --pale: #6c787d;
+  --asp-mix: 58%;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.6), 0 16px 32px -20px rgba(60, 40, 10, 0.35);
+  --grain-opacity: 0.1;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #0e0b09;
+  --ground-2: #15110d;
+  --ground-3: #1d1712;
+  --ground-4: #271f18;
+  --ground-sheen: #2f2419;
+  --ink: #efe6d4;
+  --ink-2: #c4b8a2;
+  --ink-3: #958a78;
+  --rule: #33291f;
+  --rule-2: #4d3f2e;
+  --gold: #e2ae48;
+  --gold-hi: #ffd98a;
+  --gold-lo: #8e6a22;
+  --gold-ink: #e9b954;
+  --gold-glow: rgba(255, 196, 92, 0.35);
+  --seal: #d8452f;
+  --seal-ink: #f06a52;
+  --pale: #c9d0d2;
+  --asp-mix: 100%;
+  --shadow: 0 1px 0 rgba(255, 220, 160, 0.04), 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+  --grain-opacity: 0.07;
+}
