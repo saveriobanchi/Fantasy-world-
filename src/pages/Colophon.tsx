@@ -71,10 +71,8 @@ export function Colophon() {
   return (
     <div className="colophon">
       <PageHero page="colophon">
-        <p className="eyebrow">
-          <b>Colophon</b> · how this codex is made
-        </p>
-        <h1 className="page-head__title display">Of the making of this book</h1>
+        <p className="eyebrow">The last leaf · how this codex was made</p>
+        <h1 className="page-head__title display">Colophon</h1>
         <p className="page-head__lede">
           The Vey Codex is a living document. Every entry is a small text file; every link between entries is checked before the book is bound;
           every sigil, crack and map is drawn by rule from the entry it belongs to, so a new entry arrives already illustrated.
@@ -100,8 +98,8 @@ export function Colophon() {
           <h2 className="section-title display">Two voices</h2>
           <p className="colo-text">
             The body of every entry is written by <a className="xref" href={entryHash('characters', 'mehren-vey')}>Mehren Vey</a>, Archivist, in the year
-            1312 MC: learned, careful, sometimes wrong. In the margins writes someone who is never wrong and does not always tell. Their notes are set in
-            italic beside a small gold ring.
+            1312 MC: learned, careful, sometimes wrong. In the margins writes someone who is never wrong and does not always tell. Their notes are in
+            pencil, in a hand that is not Mehren&apos;s.
           </p>
         </div>
         <div>
@@ -126,15 +124,15 @@ export function Colophon() {
         <div>
           <h2 className="section-title display">The type</h2>
           <div className="colo-type">
-            <p className="display" style={{ fontSize: '2.2rem' }}>Castoro Titling</p>
-            <p className="mono muted">Inscriptions, titles, numerals</p>
-            <p className="epithet" style={{ fontSize: '1.6rem' }}>Castoro Italic</p>
-            <p className="mono muted">Epithets and the Witness</p>
-            <p style={{ fontSize: '1.2rem' }}>Literata, for reading at length</p>
-            <p className="mono muted">Body text</p>
-            <p className="brush" style={{ fontSize: '1.5rem', color: 'var(--gold-ink)' }}>Yuji Syuku, for chants</p>
-            <p className="mono muted">Incantations</p>
-            <p className="mono">DM Mono · ledgers, folios, figures</p>
+            <p className="display" style={{ fontSize: '2.4rem', fontStyle: 'italic' }}>IM Fell English</p>
+            <p className="mono muted">Titles and display: the Fell types, cut in the 1670s and given to Oxford by Bishop John Fell, digitised by Igino Marini. The ink spreads unevenly, as it does on a hand press.</p>
+            <p className="sc" style={{ fontSize: '1.5rem' }}>IM Fell English SC</p>
+            <p className="mono muted">Running heads, labels and the rubric.</p>
+            <p style={{ fontSize: '1.25rem' }}>Alegreya, for reading at length</p>
+            <p className="mono muted">Body text, set justified with indented paragraphs.</p>
+            <p className="hand" style={{ fontSize: '1.3rem' }}>Klee One, for the Witness</p>
+            <p className="mono muted">The pencil in the margin.</p>
+            <p className="mono">Alegreya Sans · figures, folios and the controls of the instruments</p>
           </div>
         </div>
         <div>

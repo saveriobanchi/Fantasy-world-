@@ -1,0 +1,774 @@
+/* ── ornaments: Victorian vectors used as masks, inked in the book's colours ─ */
+.orn {
+  display: inline-block;
+  flex: none;
+  background: var(--ink);
+  -webkit-mask: var(--orn) center / contain no-repeat;
+  mask: var(--orn) center / contain no-repeat;
+}
+
+.orn--ink {
+  background: var(--ink);
+}
+
+.orn--seal {
+  background: var(--rubric);
+}
+
+.orn--gold {
+  background: var(--seam);
+}
+
+.orn--world {
+  background: var(--cloth-ink);
+}
+
+.orn--pale {
+  background: var(--ink-3);
+}
+
+/* ── the head of an instrument: a plate number beside the title ──────── */
+.phead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 32px;
+  padding: clamp(36px, 5vw, 64px) clamp(20px, 5vw, 80px) 26px;
+  border-bottom: 3px double var(--ink);
+}
+
+.phead__text {
+  display: grid;
+  gap: 12px;
+  max-width: 980px;
+}
+
+.page-head__title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(3rem, 7vw, 6.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
+
+.page-head__lede {
+  max-width: 54ch;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  line-height: 1.42;
+  color: var(--ink-2);
+}
+
+.phead .eyebrow {
+  font-size: 1.08rem;
+}
+
+.phead .chip-row,
+.phead .index__start {
+  margin-top: 8px;
+}
+
+.phead__mark {
+  display: grid;
+  justify-items: center;
+  line-height: 1;
+  color: var(--rubric);
+  padding: 0 8px 6px;
+}
+
+.phead__mark .sc {
+  font-size: 1.05rem;
+  letter-spacing: 0.2em;
+}
+
+.phead__num {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 10vw, 9rem);
+  line-height: 0.85;
+}
+
+.phead + .crack-rule {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .phead {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 30px 16px 20px;
+  }
+  .phead__mark {
+    display: none;
+  }
+}
+
+/* ── contents page and the general index ─────────────────────────────── */
+.howto {
+  position: sticky;
+  top: calc(var(--head) + 40px);
+  display: grid;
+  gap: 18px;
+  max-width: 520px;
+}
+
+.howto__title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(3.4rem, 7vw, 6.4rem);
+  line-height: 0.9;
+}
+
+.howto__lede {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.howto__steps {
+  margin: 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: 10px;
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+.howto__steps li::marker {
+  font-family: var(--font-sc);
+  color: var(--rubric);
+}
+
+.howto__steps .sc {
+  color: var(--rubric);
+}
+
+.howto__steps a {
+  text-decoration: underline dotted;
+  text-decoration-color: var(--rubric);
+  text-underline-offset: 4px;
+}
+
+.howto__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.genindex {
+  padding: clamp(44px, 6vw, 88px) clamp(20px, 5vw, 80px) 80px;
+}
+
+.genindex__title {
+  font-size: 2rem;
+  letter-spacing: 0.14em;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.genindex__title::after {
+  content: '';
+  display: block;
+  width: 140px;
+  height: 4px;
+  margin: 12px auto 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 0.75px solid var(--ink);
+}
+
+.genindex__cols {
+  columns: 4 220px;
+  column-gap: 36px;
+  column-rule: 1px solid var(--rule);
+}
+
+.genindex__group {
+  break-inside: avoid-column;
+  margin-bottom: 26px;
+}
+
+.genindex__head {
+  margin-bottom: 6px;
+  font-family: var(--font-sc);
+  font-size: 1.12rem;
+  break-after: avoid;
+}
+
+.genindex__head a {
+  text-decoration: none;
+}
+
+.genindex__num {
+  color: var(--cloth-ink);
+}
+
+.genindex__entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.genindex__entries a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 30px;
+  padding: 2px 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  text-decoration: none;
+  break-inside: avoid;
+}
+
+.genindex__entries a:hover {
+  color: var(--rubric);
+}
+
+.genindex__f {
+  font-size: 0.85rem;
+  color: var(--ink-3);
+}
+
+.genindex__entries .is-read .genindex__t::after {
+  content: ' ✓';
+  font-family: var(--font-ui);
+  font-size: 0.8em;
+  color: var(--ink-3);
+}
+
+@media (max-width: 900px) {
+  .howto {
+    position: static;
+  }
+}
+
+/* ── the instruments' pages share one margin ─────────────────────────── */
+.grimoire,
+.forge,
+.atlas,
+.chronicle,
+.lexicon,
+.web,
+.colophon {
+  --pad: clamp(18px, 5vw, 80px);
+  padding: 0 var(--pad) 88px;
+}
+
+.grimoire > .phead,
+.forge > .phead,
+.atlas > .phead,
+.chronicle > .phead,
+.lexicon > .phead,
+.web > .phead,
+.colophon > .phead {
+  margin: 0 calc(-1 * var(--pad)) 36px;
+  padding-left: var(--pad);
+  padding-right: var(--pad);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  line-height: 1.05;
+  margin-bottom: 12px;
+}
+
+/* ── the web, drawn as a chart of the heavens ─────────────────────────── */
+.web__tools {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.web__tools .filters__search {
+  max-width: 460px;
+}
+
+.web__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+}
+
+.web__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 2px;
+  font-family: var(--font-sc);
+  font-size: 1rem;
+  color: var(--ink);
+  background: none;
+  border: 0;
+}
+
+.web__dot {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  background: var(--world);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 30%, transparent);
+}
+
+.web__chip.is-off {
+  color: var(--ink-3);
+  text-decoration: line-through;
+  text-decoration-color: var(--rubric);
+}
+
+.web__chip.is-off .web__dot {
+  opacity: 0.25;
+}
+
+.web__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  border: 1px solid var(--ink);
+  box-shadow: 0 0 0 5px var(--paper), 0 0 0 6px var(--rule-2);
+}
+
+.web__canvas {
+  position: relative;
+  height: min(76vh, 800px);
+  min-height: 460px;
+  cursor: grab;
+  touch-action: none;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, color-mix(in oklab, var(--ink) 5%, transparent) 1px, transparent 1px) 0 0 / 80px 80px,
+    linear-gradient(0deg, color-mix(in oklab, var(--ink) 5%, transparent) 1px, transparent 1px) 0 0 / 80px 80px,
+    radial-gradient(ellipse at 50% 50%, transparent 55%, color-mix(in oklab, var(--paper-3) 70%, transparent)),
+    var(--paper);
+}
+
+/* graduated border, as on an engraved chart */
+.web__canvas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 10px solid transparent;
+  border-image: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 10px) 10;
+  opacity: 0.45;
+  z-index: 1;
+}
+
+.web__canvas:active {
+  cursor: grabbing;
+}
+
+.web__canvas canvas {
+  display: block;
+}
+
+.web__zoom {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2;
+  display: grid;
+  gap: 4px;
+}
+
+.web__zoom .icon-btn {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+
+.web__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: min(76vh, 800px);
+  overflow-y: auto;
+  padding: 22px 22px 18px;
+  border-left: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.web__panel .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.web__panel .eyebrow .gicon {
+  color: var(--world);
+}
+
+.web__title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.web__sum {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.web__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.web__links button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 4px 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  text-align: left;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.web__links button:hover {
+  color: var(--rubric);
+}
+
+.web__links .mono {
+  margin-left: auto;
+  font-size: 0.85rem;
+}
+
+.web__hint {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.98rem;
+}
+
+@media (max-width: 1080px) {
+  .web__stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .web__panel {
+    max-height: none;
+    border-left: 0;
+    border-top: 1px solid var(--ink);
+  }
+  .web__canvas {
+    height: 62vh;
+    min-height: 380px;
+  }
+}
+
+/* ── colophon: the borrowed hands ─────────────────────────────────────── */
+.credits {
+  margin-top: 64px;
+  padding-top: 40px;
+  border-top: 3px double var(--ink);
+}
+
+.credits__head {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: 720px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.credits__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  column-gap: 40px;
+}
+
+.credit {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.credit__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 112px;
+  color: var(--ink);
+  background: var(--paper-2);
+  box-shadow: 0 0 0 1px var(--rule-2), 0 0 0 4px var(--paper), 0 0 0 5px var(--rule);
+  overflow: hidden;
+}
+
+.credit__art .plate {
+  position: absolute;
+  inset: 6px;
+}
+
+.credit__art .orn {
+  width: 76px;
+}
+
+.credits__initial {
+  width: 72px;
+  height: 72px;
+  background: var(--rubric);
+  -webkit-mask: var(--initial) center / contain no-repeat;
+  mask: var(--initial) center / contain no-repeat;
+}
+
+.credits__marble {
+  position: absolute;
+  inset: 0;
+  background: var(--tex-marble-ink) center / 240px;
+}
+
+.credit__text {
+  display: grid;
+  gap: 4px;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.credit__text b {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.22rem;
+  color: var(--ink);
+}
+
+.credit__text .mono {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+}
+
+.credit__lic {
+  font-family: var(--font-sc);
+  font-size: 0.98rem;
+  color: var(--rubric);
+}
+
+.credit__text a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-2);
+}
+
+/* ── odds and ends ────────────────────────────────────────────────────── */
+.boot {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+  background: var(--paper);
+}
+
+.boot__word {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 4rem;
+}
+
+.boot__note,
+.boot__error {
+  max-width: 40ch;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+.missing {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 90px 20px;
+}
+
+.missing h1 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(2.6rem, 6vw, 4rem);
+}
+
+.swatches {
+  display: inline-flex;
+  gap: 4px;
+  vertical-align: middle;
+}
+
+.swatch {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.pair-list,
+.ref-list,
+.words {
+  font-style: normal;
+}
+
+.words {
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+.grade {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.grade svg path {
+  stroke: var(--ink-2);
+}
+
+.grade__heat {
+  font-size: 0.85rem;
+  color: var(--ink-3);
+}
+
+/* grimoire section heads: a rubric numeral and an italic title */
+.g-section__head h2,
+.g-section__head .section-head__title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  line-height: 1;
+}
+
+.g-num {
+  color: var(--rubric) !important;
+  -webkit-text-stroke: 0 !important;
+  font-family: var(--font-display);
+}
+
+.section-title .mono {
+  margin-left: 0.4em;
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: 0.55em;
+  color: var(--ink-3);
+}
+
+/* the atlas is a fold-out: creases where it was folded into the book */
+.atlas__map {
+  position: relative;
+}
+
+.atlas__map::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 14px), rgba(60, 40, 10, 0.1) calc(50% - 1px), rgba(255, 250, 235, 0.35) 50%, rgba(60, 40, 10, 0.08) calc(50% + 1px), transparent calc(50% + 14px)),
+    linear-gradient(0deg, transparent calc(50% - 10px), rgba(60, 40, 10, 0.07) calc(50% - 1px), rgba(255, 250, 235, 0.3) 50%, transparent calc(50% + 10px));
+  mix-blend-mode: multiply;
+}
+
+/* the Forge's result is a catalogue card, ruled and headed in red */
+.techcard {
+  background:
+    linear-gradient(transparent 62px, color-mix(in oklab, var(--rubric) 55%, transparent) 62px 63px, transparent 63px),
+    repeating-linear-gradient(transparent 0 27px, color-mix(in oklab, #3c5a8c 13%, transparent) 27px 28px),
+    var(--paper) !important;
+  border: 1px solid var(--rule-2) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 22px 34px -24px rgba(40, 20, 0, 0.55) !important;
+}
+
+.colo-type .mono {
+  font-size: 0.95rem;
+  max-width: 52ch;
+}
+
+.colo-stat .display {
+  color: var(--rubric);
+}
+
+/* references to other leaves, as index lines */
+.bookref {
+  display: grid;
+  gap: 2px;
+  padding: 12px 0;
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+
+.bookref__line {
+  display: flex;
+  align-items: baseline;
+}
+
+.bookref__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+
+.bookref__folio {
+  font-size: 0.9rem;
+  color: var(--rubric);
+}
+
+.bookref__epithet {
+  font-family: var(--font-display);
+  color: var(--ink-2);
+}
+
+.bookref__sum {
+  display: -webkit-box;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--ink-3);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bookref:hover .bookref__title {
+  color: var(--rubric);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  column-gap: 32px;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: var(--asp);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.section-head__lede {
+  max-width: 64ch;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}

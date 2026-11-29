@@ -1,0 +1,707 @@
+/* ── the frame: running head, thumb index, ribbon, tail ─────────────────── */
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 200;
+  padding: 10px 16px;
+  font-family: var(--font-sc);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+.book {
+  min-height: 100vh;
+}
+
+/* running head: title on the left, the gathering in the middle, instruments on the right,
+   ruled off with a double rule as in a printed book */
+.rh {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: var(--head);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 22px;
+  padding: 0 calc(var(--thumbs) + 16px) 0 64px;
+  background: var(--paper);
+  border-bottom: 3px double var(--ink);
+}
+
+.rh__left {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.rh__title {
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rh__title:hover {
+  color: var(--rubric);
+}
+
+.rh__where {
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--ink-2);
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rh__where a {
+  text-decoration: none;
+}
+
+.rh__where a:hover {
+  color: var(--rubric);
+}
+
+.rh__num {
+  font-family: var(--font-sc);
+  font-style: normal;
+  color: var(--rubric);
+  margin-right: 4px;
+}
+
+.rh__nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.rh__nav a {
+  position: relative;
+  font-family: var(--font-sc);
+  font-size: 1.02rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+  text-decoration: none;
+  padding: 10px 0;
+}
+
+.rh__nav a:hover {
+  color: var(--ink);
+}
+
+.rh__nav a.is-here {
+  color: var(--rubric);
+}
+
+.rh__nav a.is-here::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 1px;
+  background: var(--rubric);
+}
+
+.rh__tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.searchbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  margin: 0 6px;
+  padding: 0 14px 0 10px;
+  font-family: var(--font-sc);
+  font-size: 1.02rem;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+}
+
+.searchbox:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.rh__menu {
+  display: none;
+}
+
+/* the ribbon: a silk marker that hangs out of the book and remembers the place */
+.ribbon {
+  position: absolute;
+  left: -46px;
+  top: calc(-1 * var(--head) / 2 - 1px);
+  width: 24px;
+  height: 84px;
+  padding: 0;
+  background: none;
+  border: 0;
+  z-index: 3;
+  transition: height 260ms var(--ease-out);
+}
+
+.ribbon svg {
+  width: 24px;
+  height: 100%;
+  overflow: visible;
+}
+
+.ribbon path {
+  fill: #a3301c;
+  filter: drop-shadow(1px 2px 1px rgba(40, 10, 0, 0.35));
+}
+
+.ribbon::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 4px;
+  height: 72%;
+  background: linear-gradient(180deg, rgba(255, 210, 170, 0.35), transparent);
+  pointer-events: none;
+}
+
+.ribbon:hover,
+.ribbon.is-open {
+  height: 96px;
+}
+
+.ribbon__card {
+  position: absolute;
+  left: -40px;
+  top: calc(var(--head) / 2 + 18px);
+  width: min(380px, 86vw);
+  padding: 18px 20px 14px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: var(--shadow);
+  z-index: 2;
+}
+
+.ribbon__title {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule-2);
+}
+
+.ribbon__card ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ribbon__card li a {
+  display: flex;
+  align-items: baseline;
+  min-height: 38px;
+  padding: 6px 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  text-decoration: none;
+}
+
+.ribbon__card li a:hover {
+  color: var(--rubric);
+}
+
+.ribbon__empty {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+.ribbon__read {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--ink-3);
+}
+
+/* dot leaders, as in a table of contents */
+.leader {
+  flex: 1 1 auto;
+  min-width: 18px;
+  height: 0.9em;
+  margin: 0 0.45em;
+  background: radial-gradient(circle at 50% 80%, var(--ink-3) 0.95px, transparent 1.35px) left bottom / 0.5em 100% repeat-x;
+  opacity: 0.85;
+}
+
+/* the thumb index, cut into the fore-edge of the book */
+.thumbs {
+  position: fixed;
+  top: var(--head);
+  right: 0;
+  bottom: 0;
+  z-index: 55;
+  width: var(--thumbs);
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0 10px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 2px, color-mix(in oklab, var(--ink) 9%, transparent) 2px 3px),
+    var(--paper-edge);
+  border-left: 1px solid var(--rule-2);
+}
+
+.thumbs ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.thumbs li {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+}
+
+.thumb {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  text-decoration: none;
+  color: var(--cream);
+  background: var(--cloth);
+  border-radius: 14px 0 0 14px;
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+  transition: margin 220ms var(--ease-out);
+}
+
+.thumb__num {
+  font-family: var(--font-sc);
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+}
+
+.thumb__label {
+  position: absolute;
+  right: calc(100% - 2px);
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  align-items: center;
+  height: max(34px, 100%);
+  padding: 0 14px 0 16px;
+  font-family: var(--font-sc);
+  font-size: 1.02rem;
+  white-space: nowrap;
+  color: var(--cream);
+  background: var(--cloth);
+  border-radius: 14px 0 0 14px;
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 240ms var(--ease-out);
+  pointer-events: none;
+}
+
+.thumb:hover,
+.thumb:focus-visible,
+.thumb.is-active {
+  margin-left: 0;
+}
+
+.thumb:hover .thumb__label,
+.thumb:focus-visible .thumb__label {
+  clip-path: inset(0 0 0 0);
+}
+
+.thumb.is-active {
+  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--cream) 70%, transparent);
+}
+
+.sheet__more {
+  display: none;
+}
+
+/* the leaf: everything between the running head and the tail */
+.leaf {
+  display: block;
+  min-height: calc(100vh - var(--head));
+  padding-right: var(--thumbs);
+  outline: none;
+}
+
+.view {
+  position: relative;
+}
+
+/* the tail of the book */
+.tail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-right: var(--thumbs);
+  padding: 22px 40px calc(env(safe-area-inset-bottom, 0px) + 26px);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink-2);
+  border-top: 3px double var(--ink);
+}
+
+.tail p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.tail p:first-child {
+  display: block;
+}
+
+.tail a {
+  font-family: var(--font-sc);
+  font-style: normal;
+  color: var(--ink);
+}
+
+.tail__read {
+  font-style: normal;
+  font-size: 0.9rem;
+  color: var(--ink-3);
+}
+
+.scrim {
+  display: none;
+}
+
+/* ── the index card (search) ───────────────────────────────────────────── */
+
+.palette {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  padding: 7vh 16px 16px;
+}
+
+.palette__scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: color-mix(in oklab, var(--ink) 45%, transparent);
+}
+
+.palette__box {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: 84vh;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 32px 16px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 0 30px 60px -30px rgba(20, 10, 0, 0.6);
+}
+
+.palette__box::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--rule-2);
+  pointer-events: none;
+}
+
+.palette__head {
+  font-size: 1.9rem;
+  text-align: center;
+  letter-spacing: 0.08em;
+}
+
+.palette__field {
+  margin: 8px 0 6px;
+}
+
+.palette__field input {
+  font-size: 1.5rem;
+}
+
+.palette__empty {
+  padding: 18px 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: var(--ink-2);
+}
+
+.palette__hint {
+  font-style: italic;
+}
+
+.palette__seeds {
+  margin-top: 8px;
+}
+
+.palette__suggest {
+  min-height: 40px;
+  padding: 0 2px;
+  font-family: var(--font-sc);
+  font-size: 1.1rem;
+  color: var(--rubric);
+  background: none;
+  border: 0;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+
+.palette__list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.palette__list a {
+  display: grid;
+  gap: 2px;
+  padding: 9px 10px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+
+.palette__list a.is-sel {
+  background: var(--paper-2);
+  box-shadow: inset 3px 0 0 var(--rubric);
+}
+
+.palette__line {
+  display: flex;
+  align-items: baseline;
+}
+
+.palette__title {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+}
+
+.palette__title i {
+  color: var(--ink-2);
+}
+
+.palette__folio {
+  font-size: 0.95rem;
+  color: var(--rubric);
+}
+
+.palette__sum {
+  font-size: 0.95rem;
+  color: var(--ink-3);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.palette__foot {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 4px;
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: 0.85em;
+  text-align: center;
+  border: 1px solid var(--rule-2);
+}
+
+/* ── narrower screens: the thumb index folds into a contents sheet ─────── */
+
+@media (max-width: 1180px) {
+  .rh__nav {
+    display: none;
+  }
+  .rh__menu {
+    display: inline-grid;
+  }
+  .rh {
+    padding-right: 12px;
+  }
+  .thumbs {
+    top: var(--head);
+    width: min(380px, 90vw);
+    padding: 14px 18px 28px;
+    overflow-y: auto;
+    background: var(--paper);
+    border-left: 1px solid var(--ink);
+    transform: translateX(102%);
+    transition: transform 280ms var(--ease-out);
+    box-shadow: -30px 0 60px -30px rgba(20, 10, 0, 0.5);
+    z-index: 80;
+  }
+  .sheet-open .thumbs {
+    transform: none;
+  }
+  .thumbs ol {
+    flex: none;
+    gap: 4px;
+  }
+  .thumbs li {
+    flex: none;
+  }
+  .thumb {
+    min-height: 44px;
+    margin-left: 0;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 0 14px;
+    border-radius: 0;
+  }
+  .thumb__num {
+    min-width: 34px;
+  }
+  .thumb__label {
+    position: static;
+    translate: none;
+    height: auto;
+    padding: 0;
+    clip-path: none;
+    background: none;
+  }
+  .thumb.is-active::before {
+    display: none;
+  }
+  .thumb.is-active {
+    box-shadow: inset 4px 0 0 var(--cream);
+  }
+  .sheet__more {
+    display: block;
+    margin-top: 18px;
+  }
+  .sheet__head {
+    color: var(--rubric);
+    font-size: 1.1rem;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule-2);
+  }
+  .sheet__more ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .sheet__more a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  .leaf {
+    padding-right: 0;
+  }
+  .tail {
+    margin-right: 0;
+  }
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: var(--head) 0 0 0;
+    z-index: 70;
+    border: 0;
+    background: color-mix(in oklab, var(--ink) 40%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 240ms var(--ease-out);
+  }
+  .sheet-open .scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --head: 52px;
+  }
+  .rh {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px;
+    padding-left: 46px;
+  }
+  .rh__where {
+    display: none;
+  }
+  .rh__title {
+    font-size: 1.05rem;
+  }
+  .ribbon {
+    left: -34px;
+    height: 70px;
+  }
+  .ribbon:hover,
+  .ribbon.is-open {
+    height: 78px;
+  }
+  .ribbon__card {
+    left: -34px;
+  }
+  .searchbox span {
+    display: none;
+  }
+  .searchbox {
+    width: 44px;
+    height: 44px;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+  .rh__tools .draw-btn {
+    display: none;
+  }
+  .tail {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .palette__box {
+    padding: 18px 18px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

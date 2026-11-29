@@ -120,6 +120,25 @@ function layout(codex: Codex) {
   return cached;
 }
 
+/** Bookcloth colours are dark; on lamplit (dark) paper, lift them toward the ink so they read. */
+function tintFor(light: boolean) {
+  const cache = new Map<string, string>();
+  return (hex: string) => {
+    if (light) return hex;
+    let v = cache.get(hex);
+    if (!v) {
+      const n = parseInt(hex.slice(1), 16);
+      const mix = (c: number, t: number) => Math.round(c + (t - c) * 0.5);
+      const r = mix((n >> 16) & 255, 0xef);
+      const g = mix((n >> 8) & 255, 0xe5);
+      const b = mix(n & 255, 0xd1);
+      v = `rgb(${r},${g},${b})`;
+      cache.set(hex, v);
+    }
+    return v;
+  };
+}
+
 export function Web() {
   const codex = useCodex();
   const { nodes, edges, centres } = useMemo(() => layout(codex), [codex]);
@@ -196,15 +215,16 @@ export function Web() {
       return i === focus || !!nb?.has(i);
     };
     const light = ground.startsWith('#') && parseInt(ground.slice(1, 3), 16) > 128;
+    const tint = tintFor(light);
     const dim = focus !== null || !!matches;
     // constellation names, at the rim of each cluster
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.font = `500 ${11 / Math.max(0.6, k)}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.font = `${13 / Math.max(0.6, k)}px "IM Fell English SC", Georgia, serif`;
     for (const ce of centres) {
       if (off.has(ce.c)) continue;
       ctx.globalAlpha = dim ? 0.25 : 0.8;
-      ctx.fillStyle = WORLDS[ce.c].color;
+      ctx.fillStyle = tint(WORLDS[ce.c].color);
       const title = (codex.collections.find((c) => c.id === ce.c)?.title ?? ce.c).toUpperCase();
       const spaced = title.split('').join(String.fromCharCode(8202));
       ctx.lineWidth = 4 / k;
@@ -218,7 +238,7 @@ export function Web() {
       const on = focus !== null && (a === focus || b === focus);
       if (off.has(nodes[a].c) || off.has(nodes[b].c)) continue;
       if (on) continue;
-      ctx.strokeStyle = nodes[a].c === nodes[b].c ? WORLDS[nodes[a].c].color : rule;
+      ctx.strokeStyle = nodes[a].c === nodes[b].c ? tint(WORLDS[nodes[a].c].color) : rule;
       ctx.globalAlpha = dim ? 0.05 : nodes[a].c === nodes[b].c ? 0.32 : 0.22;
       ctx.lineWidth = 0.7 / k;
       ctx.beginPath();
@@ -231,7 +251,7 @@ export function Web() {
       if (!lit(i) || n.deg < 6) return;
       const r = n.r * (3.2 + Math.min(3, n.deg / 12));
       const g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r);
-      g.addColorStop(0, WORLDS[n.c].color);
+      g.addColorStop(0, tint(WORLDS[n.c].color));
       g.addColorStop(1, 'transparent');
       ctx.globalAlpha = light ? 0.12 : 0.2;
       ctx.fillStyle = g;
@@ -259,7 +279,7 @@ export function Web() {
       const on = lit(i);
       const r = n.r * (i === focus ? 1.8 : 1);
       ctx.globalAlpha = on ? 1 : 0.12;
-      ctx.fillStyle = WORLDS[n.c].color;
+      ctx.fillStyle = tint(WORLDS[n.c].color);
       ctx.beginPath();
       ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
       ctx.fill();
@@ -284,7 +304,7 @@ export function Web() {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
     const fs = 12 / Math.max(0.7, k);
-    ctx.font = `${fs}px Castoro, Georgia, serif`;
+    ctx.font = `italic ${fs}px "IM Fell English", Georgia, serif`;
     nodes.forEach((n, i) => {
       const show = (focus !== null && (i === focus || nb?.has(i))) || (matches?.has(i) ?? false) || (focus === null && !matches && n.deg >= 22 && k > 0.55);
       if (!show || off.has(n.c)) return;
@@ -332,12 +352,12 @@ export function Web() {
     <div className="web">
       <PageHero page="web">
         <p className="eyebrow">
-          <b>The Web</b> · {nodes.length} entries · {edges.length} threads
+          Bound in at the end · {nodes.length} leaves, {edges.length} citations
         </p>
-        <h1 className="page-head__title display">Every shard, and what binds it</h1>
+        <h1 className="page-head__title display">The Web of Citations</h1>
         <p className="page-head__lede">
-          Each star is an entry, coloured by its collection. Each thread is a citation between two entries. Point at a star to see its
-          neighbours, choose it to pin them, open it from the panel.
+          A chart of the codex drawn like a map of the heavens: each star a leaf, inked in its gathering&apos;s cloth, each thread a citation between two
+          leaves. Point at a star to see what it binds; choose it to pin it.
         </p>
       </PageHero>
       <div className="web__tools">

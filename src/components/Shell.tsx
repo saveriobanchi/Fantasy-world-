@@ -1,46 +1,47 @@
-import React, { useEffect, useState } from 'react';
-import { useCodex } from '../lib/codex';
-import { entryHash } from '../lib/codex-types';
+import React, { useEffect, useRef, useState } from 'react';
+import { useCodex, collectionMeta } from '../lib/codex';
+import { entryHash, type CollectionId } from '../lib/codex-types';
 import { go, type Route } from '../lib/router';
-import { Sigil } from '../art/Sigil';
-import { GIcon, UIcon } from '../art/Icons';
-import { Orn } from '../art/Ornament';
+import { UIcon } from '../art/Icons';
 import { SearchPalette } from './SearchPalette';
 import { applyTheme, getTheme, type ThemePref } from '../lib/store';
 import { useReadSet } from '../lib/reading';
 import { useTrail } from '../lib/trail';
-import { WORLDS, entryIcon } from '../lib/worlds';
+import { WORLDS } from '../lib/worlds';
 
-const SHORT: Record<string, string> = {
-  concords: 'Concords',
-  techniques: 'Techniques',
-  characters: 'Persons',
-  factions: 'Houses & Orders',
-  artifacts: 'Relics',
-  veins: 'The Ten Veins',
-};
-
-const SECTIONS: { hash: string; label: string; icon: string; page?: string }[] = [
-  { hash: '#', label: 'Frontispiece', icon: 'house' },
-  { hash: '#codex', label: 'The Codex', icon: 'books', page: 'codex' },
-  { hash: '#web', label: 'The Web', icon: 'graph', page: 'web' },
-  { hash: '#atlas', label: 'Atlas', icon: 'map-trifold', page: 'atlas' },
-  { hash: '#grimoire', label: 'Grimoire', icon: 'sparkle', page: 'grimoire' },
-  { hash: '#chronicle', label: 'Chronicle', icon: 'hourglass-medium', page: 'chronicle' },
-  { hash: '#forge', label: 'The Forge', icon: 'hammer', page: 'forge' },
-  { hash: '#lexicon', label: 'Lexicon', icon: 'book-open-text', page: 'lexicon' },
+/** The instruments bound in at the back of the codex. */
+export const INSTRUMENTS: { page: string; label: string; plate: string }[] = [
+  { page: 'atlas', label: 'Atlas', plate: 'I' },
+  { page: 'grimoire', label: 'Grimoire', plate: 'II' },
+  { page: 'forge', label: 'Forge', plate: 'III' },
+  { page: 'chronicle', label: 'Chronicle', plate: 'IV' },
+  { page: 'web', label: 'Web', plate: 'V' },
+  { page: 'lexicon', label: 'Lexicon', plate: 'VI' },
 ];
+
+const PAGE_NAMES: Record<string, string> = {
+  codex: 'Contents',
+  atlas: 'The Atlas',
+  grimoire: 'The Grimoire',
+  forge: 'The Forge',
+  chronicle: 'The Chronicle',
+  web: 'The Web of Citations',
+  lexicon: 'The Lexicon',
+  colophon: 'Colophon',
+};
 
 export function Shell({ route, children }: { route: Route; children: React.ReactNode }) {
   const codex = useCodex();
   const read = useReadSet();
   const trail = useTrail();
-  const [menu, setMenu] = useState(false);
+  const [sheet, setSheet] = useState(false);
+  const [ribbon, setRibbon] = useState(false);
   const [searching, setSearching] = useState(false);
   const [theme, setTheme] = useState<ThemePref>(getTheme);
+  const ribbonRef = useRef<HTMLDivElement>(null);
   const total = Object.keys(codex.entries).length;
 
-  const drawShard = () => {
+  const openAtRandom = () => {
     const unread = Object.values(codex.entries).filter((e) => !read.has(e.slug) && !e.sealed);
     const pool = unread.length ? unread : Object.values(codex.entries).filter((e) => !e.sealed);
     const e = pool[Math.floor(Math.random() * pool.length)];
@@ -54,139 +55,188 @@ export function Shell({ route, children }: { route: Route; children: React.React
         e.preventDefault();
         setSearching(true);
       }
+      if (e.key === 'Escape') {
+        setSheet(false);
+        setRibbon(false);
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  useEffect(() => setMenu(false), [route]);
+  useEffect(() => {
+    setSheet(false);
+    setRibbon(false);
+  }, [route]);
+
+  useEffect(() => {
+    if (!ribbon) return;
+    const onDown = (e: PointerEvent) => {
+      if (!ribbonRef.current?.contains(e.target as Node)) setRibbon(false);
+    };
+    window.addEventListener('pointerdown', onDown);
+    return () => window.removeEventListener('pointerdown', onDown);
+  }, [ribbon]);
 
   const cycleTheme = () => {
-    const nextTheme: ThemePref = theme === 'system' ? 'dark' : theme === 'dark' ? 'light' : 'system';
+    const nextTheme: ThemePref = theme === 'system' ? 'light' : theme === 'light' ? 'dark' : 'system';
     applyTheme(nextTheme);
     setTheme(nextTheme);
   };
 
-  const activePage = route.name === 'page' ? route.page : route.name === 'home' ? '' : undefined;
-  const activeCollection = route.name === 'collection' || route.name === 'entry' ? route.collection : undefined;
+  const activeCollection: CollectionId | undefined = route.name === 'collection' || route.name === 'entry' ? route.collection : undefined;
+  const activePage = route.name === 'page' ? route.page : undefined;
   const currentSlug = route.name === 'entry' ? route.slug : undefined;
-  const themeLabel = theme === 'system' ? 'Theme: follows your system' : theme === 'dark' ? 'Theme: lacquer (dark)' : 'Theme: washi (light)';
-  const trailShown = trail.filter((s) => s !== currentSlug && codex.entries[s]).slice(0, 4);
+  const themeLabel = theme === 'system' ? 'Paper follows your system' : theme === 'light' ? 'Paper by daylight' : 'Paper by lamplight';
+
+  let where: React.ReactNode = null;
+  if (activeCollection) {
+    const m = collectionMeta(codex, activeCollection);
+    where = (
+      <a href={`#${activeCollection}`}>
+        <span className="rh__num">{m.numeral}</span> {m.title}
+      </a>
+    );
+  } else if (activePage) {
+    where = <span>{PAGE_NAMES[activePage] ?? activePage}</span>;
+  }
+
+  const trailShown = trail.filter((s) => s !== currentSlug && codex.entries[s]).slice(0, 7);
 
   return (
-    <div className={`app ${menu ? 'menu-open' : ''}`}>
+    <div className={`book ${sheet ? 'sheet-open' : ''} ${route.name === 'home' ? 'book--cover' : ''}`}>
       <a className="skip" href="#main-content" onClick={(e) => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>
-        Skip to content
+        Skip to the text
       </a>
-      <aside className="spine" aria-label="Codex navigation">
-        <a className="spine__brand" href="#">
-          <Sigil seed="eskar" kind="veins" aspects={[{ slug: 'sunder', color: '#F0B43C' }]} size={46} />
-          <span>
-            <span className="spine__word display gold-leaf">Eskar</span>
-            <span className="spine__sub">The Vey Codex</span>
-          </span>
-        </a>
-        <nav className="spine__nav" aria-label="Sections">
-          {SECTIONS.map((s) => {
-            const active = s.page === undefined ? activePage === '' : activePage === s.page;
-            return (
-              <a key={s.hash} href={s.hash} className={active ? 'is-active' : ''} aria-current={active ? 'page' : undefined}>
-                <UIcon name={s.icon} size={20} />
-                <span>{s.label}</span>
-              </a>
-            );
-          })}
-        </nav>
-        <div className="spine__orn" aria-hidden="true">
-          <Orn name="divider40" ink="gold" />
+
+      <header className="rh">
+        <div className="rh__left" ref={ribbonRef}>
+          <button
+            type="button"
+            className={`ribbon ${ribbon ? 'is-open' : ''}`}
+            aria-expanded={ribbon}
+            aria-controls="ribbon-list"
+            onClick={() => setRibbon((r) => !r)}
+            title="The ribbon: where you left off"
+          >
+            <span className="visually-hidden">Where you left off</span>
+            <svg viewBox="0 0 22 74" aria-hidden="true">
+              <path d="M2 0h18v66l-9-8-9 8z" />
+            </svg>
+          </button>
+          {ribbon ? (
+            <div className="ribbon__card" id="ribbon-list" role="dialog" aria-label="Where you left off">
+              <p className="ribbon__title sc">Where you left off</p>
+              {trailShown.length ? (
+                <ol>
+                  {trailShown.map((s) => {
+                    const e = codex.entries[s];
+                    return (
+                      <li key={s}>
+                        <a href={entryHash(e.collection, e.slug)}>
+                          <span>{e.title}</span>
+                          <span className="leader" aria-hidden="true" />
+                          <span className="mono">{e.folio}</span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ol>
+              ) : (
+                <p className="ribbon__empty">The ribbon lies where you lay it. Open a leaf and it will remember the place.</p>
+              )}
+              <p className="ribbon__read mono">
+                {read.size} of {total} leaves read
+              </p>
+            </div>
+          ) : null}
+          <a className="rh__title sc" href="#">
+            The Vey Codex
+          </a>
         </div>
-        <p className="spine__label eyebrow">Collections</p>
-        <nav className="spine__collections" aria-label="Collections">
-          {codex.collections.map((c) => (
-            <a
-              key={c.id}
-              href={`#${c.id}`}
-              className={activeCollection === c.id ? 'is-active' : ''}
-              aria-current={activeCollection === c.id ? 'page' : undefined}
-              style={{ ['--world' as string]: WORLDS[c.id].color } as React.CSSProperties}
-            >
-              <span className="spine__gi">
-                <GIcon name={WORLDS[c.id].icon} size={18} />
-              </span>
-              <span className="spine__ctitle">{SHORT[c.id] ?? c.title}</span>
-              <span className="spine__count mono">{codex.order[c.id].length}</span>
+
+        <p className="rh__where">{where}</p>
+
+        <nav className="rh__nav" aria-label="Instruments">
+          <a href="#codex" className={activePage === 'codex' ? 'is-here' : ''} aria-current={activePage === 'codex' ? 'page' : undefined}>
+            Contents
+          </a>
+          {INSTRUMENTS.map((s) => (
+            <a key={s.page} href={`#${s.page}`} className={activePage === s.page ? 'is-here' : ''} aria-current={activePage === s.page ? 'page' : undefined}>
+              {s.label}
             </a>
           ))}
         </nav>
-        <div className="spine__foot">
-          <div className="progress" aria-label={`You have read ${read.size} of ${total} entries`}>
-            <div className="progress__bar">
-              <span style={{ width: `${Math.min(100, (read.size / total) * 100)}%` }} />
-            </div>
-            <span className="mono">
-              {read.size} / {total} read
-            </span>
-          </div>
-          <a href="#colophon" className="spine__colophon">
-            Colophon &amp; credits
-          </a>
-        </div>
-      </aside>
 
-      <div className="stage">
-        <header className="topbar">
-          <button className="icon-btn topbar__menu" aria-label={menu ? 'Close navigation' : 'Open navigation'} aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
-            <UIcon name={menu ? 'x' : 'list'} size={22} />
+        <div className="rh__tools">
+          <button className="icon-btn draw-btn" onClick={openAtRandom} aria-label="Open the codex at random, at a leaf you have not read" title="Open at random">
+            <UIcon name="dice-five" size={22} />
           </button>
-          <a className="topbar__brand display gold-leaf" href="#">
-            Eskar
-          </a>
-          {trailShown.length ? (
-            <nav className="trail" aria-label="Your trail">
-              <span className="trail__label mono">
-                <UIcon name="footprints" size={16} /> Trail
-              </span>
-              {trailShown.map((s) => {
-                const e = codex.entries[s];
-                return (
-                  <a key={s} href={entryHash(e.collection, e.slug)} style={{ ['--world' as string]: WORLDS[e.collection].color } as React.CSSProperties}>
-                    <GIcon name={entryIcon(e)} size={14} />
-                    <span>{e.title}</span>
-                  </a>
-                );
-              })}
-            </nav>
-          ) : (
-            <span className="trail trail--empty mono">Year 1312 of the Mended Count</span>
-          )}
-          <button className="icon-btn draw-btn" onClick={drawShard} aria-label="Draw a shard: open a random entry you have not read" title="Draw a shard">
-            <UIcon name="shuffle" size={20} />
-          </button>
-          <button className="searchbox" onClick={() => setSearching(true)} aria-label="Search the codex (Ctrl K)">
-            <UIcon name="magnifying-glass" size={18} />
-            <span>Search the codex</span>
-            <kbd className="mono">⌘K</kbd>
+          <button className="searchbox" onClick={() => setSearching(true)} aria-label="Search the index (Ctrl K)">
+            <UIcon name="magnifying-glass" size={19} />
+            <span>Index</span>
           </button>
           <button className="icon-btn" onClick={cycleTheme} aria-label={themeLabel} title={themeLabel}>
-            <UIcon name={theme === 'system' ? 'circle-half' : theme === 'dark' ? 'moon' : 'sun'} size={20} />
+            <UIcon name={theme === 'system' ? 'circle-half' : theme === 'dark' ? 'moon' : 'sun'} size={21} />
           </button>
-        </header>
-        <main id="main-content" tabIndex={-1}>
-          {children}
-        </main>
-        <footer className="foot">
-          <div className="foot__orn" aria-hidden="true">
-            <Orn name="divider37" ink="gold" />
-          </div>
-          <div className="foot__row">
-            <p className="mono">
-              The Vey Codex · {total} entries · {codex.meta.words.toLocaleString()} words · compiled for the year {codex.meta.year} MC
-            </p>
-            <p className="foot__motto brush">Kai, ora.</p>
-          </div>
-        </footer>
-      </div>
-      <button className="scrim" aria-hidden="true" tabIndex={-1} onClick={() => setMenu(false)} />
+          <button className="icon-btn rh__menu topbar__menu" aria-label={sheet ? 'Close the contents' : 'Open the contents'} aria-expanded={sheet} onClick={() => setSheet((m) => !m)}>
+            <UIcon name={sheet ? 'x' : 'list'} size={24} />
+          </button>
+        </div>
+      </header>
+
+      {/* the thumb index, cut into the fore-edge */}
+      <nav className="thumbs spine" aria-label="Gatherings">
+        <ol className="spine__collections">
+          {codex.collections.map((c) => (
+            <li key={c.id}>
+              <a
+                href={`#${c.id}`}
+                className={`thumb cloth ${activeCollection === c.id ? 'is-active' : ''}`}
+                aria-current={activeCollection === c.id ? 'page' : undefined}
+                style={{ ['--cloth' as string]: WORLDS[c.id].color } as React.CSSProperties}
+              >
+                <span className="thumb__num">{c.numeral}</span>
+                <span className="thumb__label">{c.title}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <div className="sheet__more">
+          <p className="sc sheet__head">Instruments</p>
+          <ul>
+            <li>
+              <a href="#codex">Contents</a>
+            </li>
+            {INSTRUMENTS.map((s) => (
+              <li key={s.page}>
+                <a href={`#${s.page}`}>{s.label}</a>
+              </li>
+            ))}
+            <li>
+              <a href="#colophon">Colophon</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <main id="main-content" tabIndex={-1} className="leaf">
+        {children}
+      </main>
+
+      <footer className="tail">
+        <p>
+          <span className="sc">The Vey Codex</span>, compiled at Tessara in the year {codex.meta.year} of the Mended Count:{' '}
+          {total} leaves in fourteen gatherings, {codex.meta.words.toLocaleString()} words.
+        </p>
+        <p>
+          <a href="#colophon">Colophon &amp; credits</a>
+          <span className="tail__read mono">
+            {read.size} / {total} read
+          </span>
+        </p>
+      </footer>
+      <button className="scrim" aria-hidden="true" tabIndex={-1} onClick={() => setSheet(false)} />
       <SearchPalette open={searching} onClose={() => setSearching(false)} />
     </div>
   );

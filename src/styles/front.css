@@ -1,0 +1,574 @@
+/* ── front matter: cover, endpaper, title page, contents, proem, plate ii ─ */
+
+/* the cover: a lacquered board, cracked and mended */
+.cover {
+  position: relative;
+  height: calc(100svh - var(--head));
+  min-height: 560px;
+  max-height: 1100px;
+  overflow: hidden;
+  background: var(--board-under);
+  border-bottom: 3px double var(--ink);
+}
+
+.cover__board {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cover__port {
+  display: none;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .cover__land {
+    display: none;
+  }
+  .cover__port {
+    display: block;
+  }
+}
+
+.shard {
+  cursor: pointer;
+  outline: none;
+}
+
+.shard .shard__body,
+.shard .shard__label,
+.shard .shard__cloth {
+  transition: transform 420ms var(--ease-out), filter 420ms var(--ease-out);
+}
+
+a.shard:hover .shard__body,
+a.shard:focus-visible .shard__body,
+a.shard:hover .shard__label,
+a.shard:focus-visible .shard__label,
+a.shard:hover .shard__cloth,
+a.shard:focus-visible .shard__cloth {
+  transform: translate(var(--dx), var(--dy));
+}
+
+a.shard:hover .shard__body,
+a.shard:focus-visible .shard__body {
+  filter: brightness(1.12) drop-shadow(0 18px 18px rgba(0, 0, 0, 0.55));
+}
+
+a.shard:focus-visible .shard__body path:nth-child(4) {
+  stroke-width: 10;
+}
+
+.shard__num {
+  font-family: var(--font-display);
+}
+
+.shard__name {
+  font-family: var(--font-sc);
+  letter-spacing: 0.06em;
+}
+
+.shard__cloth {
+  stroke: #e3c06a;
+  stroke-width: 1.5;
+}
+
+.cover__kicker {
+  font-family: var(--font-sc);
+  font-size: 34px;
+  letter-spacing: 0.22em;
+}
+
+.cover__title {
+  font-family: var(--font-display);
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+.cover__sub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 32px;
+}
+
+.cover__year {
+  font-family: var(--font-sc);
+  font-size: 22px;
+  letter-spacing: 0.3em;
+}
+
+/* the board is put back together when the book opens */
+@media (prefers-reduced-motion: no-preference) {
+  a.shard .shard__body,
+  a.shard .shard__label,
+  a.shard .shard__cloth {
+    animation: shard-mend 1100ms var(--ease-out) both;
+    animation-delay: calc(120ms + var(--i) * 45ms);
+  }
+  @keyframes shard-mend {
+    from {
+      transform: translate(calc(var(--dx) * 2.4), calc(var(--dy) * 2.4));
+    }
+    to {
+      transform: none;
+    }
+  }
+}
+
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 110px;
+  background: linear-gradient(180deg, transparent, rgba(16, 8, 6, 0.75));
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .cover__hint {
+    font-size: 0.92rem;
+    bottom: 12px;
+  }
+}
+
+.cover__hint .sc {
+  display: block;
+  font-style: normal;
+  letter-spacing: 0.3em;
+  margin-bottom: 2px;
+}
+
+.cover__hint {
+  z-index: 1;
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  translate: -50% 0;
+  width: min(92%, 640px);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.02rem;
+  text-align: center;
+  color: #e9cf8e;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+/* ── the endpaper and its bookplate ────────────────────────────────────── */
+
+.page--endpaper {
+  display: grid;
+  place-items: center;
+  min-height: 680px;
+  background: var(--endpaper) 0 0 / 76px 38px, #22345a;
+  box-shadow: inset -40px 0 50px -30px rgba(0, 0, 0, 0.5);
+}
+
+.bookplate {
+  position: relative;
+  z-index: 1;
+  width: min(330px, 86%);
+  aspect-ratio: 3 / 4;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  padding: 44px 34px;
+  text-align: center;
+  color: var(--ink);
+  background: #f3ebda;
+  box-shadow: 0 1px 0 #fff inset, 0 18px 30px -16px rgba(0, 0, 0, 0.6);
+  rotate: -1.4deg;
+}
+
+.bookplate__frame {
+  position: absolute !important;
+  inset: 12px;
+  width: auto !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  opacity: 0.85;
+  background: #1d1814 !important;
+}
+
+.bookplate__ex {
+  font-size: 1.1rem;
+  letter-spacing: 0.24em;
+  color: #b3301a;
+}
+
+.bookplate__house {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 2.1rem;
+  line-height: 1;
+}
+
+.bookplate__at {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: #463c31;
+}
+
+.bookplate__shelf {
+  margin-top: 18px;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b5d4d;
+}
+
+/* ── the title page ────────────────────────────────────────────────────── */
+
+.titlepage {
+  min-height: 680px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.titlepage__the {
+  font-size: 1.5rem;
+  letter-spacing: 0.3em;
+}
+
+.titlepage__codex {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 6.6vw, 6.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
+
+.titlepage__rule {
+  width: 72%;
+  height: 4px;
+  margin: 12px 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 0.75px solid var(--ink);
+}
+
+.titlepage__rule--short {
+  width: 30%;
+}
+
+.titlepage__being {
+  max-width: 34ch;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  line-height: 1.4;
+}
+
+.titlepage__being em {
+  color: var(--rubric);
+}
+
+.titlepage__device {
+  margin: 18px 0 14px;
+}
+
+.titlepage__by {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.titlepage__by .sc {
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+}
+
+.titlepage__notes {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--ink-3);
+}
+
+.titlepage__imprint {
+  font-size: 1.6rem;
+  letter-spacing: 0.4em;
+  color: var(--rubric);
+}
+
+.titlepage__year {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+/* ── frontispiece and contents ─────────────────────────────────────────── */
+
+.spread--contents .page--verso > .frontis {
+  position: sticky;
+  top: calc(var(--head) + 48px);
+}
+
+.frontis {
+  width: min(100%, 520px);
+  justify-self: center;
+}
+
+.frontis .tipped__leaf {
+  aspect-ratio: 5 / 6;
+}
+
+.contents {
+  max-width: 640px;
+}
+
+.contents__title {
+  font-size: 2.2rem;
+  letter-spacing: 0.14em;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.contents__title::after {
+  content: '';
+  display: block;
+  width: 120px;
+  height: 4px;
+  margin: 12px auto 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 0.75px solid var(--ink);
+}
+
+.contents__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contents__line {
+  display: flex;
+  align-items: baseline;
+  min-height: 44px;
+  padding: 7px 0;
+  text-decoration: none;
+}
+
+.contents__num {
+  flex: none;
+  width: 3.2em;
+  font-family: var(--font-sc);
+  font-size: 1.05rem;
+  color: var(--cloth-ink, var(--rubric));
+}
+
+.contents__name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.contents__blurb {
+  display: block;
+  max-width: 40ch;
+  margin-top: 2px;
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.35;
+  color: var(--ink-3);
+}
+
+.contents__line:hover .contents__name {
+  color: var(--rubric);
+}
+
+.contents__folio {
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+
+.contents__done {
+  margin-left: 10px;
+  padding: 0 5px;
+  font-size: 0.8rem;
+  color: var(--paper);
+  background: var(--cloth-ink, var(--ink-3));
+}
+
+.contents__sub {
+  margin: 30px 0 6px;
+  font-size: 1.12rem;
+  color: var(--rubric);
+  text-align: center;
+}
+
+.contents__list--plates .contents__num {
+  color: var(--ink-3);
+}
+
+/* ── the proem ─────────────────────────────────────────────────────────── */
+
+.proem {
+  padding: clamp(56px, 8vw, 120px) 20px;
+  border-bottom: 1px solid var(--rule-2);
+}
+
+.proem__inner {
+  position: relative;
+  max-width: calc(var(--measure) + 300px);
+  margin: 0 auto;
+  padding-right: 300px;
+}
+
+.proem__title {
+  font-size: 1.6rem;
+  letter-spacing: 0.2em;
+  margin-bottom: 26px;
+  text-align: center;
+  max-width: var(--measure);
+}
+
+.proem__text {
+  font-size: 1.32rem;
+  line-height: 1.6;
+}
+
+.proem__text .dropcap {
+  width: 5.6rem;
+  height: 5.6rem;
+}
+
+.proem__witness {
+  position: absolute;
+  right: 0;
+  top: 120px;
+  width: 250px;
+  rotate: 1.2deg;
+}
+
+.catchword--proem {
+  max-width: var(--measure);
+  margin-top: 26px;
+}
+
+/* ── plate ii: the veins on blue stock ─────────────────────────────────── */
+
+.veinchart {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 1080px;
+  border-top: 1px solid color-mix(in oklab, var(--cream) 50%, transparent);
+}
+
+.veinchart__row {
+  display: grid;
+  grid-template-columns: 3.4em minmax(7em, 0.8fr) minmax(0, 1fr) minmax(40px, 1.2fr) minmax(0, 1fr) minmax(8em, 0.8fr);
+  align-items: center;
+  gap: 18px;
+  min-height: 64px;
+  padding: 8px 4px;
+  color: var(--cream);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in oklab, var(--cream) 30%, transparent);
+  transition: background-color 200ms var(--ease-out);
+}
+
+.veinchart__row:hover {
+  background: color-mix(in oklab, var(--cream) 8%, transparent);
+}
+
+.veinchart__num {
+  font-family: var(--font-sc);
+  font-size: 1.1rem;
+  color: color-mix(in oklab, var(--cream) 75%, transparent);
+}
+
+.veinchart__name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.45rem;
+}
+
+.veinchart__pole {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-sc);
+  font-size: 1.15rem;
+}
+
+.veinchart__pole--b {
+  justify-content: flex-end;
+}
+
+.veinchart__swatch {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--asp);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25), 0 0 0 3px color-mix(in oklab, var(--cream) 90%, transparent);
+}
+
+.veinchart__axis {
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--cream) 0 6px, transparent 6px 11px);
+  opacity: 0.7;
+}
+
+.veinchart__label {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  text-align: right;
+  color: color-mix(in oklab, var(--cream) 80%, transparent);
+}
+
+@media (max-width: 1080px) {
+  .proem__inner {
+    padding-right: 0;
+  }
+  .proem__witness {
+    position: relative;
+    top: 0;
+    width: auto;
+    max-width: var(--measure);
+    rotate: none;
+    margin-top: 28px;
+  }
+  .veinchart__row {
+    grid-template-columns: 2.4em minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'n name name'
+      'a a b';
+    row-gap: 8px;
+  }
+  .veinchart__num {
+    grid-area: n;
+  }
+  .veinchart__name {
+    grid-area: name;
+  }
+  .veinchart__pole {
+    grid-area: a;
+  }
+  .veinchart__pole--b {
+    grid-area: b;
+  }
+  .veinchart__axis,
+  .veinchart__label {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .page--endpaper {
+    min-height: 460px;
+  }
+  .titlepage {
+    min-height: 0;
+    padding: 24px 0;
+  }
+  .proem__text {
+    font-size: 1.18rem;
+  }
+}

@@ -16,13 +16,11 @@ export function Grimoire() {
   return (
     <div className="grimoire">
       <PageHero page="grimoire">
-        <p className="eyebrow">
-          <b>The Grimoire</b> · the Gilded Art, interactively
-        </p>
-        <h1 className="page-head__title display">Ichor speaks in sentences</h1>
+        <p className="eyebrow">Bound in at the end · the grammar of the Gilded Art</p>
+        <h1 className="page-head__title display">The Grimoire</h1>
         <p className="page-head__lede">
-          An aspect is the noun. A Hand is the verb. Everything else — Concords, Sigils, Stitches, the Craze, Gilding — is grammar built
-          on those two. Turn the wheel, build a sentence, and see where every Concord sits.
+          An aspect is the noun of a working and a Hand is its verb; Concords, Sigils, Stitches, the Craze and Gilding are grammar built on the two.
+          The wheel below turns, the sentence below can be composed, and every Concord has its square in the table.
         </p>
         <div className="chip-row">
           <a className="btn btn--sm" href={entryHash('lore', 'the-grammar-of-ichor')}>

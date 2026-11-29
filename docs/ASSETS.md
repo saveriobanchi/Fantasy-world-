@@ -28,15 +28,15 @@ Which plate belongs to which entry is decided in `src/lib/worlds.ts` (`PLATES`, 
 Owen Jones, *One Thousand and One Initial Letters* (1864), Project Gutenberg
 eBook 22427 ([GITenberg mirror](https://github.com/GITenberg/One-Thousand-and-One-Initial-Letters_22427)),
 traced to SVG. Public domain. The content build (`scripts/codex/markdown.ts`)
-turns the first letter of each entry into a gilded dropcap when an initial
-exists for it.
+turns the first letter of each entry into an initial printed in rubric when an
+initial exists for it.
 
 ## Ornaments (`public/ornaments/`, 27 files)
 
 Dividers, frames and ornaments from public-domain prints of the late 1800s,
 traced to SVG by WelshPixie: [WelshPixie/vintageart](https://github.com/WelshPixie/vintageart).
 CC0 1.0. They are used as CSS masks (`src/art/Ornament.tsx`), so every
-ornament can be filled with gold leaf, ink or a collection's colour.
+ornament can be printed in ink, rubric or a gathering's cloth.
 
 Initials and ornaments are optimised with `node scripts/assets/optimize_svg.mjs`.
 
@@ -65,5 +65,5 @@ shippo, uroko, yagasuri, ichimatsu, same) are drawn as SVG at runtime by
 
 ## Fonts
 
-Castoro, Castoro Titling, Literata, DM Mono and Yuji Syuku, from Google Fonts,
-under the SIL Open Font License.
+IM Fell English and IM Fell English SC, Alegreya, Alegreya Sans and Klee One,
+from Google Fonts, under the SIL Open Font License.

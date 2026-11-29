@@ -12,8 +12,8 @@ The world is written by two voices: **Mehren Vey**, an archivist in the year 131
 
 | Section | What it does |
 |---------|--------------|
-| **Frontispiece** | A generative kintsugi vessel, dispatches from 1312 MC, the Ten Veins, the fourteen collections |
-| **The Codex** | 14 collections: treatises, Veins, aspects, Hands, Concords & Paradoxes, techniques, persons, places, houses & orders, peoples, bestiary, relics, the Paired gods, chronicle |
+| **The cover** | A lacquered board broken into fourteen gold-mended shards, one per gathering, then the title page, the contents, the proem and a colour plate of the Ten Veins |
+| **The gatherings** | 14 collections, each with a half-title page in its bookcloth and a list set as a book would set it (dramatis personae, armorial, list of plates, catalogue, nomenclature of colours, ledger, annals): treatises, Veins, aspects, Hands, Concords & Paradoxes, techniques, persons, places, houses & orders, peoples, bestiary, relics, the Paired gods, chronicle |
 | **The Web** | Every entry as a star and every citation as a thread: a force-drawn constellation map, one colour per collection, with search, pinning, pan and zoom |
 | **Atlas** | A procedurally drawn continent: the Gash, the Pale, the lantern line (one bead per hundred lanterns, lit or dark), every region clickable |
 | **Grimoire** | The magic system made interactive: the wheel of Veins, a sentence builder, the Tempo Law chart, the Concord matrix, the Firings scale |
@@ -21,7 +21,7 @@ The world is written by two voices: **Mehren Vey**, an archivist in the year 131
 | **The Forge** | The game: choose aspects, a Hand, a target, a duration and Stitches. It returns the technique's Law, Limit and Price, its grade, weight, tempo and chance of unravelling, and keeps the ones you gild. Includes the *Awakening*, a five-question test that finds your aspect and Grip. |
 | **Lexicon** | 90 terms, with Old Tongue words drawn in the Crazing script |
 | **Search** | `Ctrl/⌘ K` or `/` from anywhere |
-| **Trail & shards** | The last entries you read follow you in the top bar; *Draw a shard* opens a random entry you have not read yet; ← and → turn the page inside a collection |
+| **Browsing** | A thumb index on the fore-edge, a silk ribbon that remembers where you left off, a die that opens the book at a leaf you have not read, catchwords and ← → to turn the page, and a general index of every leaf |
 
 ---
 
@@ -122,7 +122,7 @@ To add a whole new kind of entry, add the collection id to `src/lib/codex-types.
 
 ## Credits
 
-- Type: Castoro and Castoro Titling (Tiro Typeworks), Literata (TypeTogether), DM Mono (Colophon), Yuji Syuku (Kinuta Font Factory) — all via Google Fonts under the SIL Open Font License.
+- Type: IM Fell English and IM Fell English SC (the Fell types, digitised by Igino Marini), Alegreya and Alegreya Sans (Huerta Tipográfica), Klee One (Fontworks): all via Google Fonts under the SIL Open Font License.
 - Built with React, Vite, markdown-it, gray-matter and Zod.
 - All world content and generative art are original to this project.
 - Plates by Ernst Haeckel (*Kunstformen der Natur*, 1904) and Gustave Doré (*The Doré Bible Gallery*), and initials by Owen Jones (*One Thousand and One Initial Letters*, 1864): public domain. Ornaments traced by WelshPixie ([vintageart](https://github.com/WelshPixie/vintageart)): CC0. Emblems from [game-icons.net](https://game-icons.net) by Lorc, Delapouite and contributors: CC BY 3.0. Interface icons from [Phosphor](https://phosphoricons.com): MIT. The full register, with how each file was processed, is in `docs/ASSETS.md`.

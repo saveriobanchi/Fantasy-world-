@@ -212,13 +212,11 @@ export function Forge() {
   return (
     <div className="forge">
       <PageHero page="forge" className="forge__head">
-        <p className="eyebrow">
-          <b>The Forge</b> · a game of the Gilded Art
-        </p>
-        <h1 className="page-head__title display">Forge a technique</h1>
+        <p className="eyebrow">Bound in at the end · a working of your own</p>
+        <h1 className="page-head__title display">The Forge</h1>
         <p className="page-head__lede">
-          Choose up to two aspects and a Hand, shape the working, bind it with Stitches if you dare. The Forge tells you its Law, Limit and Price, the Firing
-          it would need, and how likely it is to unravel. Gild the ones you like into your own grimoire.
+          Choose up to two aspects and a Hand, give the working a target and a span, and bind it with Stitches if you dare. The Forge sets out its Law,
+          Limit and Price, the Firing it would need and its chance of unravelling. Gild the ones worth keeping into your own grimoire.
         </p>
         <div className="forge__tabs" role="tablist" aria-label="Forge mode">
           <button role="tab" type="button" aria-selected={tab === 'forge'} className={tab === 'forge' ? 'is-on' : ''} onClick={() => setTab('forge')}>

@@ -1,14 +1,17 @@
-import React, { useEffect, useRef } from 'react';
+/**
+ * A leaf of the codex, laid open as a spread. The verso holds what a reader
+ * looks up (title, plate, the printed table of facts) and stays in view; the
+ * recto holds what a reader reads, with the Witness writing in its margin and
+ * a catchword at its foot naming the next leaf.
+ */
+import React, { useEffect } from 'react';
 import { entryHash, type Entry } from '../lib/codex-types';
-import { useCodex, collectionMeta, aspectColor, str, strs, num, formatYear } from '../lib/codex';
-import { Glyph, ASPECT_GLYPHS, Icon } from '../art/glyphs';
+import { useCodex, collectionMeta, str, strs, num, formatYear } from '../lib/codex';
+import { Glyph, ASPECT_GLYPHS } from '../art/glyphs';
 import { ledgerRows } from './Ledger';
-import { Plate } from './Plate';
-import { GIcon } from '../art/Icons';
-import { Orn } from '../art/Ornament';
-import { pattern } from '../art/patterns';
-import { entryColor, entryIcon, entryPlate, worldOf, ASPECT_PATTERN } from '../lib/worlds';
-import { EntryCard } from './EntryCard';
+import { Gutter } from './Spread';
+import { TippedPlate, plateCredit } from './TippedPlate';
+import { entryPlate, worldOf } from '../lib/worlds';
 import { AspectChip, EntrySigil, Ref, STATUS_LABEL, isSealed } from './bits';
 import { markRead, useReadSet } from '../lib/reading';
 import { pushTrail } from '../lib/trail';
@@ -18,7 +21,6 @@ export function EntryPage({ entry }: { entry: Entry }) {
   const meta = collectionMeta(codex, entry.collection);
   const read = useReadSet();
   const sealed = isSealed(entry, read.size, read);
-  const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!sealed) {
@@ -47,182 +49,166 @@ export function EntryPage({ entry }: { entry: Entry }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [prev, next]);
 
+  if (sealed) return <SealedEntry entry={entry} remaining={entry.sealed!.after - read.size} />;
+
   const related = entry.related.map((s) => codex.entries[s]).filter(Boolean);
   const backlinks = (codex.backlinks[entry.slug] ?? [])
     .filter((s) => !entry.related.includes(s))
     .map((s) => codex.entries[s])
     .filter(Boolean);
 
-  if (sealed) return <SealedEntry entry={entry} remaining={entry.sealed!.after - read.size} />;
-
-  const color = entryColor(entry, (a) => aspectColor(codex, a));
   const world = worldOf(entry.collection);
   const plate = entryPlate(entry, (sl) => codex.entries[sl]);
-  const pat = ASPECT_PATTERN[entry.collection === 'aspects' ? entry.slug : entry.aspects[0] ?? ''] ?? 'seigaiha';
-  const heroStyle = {
-    ['--world' as string]: color,
-    ['--world-deep' as string]: world.deep,
-    ['--marble' as string]: `url(textures/${world.marble}.webp)`,
-    ['--pattern' as string]: pattern(pat, color),
-  } as React.CSSProperties;
   const facts = ledgerRows(entry).filter(([, v]) => v !== null && v !== undefined && v !== '');
+  const style = { ['--cloth' as string]: world.color, ['--cloth-deep' as string]: world.deep } as React.CSSProperties;
+  // position in the whole book, for the thickness of the page block on either side
+  const allOrder = codex.collections.flatMap((c) => codex.order[c.id]);
+  const at = allOrder.indexOf(entry.slug) / Math.max(1, allOrder.length - 1);
 
   return (
-    <article className={`entry entry--${entry.collection}`} key={entry.slug} style={heroStyle}>
-      <header className="ehero">
-        <div className="ehero__ground craze-overlay" aria-hidden="true" />
-        <div className="ehero__content">
-          <nav className="crumbs" aria-label="Breadcrumb">
+    <article
+      className={`leafpage entry entry--${entry.collection} cloth`}
+      key={entry.slug}
+      style={{ ...style, ['--before' as string]: `${(2 + at * 12).toFixed(1)}px`, ['--after' as string]: `${(2 + (1 - at) * 12).toFixed(1)}px` } as React.CSSProperties}
+    >
+      <aside className="verso" aria-label="About this leaf">
+        <div className="verso__inner">
+          <p className="verso__crumb">
             <a href={`#${entry.collection}`}>
-              <GIcon name={world.icon} size={18} /> {meta.numeral} · {meta.title}
+              <span className="sc">Gathering {meta.numeral}</span> <i>{meta.title}</i>
             </a>
-            <span aria-hidden="true">/</span>
-            <span>Folio {entry.folio}</span>
             {entry.status !== 'canon' ? <span className="tag tag--seal">{STATUS_LABEL[entry.status]}</span> : null}
-          </nav>
-          <div className="ehero__mark">
-            <span className="medallion" style={{ ['--size' as string]: '74px' } as React.CSSProperties}>
-              <GIcon name={entryIcon(entry)} />
-            </span>
-            <Orn name="ornament60" width={110} ink="world" />
-          </div>
-          <h1 className="ehero__title">{entry.title}</h1>
-          {entry.epithet ? <p className="ehero__epithet">{entry.epithet}</p> : null}
-          {entry.pronunciation ? <p className="entry__pron mono">/{entry.pronunciation}/</p> : null}
-          <p className="ehero__summary">{entry.summary}</p>
+          </p>
+          <h1 className="verso__title ehero__title">{entry.title}</h1>
+          {entry.epithet ? <p className="verso__epithet">{entry.epithet}</p> : null}
+          {entry.pronunciation ? <p className="verso__pron">said {entry.pronunciation}</p> : null}
+
+          <TippedPlate plate={plate} number={entry.folio} caption={entry.epithet ? `${entry.title}, ${entry.epithet}.` : `${entry.title}.`} credit={plateCredit(plate.file)} bound="right" tint={world.color} eager className="verso__plate" />
+
+          {facts.length ? (
+            <dl className="facts" aria-label="Particulars">
+              {facts.map(([k, v]) => (
+                <div className="fact" key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+
           {entry.aspects.length && entry.collection !== 'aspects' ? (
-            <div className="chip-row">
+            <div className="chip-row verso__aspects" aria-label="Aspects">
               {entry.aspects.map((a) => (
                 <AspectChip key={a} slug={a} />
               ))}
             </div>
           ) : null}
-        </div>
-        <div className="ehero__art">
-          <Plate plate={plate} tint={color} eager />
-          <div className="ehero__sigil">
-            <EntrySigil entry={entry} size={150} />
+
+          <div className="verso__seal" aria-hidden="true">
+            <EntrySigil entry={entry} size={96} />
           </div>
         </div>
-      </header>
+      </aside>
 
-      <Feature entry={entry} />
+      <Gutter seed={entry.slug} />
 
-      {facts.length ? (
-        <dl className="facts" aria-label="Ledger">
-          {facts.map(([k, v]) => (
-            <div className={`fact ${k === 'Techniques' || k === 'Titles' || k === 'The pair' || k === 'Wielders' ? 'fact--wide' : ''}`} key={k}>
-              <dt>{k}</dt>
-              <dd>{v}</dd>
-            </div>
-          ))}
-          <div className="fact">
-            <dt>Folio</dt>
-            <dd className="mono">
-              {entry.folio} · {entry.words.toLocaleString()} words
-            </dd>
-          </div>
-        </dl>
-      ) : null}
+      <div className="recto">
+        <p className="argument">
+          <span className="argument__label sc">Argument.</span> {entry.summary}
+        </p>
 
-      <div className="ebody">
-        <aside className="ebody__rail" aria-label="On this page">
-          {entry.toc.length >= 2 ? (
-            <nav className="toc">
-              <p className="eyebrow">On this page</p>
-              <ol>
-                {entry.toc.map((t) => (
-                  <li key={t.id}>
-                    <button type="button" onClick={() => document.getElementById(t.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
-                      {t.text}
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          ) : null}
-          {entry.tags.length ? (
-            <div className="tag-row">
-              {entry.tags.slice(0, 8).map((t) => (
-                <span key={t} className="tag">
-                  {t}
-                </span>
-              ))}
-            </div>
-          ) : null}
-        </aside>
-        <div className="ebody__text">
-          {entry.collection === 'characters' && str(entry.data.quote) ? (
-            <figure className="entry__quote">
-              <blockquote>“{str(entry.data.quote)}”</blockquote>
-            </figure>
-          ) : null}
-          <div className={`prose ${entry.data.kind === 'sealed' ? 'prose--witness' : ''}`} ref={bodyRef} dangerouslySetInnerHTML={{ __html: entry.html }} />
-        </div>
-      </div>
-
-      {related.length ? (
-        <section className="entry__more">
-          <h2 className="section-title">
-            <Orn name="ornament29" width={46} ink="world" />
-            <span className="display">Related shards</span>
-            <span className="mono muted">{related.length}</span>
-          </h2>
-          <div className="card-strip">
-            {related.map((e) => (
-              <EntryCard key={e.slug} entry={e} />
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      {backlinks.length ? (
-        <section className="entry__more">
-          <h2 className="section-title">
-            <span className="display">Mentioned in</span>
-            <span className="mono muted">{backlinks.length}</span>
-          </h2>
-          <ul className="backlinks">
-            {backlinks.map((e) => (
-              <li key={e.slug}>
-                <a href={entryHash(e.collection, e.slug)}>
-                  <GIcon name={entryIcon(e)} size={18} />
-                  <span>{e.title}</span>
-                  <span className="mono muted">{e.folio}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      <nav className="pager" aria-label="Neighbouring entries">
-        {prev ? (
-          <a className="pager__link" href={entryHash(prev.collection, prev.slug)}>
-            <Icon name="left" />
-            <span>
-              <span className="eyebrow">Previous · ←</span>
-              <span className="pager__title">{prev.title}</span>
-            </span>
-          </a>
-        ) : (
-          <span />
-        )}
-        {next ? (
-          <a className="pager__link pager__link--next" href={entryHash(next.collection, next.slug)}>
-            <span>
-              <span className="eyebrow">Next · →</span>
-              <span className="pager__title">{next.title}</span>
-            </span>
-            <Icon name="right" />
-          </a>
+        {entry.collection === 'characters' && str(entry.data.quote) ? (
+          <blockquote className="epigraph entry__quote">
+            <p>{str(entry.data.quote)}</p>
+            <cite>— {entry.title}</cite>
+          </blockquote>
         ) : null}
-      </nav>
+
+        <Feature entry={entry} />
+
+        {entry.toc.length >= 2 ? (
+          <nav className="inleaf toc" aria-label="In this leaf">
+            <span className="sc">In this leaf:</span>{' '}
+            {entry.toc.map((t, i) => (
+              <React.Fragment key={t.id}>
+                {i ? <span aria-hidden="true"> · </span> : null}
+                <button type="button" onClick={() => document.getElementById(t.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+                  {t.text}
+                </button>
+              </React.Fragment>
+            ))}
+          </nav>
+        ) : null}
+
+        <div className={`prose ${entry.data.kind === 'sealed' ? 'prose--witness' : ''}`} dangerouslySetInnerHTML={{ __html: entry.html }} />
+
+        {entry.tags.length ? (
+          <p className="filed">
+            <span className="sc">Filed under</span> {entry.tags.map((t) => t.replace(/-/g, ' ')).join(', ')}.
+          </p>
+        ) : null}
+
+        {related.length ? (
+          <section className="seealso entry__more" aria-labelledby="seealso-h">
+            <h2 id="seealso-h" className="seealso__head sc">
+              See also
+            </h2>
+            <p className="runon">
+              {related.map((e, i) => (
+                <React.Fragment key={e.slug}>
+                  {i ? '; ' : ''}
+                  <a href={entryHash(e.collection, e.slug)}>{e.title}</a>
+                  <span className="runon__folio mono">{e.folio}</span>
+                </React.Fragment>
+              ))}
+              .
+            </p>
+          </section>
+        ) : null}
+
+        {backlinks.length ? (
+          <section className="seealso backlinks" aria-labelledby="cited-h">
+            <h2 id="cited-h" className="seealso__head sc">
+              Cited in
+            </h2>
+            <p className="runon runon--small">
+              {backlinks.map((e, i) => (
+                <React.Fragment key={e.slug}>
+                  {i ? '; ' : ''}
+                  <a href={entryHash(e.collection, e.slug)}>{e.title}</a>
+                  <span className="runon__folio mono">{e.folio}</span>
+                </React.Fragment>
+              ))}
+              .
+            </p>
+          </section>
+        ) : null}
+
+        <nav className="leaf-foot pager" aria-label="Neighbouring leaves">
+          {prev ? (
+            <a className="pager__link leaf-foot__prev" href={entryHash(prev.collection, prev.slug)}>
+              <span aria-hidden="true">←</span> <i>{prev.title}</i>
+            </a>
+          ) : (
+            <span />
+          )}
+          <span className="leaf-foot__folio">{entry.folio}</span>
+          {next ? (
+            <a className="pager__link pager__link--next catchword__link" href={entryHash(next.collection, next.slug)} title="The catchword: the next leaf (→)">
+              <i>{next.title}</i> <span aria-hidden="true">→</span>
+            </a>
+          ) : (
+            <a className="pager__link pager__link--next" href={`#${entry.collection}`}>
+              <i>end of the gathering</i>
+            </a>
+          )}
+        </nav>
+      </div>
     </article>
   );
 }
 
-/** Collection-specific feature band between header and body. */
+/** Matter particular to one kind of leaf, set between the argument and the text. */
 function Feature({ entry }: { entry: Entry }) {
   const codex = useCodex();
   const d = entry.data;
@@ -239,57 +225,45 @@ function Feature({ entry }: { entry: Entry }) {
           ['Limit', str(d.limit)],
           ['Price', str(d.price)],
         ];
-    const has = cells.some(([, v]) => v);
     return (
-      <section className="feature">
-        {str(d.incantation) ? (
-          <p className="feature__incant brush">
-            <span className="eyebrow">Incantation</span>
-            {str(d.incantation)}
-          </p>
-        ) : null}
-        {has ? (
-          <div className="triptych">
-            {cells.map(([k, v]) =>
-              v ? (
-                <div className="triptych__cell" key={k}>
-                  <p className="eyebrow">{k}</p>
-                  <p>{v}</p>
-                </div>
-              ) : null,
-            )}
-          </div>
-        ) : null}
+      <section className="feat feat--llp feature" aria-label="The working">
+        {str(d.incantation) ? <p className="chant feat__incant">{str(d.incantation)}</p> : null}
+        {cells.map(([k, v]) =>
+          v ? (
+            <p key={k} className="llp triptych__cell">
+              <span className="llp__k sc">{k}.</span> {v}
+            </p>
+          ) : null,
+        )}
       </section>
     );
   }
   if (entry.collection === 'aspects') {
     const color = str(d.color) ?? '#e2ae48';
     return (
-      <section className="feature feature--aspect" style={{ ['--asp' as string]: color } as React.CSSProperties}>
-        <div className="pigment">
-          <div className="pigment__swatch">
-            <Glyph g={ASPECT_GLYPHS[entry.slug]} size={88} stroke="rgba(0,0,0,.55)" width={1.3} />
-          </div>
-          <div className="pigment__meta">
-            <p className="eyebrow">Pigment</p>
-            <p className="pigment__name">{str(d.pigment)}</p>
-            <p className="mono muted">{color.toUpperCase()}</p>
-          </div>
+      <section className="feat feat--pigment feature--aspect" style={{ ['--asp' as string]: color } as React.CSSProperties}>
+        <div className="feat__chip" aria-hidden="true">
+          <Glyph g={ASPECT_GLYPHS[entry.slug]} size={70} stroke="rgba(10,6,2,.7)" width={1.3} />
         </div>
-        <div className="feature__essence">
-          <p className="eyebrow">Essence</p>
-          <p className="essence">{str(d.essence)}</p>
-          <p className="eyebrow">Manifestations</p>
-          <ul className="manifest">
-            {strs(d.manifestations).map((m) => (
-              <li key={m}>{m}</li>
-            ))}
-          </ul>
-          <div className="weakness">
-            <p className="eyebrow">Weakness</p>
-            <p>{str(d.weakness)}</p>
-          </div>
+        <div className="feat__pig">
+          <p>
+            <span className="sc">Pigment.</span> {str(d.pigment)} <span className="mono muted">{color.toUpperCase()}</span>
+          </p>
+          <p>
+            <span className="sc">Essence.</span> <i>{str(d.essence)}</i>
+          </p>
+          {strs(d.manifestations).length ? (
+            <ul className="manifest">
+              {strs(d.manifestations).map((m) => (
+                <li key={m}>{m}</li>
+              ))}
+            </ul>
+          ) : null}
+          {str(d.weakness) ? (
+            <p>
+              <span className="sc">Weakness.</span> {str(d.weakness)}
+            </p>
+          ) : null}
         </div>
       </section>
     );
@@ -297,15 +271,16 @@ function Feature({ entry }: { entry: Entry }) {
   if (entry.collection === 'concords') {
     const [a, b] = strs(d.poles);
     return (
-      <section className="feature feature--equation" aria-label="Formula">
-        <AspectChip slug={a} />
-        <span className="equation__op">{str(d.kind) === 'paradox' ? '⟷' : '+'}</span>
-        <AspectChip slug={b} />
-        <span className="equation__op">=</span>
-        <span className="equation__result display">{entry.title}</span>
-        <span className={`tag ${str(d.rarity) === 'forbidden' ? 'tag--seal' : 'tag--gold'}`}>{str(d.rarity)}</span>
+      <section className="feat feat--equation feature--equation" aria-label="Formula">
+        <p className="equation">
+          <AspectChip slug={a} />
+          <span className="equation__op">{str(d.kind) === 'paradox' ? 'against' : 'with'}</span>
+          <AspectChip slug={b} />
+          <span className="equation__op">gives</span>
+          <span className="equation__result">{entry.title}</span>
+        </p>
         {strs(d.manifestations).length ? (
-          <ul className="manifest manifest--inline">
+          <ul className="manifest">
             {strs(d.manifestations).map((m) => (
               <li key={m}>{m}</li>
             ))}
@@ -316,11 +291,13 @@ function Feature({ entry }: { entry: Entry }) {
   }
   if (entry.collection === 'events' && num(d.year) !== undefined) {
     return (
-      <section className="feature feature--year">
-        <span className="year display">{formatYear(num(d.year))}</span>
-        {num(d.yearEnd) !== undefined ? <span className="year year--end display">– {formatYear(num(d.yearEnd))}</span> : null}
+      <section className="feat feat--year feature--year">
+        <p className="feat__year">
+          {formatYear(num(d.year))}
+          {num(d.yearEnd) !== undefined ? <span> to {formatYear(num(d.yearEnd))}</span> : null}
+        </p>
         <a className="btn btn--sm" href="#chronicle">
-          Open the Chronicle
+          Find it in the Chronicle
         </a>
       </section>
     );
@@ -328,16 +305,12 @@ function Feature({ entry }: { entry: Entry }) {
   if (entry.collection === 'regions' && Array.isArray(d.landmarks) && (d.landmarks as unknown[]).length) {
     const lm = d.landmarks as { name: string; text: string }[];
     return (
-      <section className="feature feature--landmarks">
-        <p className="eyebrow">Landmarks</p>
+      <section className="feat feat--landmarks feature--landmarks">
+        <p className="feat__head sc">Landmarks</p>
         <ol className="landmarks">
-          {lm.map((l, i) => (
+          {lm.map((l) => (
             <li key={l.name}>
-              <span className="landmarks__n mono">{String(i + 1).padStart(2, '0')}</span>
-              <span>
-                <b>{l.name}</b>
-                <span>{l.text}</span>
-              </span>
+              <b>{l.name}.</b> {l.text}
             </li>
           ))}
         </ol>
@@ -351,29 +324,32 @@ function Feature({ entry }: { entry: Entry }) {
   }
   if (entry.collection === 'characters' && str(d.appearance)) {
     return (
-      <section className="feature feature--portrait">
-        <p className="eyebrow">As seen</p>
-        <p className="portrait">{str(d.appearance)}</p>
+      <section className="feat feat--seen feature--portrait">
+        <p>
+          <span className="sc">As seen.</span> {str(d.appearance)}
+        </p>
         {str(d.sigil) ? (
-          <p className="portrait__sigil">
-            <span className="eyebrow">Sigil</span> <Ref slug={str(d.sigil)} />
+          <p className="feat__sigil">
+            <span className="sc">Sigil.</span> <Ref slug={str(d.sigil)} />
           </p>
         ) : null}
       </section>
     );
   }
   if (entry.collection === 'hands') {
+    const tempo = num(d.tempo) ?? 0;
     return (
-      <section className="feature feature--tempo">
-        <p className="eyebrow">Tempo</p>
-        <div className="tempo-bar" role="img" aria-label={`Tempo ${num(d.tempo)} of 5`}>
+      <section className="feat feat--tempo feature--tempo">
+        <p>
+          <span className="sc">Tempo.</span> {str(d.tempoName)}, {tempo} of five. The slower a working, the more it does with less ichor.
+        </p>
+        <div className="tempo-scale" role="img" aria-label={`Tempo ${tempo} of 5`}>
           {[1, 2, 3, 4, 5].map((n) => (
-            <span key={n} className={n <= (num(d.tempo) ?? 0) ? 'on' : ''} />
+            <span key={n} className={n <= tempo ? 'on' : ''}>
+              {n}
+            </span>
           ))}
         </div>
-        <p className="muted">
-          {str(d.tempoName)}. The slower a working, the more it does with less ichor.
-        </p>
       </section>
     );
   }
@@ -383,19 +359,19 @@ function Feature({ entry }: { entry: Entry }) {
 
 function SealedEntry({ entry, remaining }: { entry: Entry; remaining: number }) {
   return (
-    <article className="entry entry--sealed">
-      <div className="sealed">
-        <div className="sealed__seal" aria-hidden="true">
-          <EntrySigil entry={entry} size={180} sealed />
+    <article className="entry entry--sealed sealedleaf">
+      <div className="sealedleaf__inner">
+        <div className="sealedleaf__wax" aria-hidden="true">
+          <EntrySigil entry={entry} size={150} sealed />
         </div>
-        <p className="eyebrow">Folio {entry.folio}</p>
-        <h1 className="display sealed__title">Sealed in vermilion</h1>
-        <p className="sealed__text">
-          This shard is closed with a seal that will not break for a stranger. Read {remaining} more{' '}
-          {remaining === 1 ? 'entry' : 'entries'} of the codex and it will open for you.
+        <p className="sc sealedleaf__folio">Folio {entry.folio}</p>
+        <h1 className="sealedleaf__title">This leaf is sealed</h1>
+        <p className="sealedleaf__text">
+          A vermilion seal closes it, and the seal does not break for a stranger. Read {remaining} more {remaining === 1 ? 'leaf' : 'leaves'} of the codex
+          and it will open for you.
         </p>
         <a className="btn btn--gold" href="#codex">
-          Keep reading
+          Return to the contents
         </a>
       </div>
     </article>

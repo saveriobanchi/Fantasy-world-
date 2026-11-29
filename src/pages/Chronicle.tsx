@@ -21,10 +21,8 @@ export function Chronicle() {
   return (
     <div className="chronicle">
       <PageHero page="chronicle">
-        <p className="eyebrow">
-          <b>XIV</b> · The Chronicle
-        </p>
-        <h1 className="page-head__title display">From the First Cut to the Lantern Count</h1>
+        <p className="eyebrow">Bound in at the end · annals of six ages</p>
+        <h1 className="page-head__title display">The Chronicle</h1>
         <p className="page-head__lede">
           {events.length} events across six ages. Years before the founding of the Mended Throne are counted backward as BM; years after, as MC.
           The present is {codex.meta.year} MC.

@@ -24,10 +24,8 @@ export function Lexicon() {
   return (
     <div className="lexicon">
       <PageHero page="lexicon">
-        <p className="eyebrow">
-          <b>Lexicon</b> · {codex.lexicon.length} words of Eskar
-        </p>
-        <h1 className="page-head__title display">Words of the broken world</h1>
+        <p className="eyebrow">Bound in at the end · {codex.lexicon.length} words</p>
+        <h1 className="page-head__title display">The Lexicon</h1>
         <p className="page-head__lede">
           The Old Tongue, the slang of Delvers and Watchmen, the terms of the Collegium. Old Tongue words are also written in the Crazing, the script Rhen
           wrote by cracking glaze.

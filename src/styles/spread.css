@@ -1,0 +1,589 @@
+/* ── a leaf laid open: verso (looked up) | gutter | recto (read) ───────── */
+
+.leafpage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(330px, 0.72fr) 40px minmax(0, 1.28fr);
+  align-items: start;
+}
+
+/* the thickness of the book on either side shows how far in you are */
+.leafpage::before,
+.leafpage::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, var(--rule-2) 0 1px, transparent 1px 3px);
+  opacity: 0.6;
+}
+
+.leafpage::before {
+  left: 0;
+  width: var(--before);
+}
+
+.leafpage::after {
+  right: 0;
+  width: var(--after);
+}
+
+.verso {
+  position: sticky;
+  top: var(--head);
+  max-height: calc(100vh - var(--head));
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-2) transparent;
+}
+
+.verso__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 36px 26px 40px clamp(28px, 3.6vw, 64px);
+}
+
+.verso__crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.verso__crumb a {
+  text-decoration: none;
+  color: var(--ink-2);
+}
+
+.verso__crumb a .sc {
+  color: var(--cloth-ink);
+}
+
+.verso__crumb a:hover {
+  color: var(--rubric);
+}
+
+.verso__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 4.6vw, 4.8rem);
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.verso__epithet {
+  margin-top: -6px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--cloth-ink);
+}
+
+.verso__pron {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--ink-3);
+}
+
+.verso__plate {
+  margin: 10px 10px 14px;
+}
+
+.verso__plate .tipped__leaf {
+  aspect-ratio: 5 / 4;
+}
+
+.verso__plate.tipped--framed .tipped__leaf {
+  aspect-ratio: 4 / 5;
+  max-height: 46vh;
+}
+
+.verso .facts {
+  margin-top: 4px;
+}
+
+.verso .facts dd .chip {
+  margin: 2px 4px 2px 0;
+}
+
+.verso__seal {
+  align-self: flex-end;
+  margin-top: 4px;
+  rotate: -8deg;
+  opacity: 0.92;
+}
+
+/* the recto: a column of text with an outer margin for the Witness */
+.recto {
+  min-width: 0;
+  padding: 40px clamp(24px, 4vw, 64px) 72px clamp(20px, 2.6vw, 44px);
+  padding-right: calc(clamp(24px, 4vw, 64px) + 250px);
+}
+
+.argument {
+  max-width: var(--measure);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.42rem;
+  line-height: 1.38;
+  color: var(--ink);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--rule-2);
+}
+
+.argument__label {
+  font-style: normal;
+  color: var(--rubric);
+}
+
+.epigraph {
+  max-width: var(--measure);
+  margin: 0 0 30px;
+  padding-left: 30%;
+  text-align: right;
+}
+
+.epigraph p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.28rem;
+  line-height: 1.35;
+}
+
+.epigraph cite {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sc);
+  font-style: normal;
+  font-size: 1rem;
+  color: var(--ink-3);
+}
+
+.inleaf {
+  max-width: var(--measure);
+  margin: 0 0 30px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--ink-3);
+}
+
+.inleaf .sc {
+  color: var(--rubric);
+}
+
+.inleaf button {
+  min-height: 32px;
+  padding: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink-2);
+  background: none;
+  border: 0;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+
+.inleaf button:hover {
+  color: var(--rubric);
+}
+
+/* the Witness moves into the outer margin */
+.recto .prose .witness {
+  float: right;
+  clear: right;
+  width: 220px;
+  margin: 0.3em -250px 1em 0;
+  rotate: 0.8deg;
+}
+
+.recto .prose .witness:nth-of-type(even) {
+  rotate: -0.9deg;
+}
+
+.recto .prose::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+/* feature matter */
+.feat {
+  max-width: var(--measure);
+  margin: 0 0 32px;
+}
+
+.llp {
+  font-size: 1.12rem;
+  line-height: 1.55;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.llp + .llp {
+  margin-top: 0.5em;
+}
+
+.llp__k {
+  color: var(--rubric);
+}
+
+.feat__incant {
+  margin-top: 0;
+}
+
+.feat--pigment {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.feat__chip {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  background: var(--asp);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2), 0 14px 24px -16px rgba(40, 20, 0, 0.5);
+  border-radius: 2px 5px 3px 2px;
+}
+
+.feat__pig p + p,
+.feat__pig ul + p {
+  margin-top: 0.6em;
+}
+
+.feat__pig .sc,
+.feat--seen .sc,
+.feat--tempo .sc,
+.feat__head {
+  color: var(--rubric);
+}
+
+.manifest {
+  margin: 0.6em 0;
+  padding-left: 1.2em;
+}
+
+.manifest li::marker {
+  color: var(--rubric);
+  content: '— ';
+}
+
+.equation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+}
+
+.equation__op {
+  color: var(--ink-3);
+}
+
+.equation__result {
+  font-style: normal;
+  font-size: 1.6rem;
+  color: var(--cloth-ink);
+}
+
+.feat__year {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 1;
+  color: var(--cloth-ink);
+  margin-bottom: 12px;
+  font-variant-numeric: lining-nums;
+}
+
+.feat__year span {
+  font-size: 0.5em;
+  color: var(--ink-3);
+}
+
+.landmarks {
+  margin: 8px 0 14px;
+  padding-left: 1.4em;
+}
+
+.landmarks li {
+  font-size: 1.06rem;
+  line-height: 1.5;
+}
+
+.landmarks li + li {
+  margin-top: 0.4em;
+}
+
+.landmarks li::marker {
+  font-family: var(--font-sc);
+  color: var(--rubric);
+}
+
+.landmarks b {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.feat--seen {
+  padding: 14px 18px;
+  font-size: 1.06rem;
+  line-height: 1.55;
+  background: color-mix(in oklab, var(--paper-2) 70%, transparent);
+  border-left: 2px solid var(--cloth-ink);
+}
+
+.feat__sigil {
+  margin-top: 0.5em;
+}
+
+.tempo-scale {
+  display: flex;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.tempo-scale span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 30px;
+  font-family: var(--font-sc);
+  color: var(--ink-3);
+  border: 1px solid var(--rule-2);
+}
+
+.tempo-scale span.on {
+  color: var(--cream);
+  background: var(--cloth);
+  border-color: var(--cloth);
+}
+
+/* end matter of a leaf */
+.filed {
+  max-width: var(--measure);
+  margin-top: 30px;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--ink-3);
+}
+
+.filed .sc {
+  font-style: normal;
+  color: var(--rubric);
+}
+
+.seealso {
+  max-width: var(--measure);
+  margin-top: 30px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule-2);
+}
+
+.seealso__head {
+  font-size: 1.15rem;
+  color: var(--rubric);
+  margin-bottom: 6px;
+}
+
+.runon {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.runon a {
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in oklab, var(--rubric) 60%, transparent);
+  text-underline-offset: 4px;
+}
+
+.runon a:hover {
+  color: var(--rubric);
+}
+
+.runon__folio {
+  margin-left: 4px;
+  font-size: 0.75em;
+  color: var(--ink-3);
+  vertical-align: 0.2em;
+}
+
+.runon--small {
+  font-size: 1.02rem;
+  color: var(--ink-2);
+}
+
+.leaf-foot {
+  max-width: var(--measure);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: 16px;
+  margin-top: 54px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+}
+
+.leaf-foot a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink-2);
+}
+
+.leaf-foot a:hover {
+  color: var(--rubric);
+}
+
+.leaf-foot__folio {
+  font-family: var(--font-sc);
+  color: var(--ink-3);
+}
+
+.leaf-foot .pager__link--next {
+  justify-self: end;
+  color: var(--ink);
+}
+
+/* a sealed leaf */
+.sealedleaf {
+  min-height: calc(100vh - var(--head) - 120px);
+  display: grid;
+  place-items: center;
+  padding: 60px 20px;
+}
+
+.sealedleaf__inner {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  max-width: 520px;
+  text-align: center;
+}
+
+.sealedleaf__wax {
+  padding: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #c9442a, #8f2413 70%);
+  box-shadow: 0 10px 24px -10px rgba(60, 10, 0, 0.6), inset 0 -6px 12px rgba(0, 0, 0, 0.25);
+}
+
+.sealedleaf__folio {
+  color: var(--rubric);
+}
+
+.sealedleaf__title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+}
+
+.sealedleaf__text {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+/* the Witness's own sealed treatise is written entirely in pencil */
+.prose--witness {
+  font-family: var(--font-hand);
+  font-size: 1.08rem;
+  color: var(--pencil);
+  text-align: left;
+}
+
+/* ── narrower ──────────────────────────────────────────────────────────── */
+
+@media (max-width: 1320px) {
+  .recto {
+    padding-right: clamp(24px, 4vw, 56px);
+  }
+  .recto .prose .witness {
+    float: none;
+    width: auto;
+    margin: 1.4em 0;
+    rotate: none;
+  }
+  .recto .prose .witness:nth-of-type(even) {
+    rotate: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  .leafpage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .leafpage > .gutter,
+  .leafpage::before,
+  .leafpage::after {
+    display: none;
+  }
+  .verso {
+    position: relative;
+    top: 0;
+    max-height: none;
+    overflow: visible;
+    border-bottom: 1px solid var(--rule-2);
+  }
+  .verso__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    column-gap: 32px;
+    padding: 28px clamp(16px, 4vw, 40px) 30px;
+  }
+  .verso__inner > * {
+    grid-column: 1;
+  }
+  .verso__plate {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    margin: 0;
+  }
+  .verso__seal {
+    display: none;
+  }
+  .recto {
+    padding: 30px clamp(16px, 4vw, 40px) 60px;
+  }
+}
+
+@media (max-width: 640px) {
+  .verso__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .verso__plate {
+    grid-column: 1;
+    grid-row: auto;
+    margin: 8px 8px 12px;
+  }
+  .argument {
+    font-size: 1.24rem;
+  }
+  .epigraph {
+    padding-left: 12%;
+  }
+  .feat--pigment {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .prose {
+    text-align: left;
+    hyphens: manual;
+  }
+}

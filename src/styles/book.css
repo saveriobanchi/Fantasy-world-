@@ -1,0 +1,400 @@
+/* ── the book's furniture: spreads, pages, plates, tissue, catchwords ───── */
+
+/* an open spread: verso | gutter | recto */
+.spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+  border-bottom: 1px solid var(--rule-2);
+}
+
+.page {
+  position: relative;
+  min-width: 0;
+  padding: clamp(40px, 6vw, 88px) clamp(28px, 4vw, 64px) clamp(48px, 6vw, 88px);
+}
+
+.page--verso {
+  padding-left: clamp(28px, 5.4vw, 92px);
+}
+
+.page--recto {
+  padding-right: clamp(28px, 5.4vw, 92px);
+}
+
+/* the gutter: where the pages meet, a mended crack instead of a fold */
+.gutter {
+  width: 40px;
+  height: 100%;
+  min-height: 100%;
+  overflow: visible;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--ink) 7%, transparent) 46%, color-mix(in oklab, var(--ink) 12%, transparent) 50%, color-mix(in oklab, var(--ink) 7%, transparent) 54%, transparent);
+}
+
+/* ── plates ─────────────────────────────────────────────────────────────── */
+
+.plate {
+  position: relative;
+}
+
+.plate img {
+  width: 100%;
+  height: 100%;
+}
+
+/* keyed specimens print straight onto the paper */
+.plate--float img {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* dense paintings: a plate with its plate-mark */
+.plate--framed {
+  padding: 0;
+  background: var(--paper-2);
+}
+
+.plate--framed img {
+  object-fit: cover;
+}
+
+/* engravings: printed in ink */
+.plate--etch {
+  background: var(--plate) center / cover no-repeat;
+  filter: contrast(1.15) sepia(0.25);
+  mix-blend-mode: multiply;
+}
+
+:root[data-theme='dark'] .plate--etch {
+  filter: invert(0.88) sepia(0.35) contrast(1.05);
+  mix-blend-mode: screen;
+}
+
+:root[data-theme='dark'] .plate--float img {
+  mix-blend-mode: normal;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .plate--etch {
+    filter: invert(0.88) sepia(0.35) contrast(1.05);
+    mix-blend-mode: screen;
+  }
+  :root:not([data-theme='light']) .plate--float img {
+    mix-blend-mode: normal;
+  }
+}
+
+/* ── a plate tipped in under a tissue guard ────────────────────────────── */
+
+.tipped {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.tipped__leaf {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  perspective: 1400px;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px var(--rule-2),
+    0 0 0 9px var(--paper),
+    0 0 0 10px var(--rule),
+    0 24px 40px -26px rgba(40, 20, 0, 0.5);
+}
+
+.tipped__plate {
+  position: absolute;
+  inset: 18px;
+}
+
+.tipped__plate > .plate {
+  position: absolute;
+  inset: 0;
+}
+
+/* the plate-mark: the impression left by the copper plate */
+.tipped__plate::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 1px solid color-mix(in oklab, var(--ink) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, #fff 30%, transparent);
+  pointer-events: none;
+}
+
+.tipped--art .tipped__plate {
+  background: #17100d;
+  display: grid;
+  place-items: center;
+}
+
+.tipped--art .tipped__plate svg {
+  width: 92%;
+  height: auto;
+}
+
+.tissue {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 28px 26px;
+  background: color-mix(in oklab, #f6f1e6 44%, transparent);
+  backdrop-filter: blur(1.6px) saturate(0.7) brightness(1.08);
+  -webkit-backdrop-filter: blur(1.6px) saturate(0.7) brightness(1.08);
+  box-shadow: inset 0 0 40px rgba(120, 100, 70, 0.12);
+  transform-origin: left center;
+  transition:
+    transform 900ms var(--ease-out),
+    opacity 900ms var(--ease-out);
+  pointer-events: none;
+}
+
+.tipped--right .tissue {
+  transform-origin: right center;
+}
+
+:root[data-theme='dark'] .tissue {
+  background: color-mix(in oklab, #2e261c 60%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .tissue {
+    background: color-mix(in oklab, #2e261c 60%, transparent);
+  }
+}
+
+.tissue__caption {
+  max-width: 30ch;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--ink-2);
+}
+
+@media (hover: hover) {
+  .tipped__leaf:hover .tissue {
+    transform: rotateY(-82deg);
+    opacity: 0.2;
+  }
+  .tipped--right .tipped__leaf:hover .tissue {
+    transform: rotateY(82deg);
+  }
+}
+
+.tipped.is-lifted .tissue {
+  transform: rotateY(-82deg);
+  opacity: 0.2;
+}
+
+.tipped--right.is-lifted .tissue {
+  transform: rotateY(82deg);
+}
+
+.tissue__tab {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(135deg, transparent 50%, color-mix(in oklab, var(--paper-3) 90%, transparent) 50%);
+  cursor: pointer;
+}
+
+.tipped--right .tissue__tab {
+  right: auto;
+  left: 0;
+  background: linear-gradient(225deg, transparent 50%, color-mix(in oklab, var(--paper-3) 90%, transparent) 50%);
+}
+
+.tipped figcaption {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.tipped__num {
+  color: var(--rubric);
+}
+
+.tipped__cap {
+  font-style: italic;
+}
+
+.tipped__credit {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  color: var(--ink-3);
+}
+
+/* ── catchwords: the first word of the next leaf, at the foot of this one ─ */
+
+.catchword {
+  display: flex;
+  justify-content: flex-end;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.catchword a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 0;
+  text-decoration: none;
+}
+
+.catchword a:hover i {
+  color: var(--rubric);
+}
+
+.catchword__label {
+  font-size: 0.95rem;
+  color: var(--rubric);
+}
+
+/* ── colour plates: a whole page printed on coloured stock ─────────────── */
+
+.colorplate {
+  position: relative;
+  padding: clamp(48px, 7vw, 104px) clamp(20px, 6vw, 96px);
+  color: var(--cream);
+  background: var(--cloth);
+  isolation: isolate;
+}
+
+.colorplate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tex-washi) center / 480px;
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+
+.colorplate::after {
+  content: '';
+  position: absolute;
+  inset: 16px;
+  border: 1px solid color-mix(in oklab, var(--cream) 40%, transparent);
+  pointer-events: none;
+}
+
+.colorplate__head {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: 900px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+.colorplate__num {
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: color-mix(in oklab, var(--cream) 80%, transparent);
+}
+
+.colorplate__title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  line-height: 1;
+}
+
+.colorplate__note {
+  max-width: 50ch;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: color-mix(in oklab, var(--cream) 86%, transparent);
+}
+
+.colorplate__foot {
+  margin-top: 36px;
+  text-align: center;
+  font-family: var(--font-sc);
+  font-size: 1.1rem;
+}
+
+.colorplate a {
+  color: var(--cream);
+}
+
+/* ── shared: a printed table of facts ───────────────────────────────────── */
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(7.5em, auto) minmax(0, 1fr);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.facts > .fact {
+  display: contents;
+}
+
+.facts dt,
+.facts dd {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts > .fact:last-child dt,
+.facts > .fact:last-child dd {
+  border-bottom: 0;
+}
+
+.facts dt {
+  padding-right: 18px;
+  font-family: var(--font-sc);
+  font-size: 0.98rem;
+  color: var(--rubric);
+}
+
+.facts dd {
+  font-size: 1.02rem;
+  line-height: 1.45;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ── narrow screens: a spread becomes a single page ────────────────────── */
+
+@media (max-width: 900px) {
+  .spread {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gutter {
+    width: 100%;
+    height: 20px;
+    min-height: 0;
+    transform: none;
+    background: none;
+  }
+  .spread > .gutter {
+    display: none;
+  }
+  .page,
+  .page--verso,
+  .page--recto {
+    padding: 36px 18px 40px;
+  }
+  .page--recto {
+    border-top: 1px solid var(--rule);
+  }
+  .colorplate::after {
+    inset: 8px;
+  }
+}

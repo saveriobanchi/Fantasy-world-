@@ -30,10 +30,8 @@ export function Atlas() {
   return (
     <div className="atlas">
       <PageHero page="atlas">
-        <p className="eyebrow">
-          <b>VIII</b> · The Atlas
-        </p>
-        <h1 className="page-head__title display">A continent cut in two</h1>
+        <p className="eyebrow">Bound in at the end · folded once at the Gash</p>
+        <h1 className="page-head__title display">The Atlas</h1>
         <p className="page-head__lede">
           Drawn from the Delvers&apos; surveys, the Lanternwatch ledgers and Collegium charts. Choose a name on the map to read about it. The gold
           line is the Gash; the beads across the north are the lanterns.

@@ -1,16 +1,37 @@
+/**
+ * A gathering of the codex: a half-title page printed on the gathering's
+ * bookcloth (verso, it stays in view) facing the gathering's own list (recto),
+ * set in the form a book would use for that kind of matter.
+ */
 import React, { useMemo, useState } from 'react';
 import { entryHash, GRADE_LABEL, type CollectionId, type Entry, type Grade } from '../lib/codex-types';
-import { useCodex, entriesOf, collectionMeta, aspectColor, str, strs } from '../lib/codex';
-import { EntryCard, worldStyle } from '../components/EntryCard';
+import { useCodex, entriesOf, collectionMeta, aspectColor, str, strs, num, formatYear } from '../lib/codex';
 import { EntrySigil, isSealed } from '../components/bits';
 import { Glyph, ASPECT_GLYPHS } from '../art/glyphs';
 import { GIcon } from '../art/Icons';
-import { Orn } from '../art/Ornament';
 import { pattern } from '../art/patterns';
 import { Plate } from '../components/Plate';
+import { Gutter } from '../components/Spread';
 import { load, save } from '../lib/store';
 import { useReadSet } from '../lib/reading';
-import { entryColor, entryIcon, entryPlate, worldOf, ASPECT_PATTERN, KIND_ICON, PLATES } from '../lib/worlds';
+import { entryIcon, entryPlate, worldOf, ASPECT_PATTERN, PLATES } from '../lib/worlds';
+
+const LIST_TITLE: Partial<Record<CollectionId, string>> = {
+  lore: 'The treatises',
+  veins: 'The Veins, in the order of the Sunderings',
+  aspects: 'A nomenclature of colours',
+  hands: 'The six Hands',
+  concords: 'Concords and Paradoxes',
+  techniques: 'A ledger of workings',
+  characters: 'Dramatis personae',
+  regions: 'A list of plates: lands and cities',
+  factions: 'An armorial of houses and orders',
+  peoples: 'A list of plates: peoples',
+  creatures: 'A list of plates: the bestiary',
+  artifacts: 'A catalogue of relics and materials',
+  deities: 'The Paired, by their Veins',
+  events: 'Annals',
+};
 
 export function CollectionPage({ id }: { id: CollectionId }) {
   const codex = useCodex();
@@ -56,290 +77,347 @@ export function CollectionPage({ id }: { id: CollectionId }) {
     save(`filter:${id}:kind`, k);
   };
 
-  const headStyle = {
-    ...worldStyle(world.color),
-    ['--world-deep' as string]: world.deep,
-    ['--marble' as string]: `url(textures/${world.marble}.webp)`,
-  } as React.CSSProperties;
+  const ids = codex.collections.map((c) => c.id);
+  const at = ids.indexOf(id);
+  const prevC = at > 0 ? collectionMeta(codex, ids[at - 1]) : undefined;
+  const nextC = at < ids.length - 1 ? collectionMeta(codex, ids[at + 1]) : undefined;
+
+  const style = { ['--cloth' as string]: world.color, ['--cloth-deep' as string]: world.deep } as React.CSSProperties;
 
   return (
-    <div className={`collection collection--${id}`} style={headStyle}>
-      <header className="chead">
-        <div className="chead__ground craze-overlay" aria-hidden="true" />
-        <span className="chead__num" aria-hidden="true">
-          {meta.numeral}
-        </span>
-        <div>
-          <p className="eyebrow chead__icon">
-            <GIcon name={world.icon} size={18} /> Collection {meta.numeral} · {all.length} entries
+    <div className={`gathering gathering--${id} collection cloth`} style={style}>
+      <aside className="halftitle" aria-labelledby="gathering-title">
+        <div className="halftitle__inner">
+          <p className="halftitle__kicker sc">Gathering</p>
+          <p className="halftitle__num" aria-hidden="true">
+            {meta.numeral}
           </p>
-          <h1 className="chead__title">{meta.title}</h1>
-          <p className="chead__blurb">{meta.blurb}</p>
+          <h1 id="gathering-title" className="halftitle__title">
+            {meta.title}
+          </h1>
+          <p className="halftitle__count">
+            {all.length} leaves, folios {meta.numeral}·1–{all.length}
+          </p>
+          <div className="halftitle__plate">
+            <Plate plate={PLATES[world.plate]} tint="#f4ecdd" eager />
+          </div>
+          <p className="halftitle__blurb">{meta.blurb}</p>
+          <nav className="halftitle__nav" aria-label="Neighbouring gatherings">
+            {prevC ? (
+              <a href={`#${prevC.id}`}>
+                <span aria-hidden="true">←</span> {prevC.numeral}. {prevC.title}
+              </a>
+            ) : (
+              <span />
+            )}
+            {nextC ? (
+              <a href={`#${nextC.id}`}>
+                {nextC.numeral}. {nextC.title} <span aria-hidden="true">→</span>
+              </a>
+            ) : null}
+          </nav>
         </div>
-        <div className="chead__art">
-          <Plate plate={PLATES[world.plate]} tint={world.color} eager />
-        </div>
-      </header>
+      </aside>
+      <Gutter seed={`gathering-${id}`} />
+      <section className="gathering__recto" aria-labelledby="gathering-list">
+        <h2 id="gathering-list" className="gathering__head">
+          {LIST_TITLE[id] ?? meta.title}
+        </h2>
 
-      <div className="filters" role="search">
-        <label className="filters__search">
-          <span className="visually-hidden">Filter {meta.title}</span>
-          <input type="search" id={`filter-${id}`} placeholder={`Filter ${meta.title.toLowerCase()}…`} value={q} onChange={(e) => setQ(e.target.value)} />
-        </label>
-        {kinds.length > 1 ? (
-          <div className="filters__row" aria-label="Filter by kind">
-            <button type="button" className={`tag filter-tag ${kind === null ? 'is-on' : ''}`} onClick={() => setK(null)} aria-pressed={kind === null}>
-              All
+        <div className="finder filters" role="search">
+          <label className="finder__search filters__search">
+            <span className="visually-hidden">Find in {meta.title}</span>
+            <input type="search" id={`filter-${id}`} placeholder={`Find in this gathering…`} value={q} onChange={(e) => setQ(e.target.value)} />
+          </label>
+          {kinds.length > 1 ? (
+            <p className="finder__kinds filters__row" aria-label="Show one kind">
+              <button type="button" className={`filter-tag ${kind === null ? 'is-on' : ''}`} onClick={() => setK(null)} aria-pressed={kind === null}>
+                all
+              </button>
+              {kinds.map(([k, n]) => (
+                <React.Fragment key={k}>
+                  <span className="finder__dot" aria-hidden="true">
+                    ·
+                  </span>
+                  <button type="button" className={`filter-tag ${kind === k ? 'is-on' : ''}`} onClick={() => setK(kind === k ? null : k)} aria-pressed={kind === k}>
+                    {k.replace(/-/g, ' ')} <sup className="mono">{n}</sup>
+                  </button>
+                </React.Fragment>
+              ))}
+            </p>
+          ) : null}
+          {aspects.length > 1 && id !== 'aspects' ? (
+            <div className="finder__aspects" aria-label="Show one aspect">
+              {aspects.map((a) => (
+                <button
+                  key={a}
+                  type="button"
+                  className={`aspect-dot-btn ${aspect === a ? 'is-on' : ''}`}
+                  style={{ ['--asp' as string]: aspectColor(codex, a) } as React.CSSProperties}
+                  onClick={() => setA(aspect === a ? null : a)}
+                  aria-pressed={aspect === a}
+                  title={codex.entries[a]?.title}
+                >
+                  <Glyph g={ASPECT_GLYPHS[a]} size={16} width={1.7} stroke="rgba(20,12,6,.85)" />
+                  <span className="visually-hidden">{codex.entries[a]?.title}</span>
+                </button>
+              ))}
+            </div>
+          ) : null}
+        </div>
+
+        {shown.length ? (
+          <Listing id={id} entries={shown} />
+        ) : (
+          <div className="empty">
+            <p>No leaf in {meta.title} answers to these marks.</p>
+            <button
+              type="button"
+              className="btn btn--sm"
+              onClick={() => {
+                setQ('');
+                setA(null);
+                setK(null);
+              }}
+            >
+              Clear the marks
             </button>
-            {kinds.map(([k, n]) => (
-              <button key={k} type="button" className={`tag filter-tag ${kind === k ? 'is-on' : ''}`} onClick={() => setK(kind === k ? null : k)} aria-pressed={kind === k}>
-                {k.replace(/-/g, ' ')} <span className="muted">{n}</span>
-              </button>
-            ))}
           </div>
-        ) : null}
-        {aspects.length > 1 && id !== 'aspects' ? (
-          <div className="filters__row filters__aspects" aria-label="Filter by aspect">
-            {aspects.map((a) => (
-              <button
-                key={a}
-                type="button"
-                className={`aspect-dot-btn ${aspect === a ? 'is-on' : ''}`}
-                style={{ ['--asp' as string]: aspectColor(codex, a) } as React.CSSProperties}
-                onClick={() => setA(aspect === a ? null : a)}
-                aria-pressed={aspect === a}
-                title={codex.entries[a]?.title}
-              >
-                <Glyph g={ASPECT_GLYPHS[a]} size={18} width={1.7} />
-                <span className="visually-hidden">{codex.entries[a]?.title}</span>
-              </button>
-            ))}
-          </div>
-        ) : null}
-      </div>
-
-      {shown.length ? (
-        <Layout id={id} entries={shown} />
-      ) : (
-        <div className="empty">
-          <p>No entry in {meta.title} matches these filters.</p>
-          <button
-            type="button"
-            className="btn btn--sm"
-            onClick={() => {
-              setQ('');
-              setA(null);
-              setK(null);
-            }}
-          >
-            Clear filters
-          </button>
-        </div>
-      )}
+        )}
+      </section>
     </div>
   );
 }
 
-function Layout({ id, entries }: { id: CollectionId; entries: Entry[] }) {
+function Listing({ id, entries }: { id: CollectionId; entries: Entry[] }) {
   switch (id) {
     case 'characters':
-      return <Portraits entries={entries} />;
+      return <Personae entries={entries} />;
     case 'creatures':
     case 'regions':
     case 'peoples':
-      return <Bestiary entries={entries} />;
+      return <PlateList entries={entries} />;
     case 'factions':
-      return <Heraldry entries={entries} />;
+      return <Armorial entries={entries} />;
     case 'artifacts':
-      return <Cabinet entries={entries} />;
-    case 'lore':
-      return <Shelf entries={entries} />;
+      return <Catalogue entries={entries} />;
     case 'aspects':
-      return <Pigments entries={entries} />;
+      return <Nomenclature entries={entries} />;
     case 'techniques':
-      return <TechniqueLedger entries={entries} />;
+      return <Workings entries={entries} />;
+    case 'events':
+      return <Annals entries={entries} />;
     default:
-      return (
-        <div className={`card-grid card-grid--${id}`}>
-          {entries.map((e) => (
-            <EntryCard key={e.slug} entry={e} />
-          ))}
-        </div>
-      );
+      return <TocListing entries={entries} />;
   }
 }
 
-function useColor() {
-  const codex = useCodex();
-  return (e: Entry) => entryColor(e, (a) => aspectColor(codex, a));
-}
-
-function Portraits({ entries }: { entries: Entry[] }) {
-  const codex = useCodex();
-  const color = useColor();
-  return (
-    <div className="portraits">
-      {entries.map((e) => {
-        const faction = strs(e.data.factions)[0];
-        return (
-          <a key={e.slug} className="portrait-card" href={entryHash('characters', e.slug)} style={worldStyle(color(e))}>
-            <Orn name="frame10" ink="world" />
-            <EntrySigil entry={e} size={132} />
-            <span className="portrait-card__name">{e.title}</span>
-            {e.epithet ? <span className="portrait-card__epithet">{e.epithet}</span> : null}
-            <span className="portrait-card__meta">
-              {GRADE_LABEL[(e.data.grade as Grade) ?? 'none']}
-              {faction ? ` · ${codex.entries[faction]?.title ?? ''}` : ''}
-            </span>
-            <span className="portrait-card__sum">{e.summary}</span>
-          </a>
-        );
-      })}
-    </div>
-  );
-}
-
-function Bestiary({ entries }: { entries: Entry[] }) {
-  const codex = useCodex();
-  const color = useColor();
-  return (
-    <div className="bestiary">
-      {entries.map((e) => {
-        const c = color(e);
-        const grade = e.data.grade as Grade | undefined;
-        return (
-          <a key={e.slug} className="beast" href={entryHash(e.collection, e.slug)} style={worldStyle(c)}>
-            <span className="beast__art">
-              <Plate plate={entryPlate(e, (s) => codex.entries[s])} tint={c} />
-              {grade && grade !== 'none' ? <span className="beast__grade">{GRADE_LABEL[grade]}</span> : null}
-              {e.collection === 'regions' && str(e.data.kind) ? <span className="beast__grade">{str(e.data.kind)}</span> : null}
-            </span>
-            <span className="beast__icon medallion" style={{ ['--size' as string]: '54px' } as React.CSSProperties}>
-              <GIcon name={entryIcon(e)} />
-            </span>
-            <span className="beast__body">
-              <span className="beast__title">{e.title}</span>
-              {e.epithet ? <span className="card__epithet">{e.epithet}</span> : null}
-              <span className="beast__sum">{e.summary}</span>
-            </span>
-          </a>
-        );
-      })}
-    </div>
-  );
-}
-
-function Heraldry({ entries }: { entries: Entry[] }) {
-  return (
-    <div className="heraldry">
-      {entries.map((e) => {
-        const cols = strs(e.data.colors);
-        const c1 = cols[0] ?? '#5b1d14';
-        const c2 = cols[1] ? `color-mix(in oklab, ${cols[0]} 70%, #000)` : `color-mix(in oklab, ${c1} 60%, #000)`;
-        const c3 = cols[1] ?? cols[2] ?? '#f2d48a';
-        return (
-          <a
-            key={e.slug}
-            className="banner"
-            href={entryHash('factions', e.slug)}
-            style={{ ['--c1' as string]: c1, ['--c2' as string]: c2, ['--c3' as string]: c3 } as React.CSSProperties}
-          >
-            <span className="banner__rod" aria-hidden="true" />
-            <span className="banner__cloth">
-              <GIcon name={entryIcon(e)} />
-            </span>
-            <span className="banner__name">{e.title}</span>
-            {str(e.data.words) ? <span className="banner__words">“{str(e.data.words)}”</span> : null}
-            <span className="banner__kind">{(str(e.data.kind) ?? '').replace('-', ' ')}</span>
-          </a>
-        );
-      })}
-    </div>
-  );
-}
-
-function Cabinet({ entries }: { entries: Entry[] }) {
-  return (
-    <div className="cabinet">
-      {entries.map((e) => (
-        <a key={e.slug} className="relic" href={entryHash('artifacts', e.slug)}>
-          {e.data.lost ? <span className="tag tag--seal">Lost</span> : null}
-          <GIcon name={entryIcon(e)} />
-          <span className="relic__name">{e.title}</span>
-          {e.epithet ? <span className="card__epithet">{e.epithet}</span> : null}
-          <span className="relic__sum">{e.summary}</span>
-        </a>
-      ))}
-    </div>
-  );
-}
-
-const SHELF_COLORS: [string, string][] = [
-  ['#7a2a1a', '#3d130b'],
-  ['#1d3a52', '#0d1d2a'],
-  ['#3f4a1f', '#1d230d'],
-  ['#4a2a4f', '#23122a'],
-  ['#5a3d17', '#2a1b09'],
-  ['#14423b', '#08201c'],
-];
-
-function Shelf({ entries }: { entries: Entry[] }) {
+/** A line in a gathering's contents: folio, title, leaders, a note on the right. */
+function TocListing({ entries }: { entries: Entry[] }) {
   const read = useReadSet();
   return (
-    <>
-      <div className="shelf" role="list">
-        {entries.map((e, i) => {
-          const sealed = isSealed(e, read.size, read);
-          const [c1, c2] = SHELF_COLORS[i % SHELF_COLORS.length];
-          const h = 280 + ((e.words % 7) * 14);
-          return (
-            <a
-              key={e.slug}
-              role="listitem"
-              className={`spine-book ${sealed ? 'spine-book--sealed' : ''}`}
-              href={entryHash('lore', e.slug)}
-              style={{ ['--c1' as string]: c1, ['--c2' as string]: c2, ['--h' as string]: `${h}px` } as React.CSSProperties}
-              title={e.summary}
-            >
-              <span className="spine-book__band" aria-hidden="true" />
-              <span className="spine-book__title">{sealed ? 'Sealed' : e.title}</span>
-              <GIcon name={entryIcon(e)} />
+    <ol className="toc-list">
+      {entries.map((e) => {
+        const sealed = isSealed(e, read.size, read);
+        const note = str(e.data.rarity) ?? str(e.data.kind) ?? str(e.data.axis) ?? str(e.data.tempoName) ?? '';
+        return (
+          <li key={e.slug} className={`card ${sealed ? 'card--sealed' : ''} ${read.has(e.slug) ? 'is-read' : ''}`}>
+            <a href={entryHash(e.collection, e.slug)} className="toc-line">
+              <span className="toc-line__folio mono">{e.folio}</span>
+              <span className="toc-line__body">
+                <span className="toc-line__head">
+                  <span className="toc-line__title">{sealed ? 'A leaf sealed in vermilion' : e.title}</span>
+                  {!sealed && e.epithet ? <i className="toc-line__epithet">, {e.epithet}</i> : null}
+                  <span className="leader" aria-hidden="true" />
+                  <span className="toc-line__note">{sealed ? 'sealed' : note.replace(/-/g, ' ')}</span>
+                </span>
+                {!sealed ? <span className="toc-line__sum">{e.summary}</span> : null}
+              </span>
             </a>
-          );
-        })}
-      </div>
-      <div className="card-grid" style={{ marginTop: 32 }}>
-        {entries.map((e) => (
-          <EntryCard key={e.slug} entry={e} compact />
-        ))}
-      </div>
-    </>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
-function Pigments({ entries }: { entries: Entry[] }) {
+/** Dramatis personae, set as a playbill. */
+function Personae({ entries }: { entries: Entry[] }) {
+  const codex = useCodex();
   return (
-    <div className="pigments">
+    <ol className="personae">
       {entries.map((e) => {
-        const c = str(e.data.color) ?? '#e2ae48';
+        const faction = strs(e.data.factions)[0];
+        const grade = (e.data.grade as Grade) ?? 'none';
+        const alive = str(e.data.alive);
         return (
-          <a
-            key={e.slug}
-            className="pigment-card"
-            href={entryHash('aspects', e.slug)}
-            style={{ ['--asp' as string]: c, ['--pattern' as string]: pattern(ASPECT_PATTERN[e.slug] ?? 'seigaiha', 'rgba(0,0,0,.16)') } as React.CSSProperties}
-          >
-            <span className="pigment-card__swatch">
-              <Glyph g={ASPECT_GLYPHS[e.slug]} size={64} stroke="rgba(10,6,2,.72)" width={1.4} />
-            </span>
-            <span className="pigment-card__name">{e.title}</span>
-            <span className="pigment-card__meta">
-              {str(e.data.pigment)} · {ASPECT_PATTERN[e.slug]}
-            </span>
-          </a>
+          <li key={e.slug} className="portrait-card">
+            <a href={entryHash('characters', e.slug)} className="persona-line">
+              <span className="persona-line__sigil">
+                <EntrySigil entry={e} size={58} />
+              </span>
+              <span className="persona-line__text">
+                <span className="persona-line__name">
+                  {e.title}
+                  {e.epithet ? <i>, {e.epithet}</i> : null}
+                </span>
+                <span className="persona-line__role">
+                  {[faction ? `of ${codex.entries[faction]?.title ?? ''}` : '', grade !== 'none' ? GRADE_LABEL[grade] : '', alive && alive !== 'living' ? alive : '']
+                    .filter(Boolean)
+                    .join('; ')}
+                </span>
+              </span>
+            </a>
+          </li>
         );
       })}
-    </div>
+    </ol>
+  );
+}
+
+/** Plates of beasts, places and peoples, each with its plate number. */
+function PlateList({ entries }: { entries: Entry[] }) {
+  const codex = useCodex();
+  return (
+    <ol className="platelist">
+      {entries.map((e) => {
+        const grade = e.data.grade as Grade | undefined;
+        const badge = grade && grade !== 'none' ? GRADE_LABEL[grade] : str(e.data.kind);
+        return (
+          <li key={e.slug} className="beast">
+            <a href={entryHash(e.collection, e.slug)} className="platelist__item">
+              <span className="platelist__plate">
+                <Plate plate={entryPlate(e, (s) => codex.entries[s])} />
+              </span>
+              <span className="platelist__cap">
+                <span className="platelist__num sc">Pl. {e.folio}</span>
+                <span className="platelist__title">{e.title}</span>
+                {e.epithet ? <i className="platelist__epithet">{e.epithet}</i> : null}
+                {badge ? <span className="platelist__badge">{badge.replace(/-/g, ' ')}</span> : null}
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/** An armorial: each house's shield in its own tinctures. */
+function Armorial({ entries }: { entries: Entry[] }) {
+  return (
+    <ol className="armorial heraldry">
+      {entries.map((e) => {
+        const cols = strs(e.data.colors);
+        const field = cols[0] ?? '#7a1f1c';
+        const ord = cols[1] ?? '#e3c06a';
+        const charge = cols[2] && cols[2] !== field ? cols[2] : ord;
+        const seed = e.slug.length % 4;
+        return (
+          <li key={e.slug} className="banner">
+            <a href={entryHash('factions', e.slug)} className="arms">
+              <svg className="arms__shield" viewBox="0 0 120 140" aria-hidden="true">
+                <defs>
+                  <clipPath id={`sh-${e.slug}`}>
+                    <path d="M6 6h108v54c0 40-26 64-54 76C32 124 6 100 6 60z" />
+                  </clipPath>
+                </defs>
+                <g clipPath={`url(#sh-${e.slug})`}>
+                  <rect width="120" height="140" fill={field} />
+                  {seed === 0 ? <rect width="120" height="36" fill={ord} /> : null}
+                  {seed === 1 ? <path d="M-10 20 L40 -10 L130 120 L80 150Z" fill={ord} /> : null}
+                  {seed === 2 ? <rect x="46" width="28" height="140" fill={ord} /> : null}
+                  {seed === 3 ? <path d="M0 96 L60 62 L120 96 V140 H0Z" fill={ord} /> : null}
+                </g>
+                <path d="M6 6h108v54c0 40-26 64-54 76C32 124 6 100 6 60z" fill="none" stroke="currentColor" strokeWidth="2.2" />
+              </svg>
+              <span className="arms__charge" style={{ color: seed === 0 || seed === 2 ? charge : charge }} aria-hidden="true">
+                <GIcon name={entryIcon(e)} size={46} />
+              </span>
+              <span className="arms__name">{e.title}</span>
+              {str(e.data.words) ? <i className="arms__words">“{str(e.data.words)}”</i> : null}
+              {str(e.data.kind) ? <span className="arms__kind">{str(e.data.kind)!.replace(/-/g, ' ')}</span> : null}
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/** A catalogue raisonné of relics: number, object, description. */
+function Catalogue({ entries }: { entries: Entry[] }) {
+  return (
+    <ol className="catalogue cabinet">
+      {entries.map((e, i) => (
+        <li key={e.slug} className="relic">
+          <a href={entryHash('artifacts', e.slug)} className="catalogue__item">
+            <span className="catalogue__no">No. {i + 1}</span>
+            <span className="catalogue__obj" aria-hidden="true">
+              <GIcon name={entryIcon(e)} size={56} />
+            </span>
+            <span className="catalogue__text">
+              <span className="catalogue__title">
+                {e.title}
+                {e.epithet ? <i>, {e.epithet}</i> : null}
+              </span>
+              <span className="catalogue__meta">
+                {str(e.data.kind)}
+                {e.data.lost === true ? <b className="catalogue__lost"> · lost</b> : null}
+              </span>
+              <span className="catalogue__sum">{e.summary}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** After Werner's Nomenclature of Colours: a painted chip beside each name. */
+function Nomenclature({ entries }: { entries: Entry[] }) {
+  const codex = useCodex();
+  return (
+    <table className="nomen pigments">
+      <thead>
+        <tr>
+          <th scope="col">No.</th>
+          <th scope="col">Chip</th>
+          <th scope="col">Name</th>
+          <th scope="col">Pigment</th>
+          <th scope="col">Opposite</th>
+        </tr>
+      </thead>
+      <tbody>
+        {entries.map((e, i) => {
+          const c = str(e.data.color) ?? '#e2ae48';
+          const opp = codex.entries[str(e.data.opposite) ?? ''];
+          return (
+            <tr key={e.slug} className="pigment-card">
+              <td className="nomen__no mono">{i + 1}</td>
+              <td>
+                <a
+                  href={entryHash('aspects', e.slug)}
+                  className="nomen__chip"
+                  style={{ ['--asp' as string]: c, ['--pattern' as string]: pattern(ASPECT_PATTERN[e.slug] ?? 'seigaiha', 'rgba(0,0,0,.18)') } as React.CSSProperties}
+                  aria-label={e.title}
+                >
+                  <Glyph g={ASPECT_GLYPHS[e.slug]} size={26} stroke="rgba(10,6,2,.75)" width={1.5} />
+                </a>
+              </td>
+              <td>
+                <a href={entryHash('aspects', e.slug)} className="nomen__name">
+                  {e.title}
+                </a>
+                <span className="nomen__ess">{str(e.data.essence)}</span>
+              </td>
+              <td className="nomen__pig">{str(e.data.pigment)}</td>
+              <td className="nomen__opp">{opp ? <a href={entryHash('aspects', opp.slug)}>{opp.title}</a> : '—'}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
   );
 }
 
@@ -356,38 +434,60 @@ const KIND_TITLE: Record<string, string> = {
   stitch: 'Stitches',
 };
 
-function TechniqueLedger({ entries }: { entries: Entry[] }) {
-  const color = useColor();
+/** The ledger of workings, grouped by kind, with each Law quoted. */
+function Workings({ entries }: { entries: Entry[] }) {
   return (
-    <div className="tledger">
+    <div className="ledger-book tledger">
       {KIND_ORDER.map((k) => {
         const list = entries.filter((e) => str(e.data.kind) === k);
         if (!list.length) return null;
         return (
-          <section key={k} className="tledger__group" aria-label={KIND_TITLE[k]}>
-            <h2>
-              <GIcon name={KIND_ICON[k]} /> {KIND_TITLE[k]} <span className="mono muted">{list.length}</span>
-            </h2>
-            {list.map((e) => {
-              const law = str(e.data.law) ?? str(e.data.vow);
-              return (
-                <a key={e.slug} className="trow" href={entryHash('techniques', e.slug)} style={worldStyle(color(e))}>
-                  <EntrySigil entry={e} size={48} />
-                  <span className="trow__title">
-                    {e.title}
-                    {e.epithet ? <small>{e.epithet}</small> : null}
-                  </span>
-                  <span className="trow__law">
-                    <b>{str(e.data.law) ? 'LAW' : 'VOW'}</b>
-                    {law}
-                  </span>
-                  <span className="trow__grade mono">{GRADE_LABEL[(e.data.grade as Grade) ?? 'none']}</span>
-                </a>
-              );
-            })}
+          <section key={k} className="ledger-book__group" aria-label={KIND_TITLE[k]}>
+            <h3 className="ledger-book__kind">
+              {KIND_TITLE[k]} <span className="mono">{list.length}</span>
+            </h3>
+            <ol>
+              {list.map((e) => {
+                const law = str(e.data.law) ?? str(e.data.vow);
+                return (
+                  <li key={e.slug} className="trow">
+                    <a href={entryHash('techniques', e.slug)} className="working">
+                      <span className="working__name">
+                        {e.title}
+                        {e.epithet ? <i>{e.epithet}</i> : null}
+                      </span>
+                      <span className="working__law">
+                        <b className="sc">{str(e.data.law) ? 'Law.' : 'Vow.'}</b> {law}
+                      </span>
+                      <span className="working__grade">{GRADE_LABEL[(e.data.grade as Grade) ?? 'none']}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ol>
           </section>
         );
       })}
     </div>
+  );
+}
+
+/** Annals: the year in the margin, the event beside it. */
+function Annals({ entries }: { entries: Entry[] }) {
+  const sorted = [...entries].sort((a, b) => (num(a.data.year) ?? 0) - (num(b.data.year) ?? 0));
+  return (
+    <ol className="annals">
+      {sorted.map((e) => (
+        <li key={e.slug}>
+          <a href={entryHash('events', e.slug)} className="annal">
+            <span className="annal__year">{formatYear(num(e.data.year))}</span>
+            <span className="annal__body">
+              <span className="annal__title">{e.title}</span>
+              <span className="annal__sum">{e.summary}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
   );
 }

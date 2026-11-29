@@ -1,63 +1,86 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   ESKAR · design tokens
-   Concept: a scholar's lacquered codex of a broken world. Every page is a
-   shard; the gold runs in the cracks. Dark = urushi lacquer, light = washi.
-   Layout: a lacquered spine on the left, a reading column with a ledger beside it.
+   ESKAR · tokens for the bound codex
+   Paper and ink first. Rubric red marks what a scribe would have marked in red;
+   gold appears only where the book was broken and mended (the seams). Each
+   gathering has a bookcloth colour, used as flat full-page fields and on its
+   thumb-index tab. Dark mode is the same book read by lamplight.
+   Old token names (--ground, --gold, --gold-ink …) are kept and re-pointed so
+   every instrument picks up the new system.
    ───────────────────────────────────────────────────────────────────────────── */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* grounds — urushi lacquer, warm brown-black */
-  --ground: #0e0b09;
-  --ground-2: #15110d;
-  --ground-3: #1d1712;
-  --ground-4: #271f18;
-  --ground-sheen: #2f2419;
+  /* paper */
+  --paper: #efe6d3;
+  --paper-2: #e6dbc4;
+  --paper-3: #dccfb3;
+  --paper-4: #cdbd9c;
+  --paper-edge: #d9ccae;
+  --board: #a3301c; /* the lacquered cover: negoro red */
+  --board-under: #1c1210; /* the black lacquer under the red */
 
-  /* ink — washi on lacquer */
-  --ink: #efe6d4;
-  --ink-2: #c4b8a2;
-  --ink-3: #958a78;
+  /* ink */
+  --ink: #1d1814;
+  --ink-2: #463c31;
+  --ink-3: #6b5d4d;
+  --pencil: #5e5a55;
+  --cream: #f4ecdd; /* type on bookcloth */
 
   /* rules */
-  --rule: #33291f;
-  --rule-2: #4d3f2e;
+  --rule: #cdbe9f;
+  --rule-2: #a8966f;
 
-  /* gold leaf */
-  --gold: #e2ae48;
-  --gold-hi: #ffd98a;
-  --gold-lo: #8e6a22;
-  --gold-ink: #e9b954;
-  --gold-glow: rgba(255, 196, 92, 0.35);
+  /* rubrication and the seam */
+  --rubric: #b3301a;
+  --rubric-2: #8f2413;
+  --seam: #b8913a;
+  --seam-hi: #e3c06a;
+  --seam-lo: #7a5c1e;
 
-  /* seal vermilion, pale ash */
-  --seal: #d8452f;
-  --seal-ink: #f06a52;
-  --pale: #c9d0d2;
+  /* the current gathering's cloth (set per page) */
+  --cloth: #9e3222;
+  --cloth-deep: #5a1a10;
+  --cloth-mix: 100%;
+  --cloth-ink: color-mix(in oklab, var(--cloth) var(--cloth-mix), var(--ink));
 
-  /* how strongly aspect pigments show as text/lines (dark shows them pure) */
-  --asp-mix: 100%;
-
-  --shadow: 0 1px 0 rgba(255, 220, 160, 0.04), 0 18px 40px -18px rgba(0, 0, 0, 0.7);
-  --grain-opacity: 0.07;
+  /* compatibility: the old names, re-pointed */
+  --ground: var(--paper);
+  --ground-2: var(--paper-2);
+  --ground-3: var(--paper-3);
+  --ground-4: var(--paper-4);
+  --ground-sheen: #f7f1e4;
+  --gold: var(--rubric);
+  --gold-hi: #d24a2c;
+  --gold-lo: var(--rubric-2);
+  --gold-ink: var(--rubric);
+  --gold-glow: transparent;
+  --seal: var(--rubric);
+  --seal-ink: var(--rubric);
+  --pale: #5f6b70;
+  --asp-mix: 62%;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.5), 0 14px 26px -18px rgba(50, 30, 10, 0.45);
+  --paper-grain: 0.5;
 
   /* type */
-  --font-display: 'Castoro Titling', 'Castoro', 'Iowan Old Style', Georgia, serif;
-  --font-serif: 'Castoro', 'Iowan Old Style', Georgia, serif;
-  --font-text: 'Literata', 'Iowan Old Style', Georgia, serif;
-  --font-brush: 'Yuji Syuku', 'Castoro', Georgia, serif;
-  --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-display: 'IM Fell English', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sc: 'IM Fell English SC', 'IM Fell English', 'Iowan Old Style', Georgia, serif;
+  --font-serif: 'IM Fell English', 'Iowan Old Style', Georgia, serif;
+  --font-text: 'Alegreya', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-ui: 'Alegreya Sans', 'Gill Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-hand: 'Klee One', 'Bradley Hand', 'Segoe Print', cursive;
+  --font-brush: var(--font-hand);
+  --font-mono: var(--font-ui);
 
-  /* scale (1.25 minor third, big jump to display) */
+  /* scale: a long jump from text to display */
   --t-xs: 0.875rem;
   --t-sm: 0.9375rem;
   --t-md: 1.0625rem;
   --t-lg: 1.3125rem;
   --t-xl: 1.75rem;
-  --t-2xl: clamp(2rem, 3.4vw, 2.75rem);
-  --t-3xl: clamp(2.6rem, 6vw, 5rem);
-  --t-hero: clamp(4.2rem, 15vw, 13.5rem);
+  --t-2xl: clamp(2rem, 3.2vw, 2.75rem);
+  --t-3xl: clamp(2.8rem, 6vw, 5.4rem);
+  --t-hero: clamp(5rem, 17vw, 15rem);
 
   --space-1: 4px;
   --space-2: 8px;
@@ -69,87 +92,68 @@
   --space-8: 72px;
   --space-9: 112px;
 
-  --radius: 2px;
-  --spine: 248px;
-  --measure: 68ch;
+  --radius: 0px;
+  --head: 56px; /* running head */
+  --thumbs: 46px; /* fore-edge thumb index */
+  --measure: 34em;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark']) {
-    color-scheme: light;
-    --ground: #f1e9da;
-    --ground-2: #e9dfcc;
-    --ground-3: #e0d4bd;
-    --ground-4: #d4c6ab;
-    --ground-sheen: #f8f2e6;
-    --ink: #1b1511;
-    --ink-2: #463b30;
-    --ink-3: #66594b;
-    --rule: #d3c4a8;
-    --rule-2: #b9a785;
-    --gold: #a8781c;
-    --gold-hi: #d29a33;
-    --gold-lo: #6e4e10;
-    --gold-ink: #85600f;
-    --gold-glow: rgba(190, 130, 30, 0.22);
-    --seal: #b4321f;
-    --seal-ink: #a92c1a;
-    --pale: #6c787d;
-    --asp-mix: 58%;
-    --shadow: 0 1px 0 rgba(255, 255, 255, 0.6), 0 16px 32px -20px rgba(60, 40, 10, 0.35);
-    --grain-opacity: 0.1;
+/* lamplight: the same book, read at night */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --paper: #1f1913;
+    --paper-2: #272018;
+    --paper-3: #31281e;
+    --paper-4: #3d3226;
+    --paper-edge: #2b231a;
+    --ink: #efe5d1;
+    --ink-2: #cdbfa6;
+    --ink-3: #a29379;
+    --pencil: #b9b1a4;
+    --rule: #3e3326;
+    --rule-2: #5a4b37;
+    --rubric: #e46b4c;
+    --rubric-2: #c4553a;
+    --seam: #d8b055;
+    --seam-hi: #f2d388;
+    --seam-lo: #8a6a26;
+    --cloth-mix: 46%;
+    --ground-sheen: #2a2219;
+    --gold-hi: #f08a6a;
+    --pale: #9fb0b6;
+    --asp-mix: 100%;
+    --shadow: 0 16px 30px -18px rgba(0, 0, 0, 0.8);
+    --paper-grain: 0.18;
   }
-}
-
-:root[data-theme='light'] {
-  color-scheme: light;
-  --ground: #f1e9da;
-  --ground-2: #e9dfcc;
-  --ground-3: #e0d4bd;
-  --ground-4: #d4c6ab;
-  --ground-sheen: #f8f2e6;
-  --ink: #1b1511;
-  --ink-2: #463b30;
-  --ink-3: #66594b;
-  --rule: #d3c4a8;
-  --rule-2: #b9a785;
-  --gold: #a8781c;
-  --gold-hi: #d29a33;
-  --gold-lo: #6e4e10;
-  --gold-ink: #85600f;
-  --gold-glow: rgba(190, 130, 30, 0.22);
-  --seal: #b4321f;
-  --seal-ink: #a92c1a;
-  --pale: #6c787d;
-  --asp-mix: 58%;
-  --shadow: 0 1px 0 rgba(255, 255, 255, 0.6), 0 16px 32px -20px rgba(60, 40, 10, 0.35);
-  --grain-opacity: 0.1;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --ground: #0e0b09;
-  --ground-2: #15110d;
-  --ground-3: #1d1712;
-  --ground-4: #271f18;
-  --ground-sheen: #2f2419;
-  --ink: #efe6d4;
-  --ink-2: #c4b8a2;
-  --ink-3: #958a78;
-  --rule: #33291f;
-  --rule-2: #4d3f2e;
-  --gold: #e2ae48;
-  --gold-hi: #ffd98a;
-  --gold-lo: #8e6a22;
-  --gold-ink: #e9b954;
-  --gold-glow: rgba(255, 196, 92, 0.35);
-  --seal: #d8452f;
-  --seal-ink: #f06a52;
-  --pale: #c9d0d2;
+  --paper: #1f1913;
+  --paper-2: #272018;
+  --paper-3: #31281e;
+  --paper-4: #3d3226;
+  --paper-edge: #2b231a;
+  --ink: #efe5d1;
+  --ink-2: #cdbfa6;
+  --ink-3: #a29379;
+  --pencil: #b9b1a4;
+  --rule: #3e3326;
+  --rule-2: #5a4b37;
+  --rubric: #e46b4c;
+  --rubric-2: #c4553a;
+  --seam: #d8b055;
+  --seam-hi: #f2d388;
+  --seam-lo: #8a6a26;
+  --cloth-mix: 46%;
+  --ground-sheen: #2a2219;
+  --gold-hi: #f08a6a;
+  --pale: #9fb0b6;
   --asp-mix: 100%;
-  --shadow: 0 1px 0 rgba(255, 220, 160, 0.04), 0 18px 40px -18px rgba(0, 0, 0, 0.7);
-  --grain-opacity: 0.07;
+  --shadow: 0 16px 30px -18px rgba(0, 0, 0, 0.8);
+  --paper-grain: 0.18;
 }

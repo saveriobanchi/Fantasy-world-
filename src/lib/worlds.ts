@@ -76,20 +76,20 @@ export interface World {
 }
 
 export const WORLDS: Record<CollectionId, World> = {
-  lore: { color: '#e0563c', deep: '#5e160e', icon: 'open-book', plate: 'h-golden-star', marble: 'marble-seal' },
-  veins: { color: '#e9b44c', deep: '#4d3510', icon: 'earth-crack', plate: 'h-white-crack', marble: 'marble-gold' },
-  aspects: { color: '#ecca5e', deep: '#3f2f0c', icon: 'crystal-shine', plate: 'h-pigments', marble: 'marble-seal' },
-  hands: { color: '#d39a5c', deep: '#43260f', icon: 'magic-palm', plate: 'h-red-stars', marble: 'marble-gold' },
-  concords: { color: '#a990f2', deep: '#271c4d', icon: 'triorb', plate: 'h-paired-green', marble: 'marble-indigo' },
-  techniques: { color: '#7091f2', deep: '#121c45', icon: 'book-aura', plate: 'h-radiolaria-dark', marble: 'marble-indigo' },
-  characters: { color: '#ea7690', deep: '#4a1220', icon: 'hooded-figure', plate: 'd-horses', marble: 'marble-seal' },
-  regions: { color: '#44c6aa', deep: '#0d3a31', icon: 'mountains', plate: 'h-forest', marble: 'marble-verdigris' },
-  factions: { color: '#df5a42', deep: '#4b130c', icon: 'knight-banner', plate: 'h-heraldic', marble: 'marble-seal' },
-  peoples: { color: '#d8a86a', deep: '#45300f', icon: 'village', plate: 'h-orchids', marble: 'marble-ink' },
-  creatures: { color: '#5cca7a', deep: '#0f3a1d', icon: 'dragon-head', plate: 'h-lizards', marble: 'marble-verdigris' },
-  artifacts: { color: '#e3bd5f', deep: '#45320c', icon: 'jeweled-chalice', plate: 'h-shells', marble: 'marble-gold' },
-  deities: { color: '#9790f5', deep: '#1f1b52', icon: 'nested-eclipses', plate: 'h-gold-jelly', marble: 'marble-indigo' },
-  events: { color: '#f29a46', deep: '#4d2508', icon: 'hourglass', plate: 'd-army', marble: 'marble-ink' },
+  lore: { color: '#9E3222', deep: '#5A1A10', icon: 'open-book', plate: 'h-golden-star', marble: 'marble-seal' },
+  veins: { color: '#8A5A12', deep: '#4A300A', icon: 'earth-crack', plate: 'h-white-crack', marble: 'marble-gold' },
+  aspects: { color: '#7A5F12', deep: '#43340A', icon: 'crystal-shine', plate: 'h-pigments', marble: 'marble-seal' },
+  hands: { color: '#8E4A26', deep: '#4C2614', icon: 'magic-palm', plate: 'h-red-stars', marble: 'marble-gold' },
+  concords: { color: '#5A3768', deep: '#2F1C37', icon: 'triorb', plate: 'h-paired-green', marble: 'marble-indigo' },
+  techniques: { color: '#2D4573', deep: '#17243E', icon: 'book-aura', plate: 'h-radiolaria-dark', marble: 'marble-indigo' },
+  characters: { color: '#8F3550', deep: '#4C1B2A', icon: 'hooded-figure', plate: 'd-horses', marble: 'marble-seal' },
+  regions: { color: '#2F6B5F', deep: '#173832', icon: 'mountains', plate: 'h-forest', marble: 'marble-verdigris' },
+  factions: { color: '#7A1F1C', deep: '#40100E', icon: 'knight-banner', plate: 'h-heraldic', marble: 'marble-seal' },
+  peoples: { color: '#5C6328', deep: '#303414', icon: 'village', plate: 'h-orchids', marble: 'marble-ink' },
+  creatures: { color: '#36653A', deep: '#1B351E', icon: 'dragon-head', plate: 'h-lizards', marble: 'marble-verdigris' },
+  artifacts: { color: '#77561C', deep: '#3F2E0F', icon: 'jeweled-chalice', plate: 'h-shells', marble: 'marble-gold' },
+  deities: { color: '#2B2F5E', deep: '#161832', icon: 'nested-eclipses', plate: 'h-gold-jelly', marble: 'marble-indigo' },
+  events: { color: '#A0471E', deep: '#55250F', icon: 'hourglass', plate: 'd-army', marble: 'marble-ink' },
 };
 
 /** Icon (game-icons name) for specific entries. */

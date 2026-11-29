@@ -31,10 +31,10 @@ export function CrackRule({
     >
       <defs>
         <linearGradient id={`g${id}`} x1="0" x2="1">
-          <stop offset="0" stopColor="var(--gold-lo)" />
-          <stop offset="0.35" stopColor="var(--gold-hi)" />
-          <stop offset="0.6" stopColor="var(--gold)" />
-          <stop offset="1" stopColor="var(--gold-lo)" />
+          <stop offset="0" stopColor="var(--seam-lo)" />
+          <stop offset="0.35" stopColor="var(--seam-hi)" />
+          <stop offset="0.6" stopColor="var(--seam)" />
+          <stop offset="1" stopColor="var(--seam-lo)" />
         </linearGradient>
       </defs>
       {lines.map((l, i) => {
