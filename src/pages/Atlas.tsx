@@ -4,6 +4,7 @@ import { entryHash } from '../lib/codex-types';
 import { WorldMap } from '../components/WorldMap';
 import { EntrySigil, RefList } from '../components/bits';
 import { load, save } from '../lib/store';
+import { PageHero } from '../components/PageHero';
 
 const KIND_ORDER = ['realm', 'frontier', 'wild', 'city', 'ruin', 'sea', 'underworld'];
 const KIND_LABEL: Record<string, string> = {
@@ -28,7 +29,7 @@ export function Atlas() {
   const landmarks = (e?.data.landmarks as { name: string; text: string }[] | undefined) ?? [];
   return (
     <div className="atlas">
-      <header className="page-head">
+      <PageHero page="atlas">
         <p className="eyebrow">
           <b>VIII</b> · The Atlas
         </p>
@@ -37,7 +38,7 @@ export function Atlas() {
           Drawn from the Delvers&apos; surveys, the Lanternwatch ledgers and Collegium charts. Choose a name on the map to read about it. The gold
           line is the Gash; the beads across the north are the lanterns.
         </p>
-      </header>
+      </PageHero>
       <div className="atlas__grid">
         <div className="atlas__map">
           <WorldMap selected={sel} onSelect={choose} />

@@ -1,12 +1,17 @@
 import React, { useEffect, useRef } from 'react';
 import { entryHash, type Entry } from '../lib/codex-types';
-import { useCodex, collectionMeta, str, strs, num, formatYear } from '../lib/codex';
-import { CrackRule } from '../art/Crack';
-import { Glyph, ASPECT_GLYPHS, COLLECTION_GLYPHS, Icon } from '../art/glyphs';
-import { Ledger } from './Ledger';
+import { useCodex, collectionMeta, aspectColor, str, strs, num, formatYear } from '../lib/codex';
+import { Glyph, ASPECT_GLYPHS, Icon } from '../art/glyphs';
+import { ledgerRows } from './Ledger';
+import { Plate } from './Plate';
+import { GIcon } from '../art/Icons';
+import { Orn } from '../art/Ornament';
+import { pattern } from '../art/patterns';
+import { entryColor, entryIcon, entryPlate, worldOf, ASPECT_PATTERN } from '../lib/worlds';
 import { EntryCard } from './EntryCard';
 import { AspectChip, EntrySigil, Ref, STATUS_LABEL, isSealed } from './bits';
 import { markRead, useReadSet } from '../lib/reading';
+import { pushTrail } from '../lib/trail';
 
 export function EntryPage({ entry }: { entry: Entry }) {
   const codex = useCodex();
@@ -16,7 +21,10 @@ export function EntryPage({ entry }: { entry: Entry }) {
   const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!sealed) markRead(entry.slug);
+    if (!sealed) {
+      markRead(entry.slug);
+      pushTrail(entry.slug);
+    }
   }, [entry.slug, sealed]);
 
   useEffect(() => {
@@ -28,6 +36,17 @@ export function EntryPage({ entry }: { entry: Entry }) {
   const prev = idx > 0 ? codex.entries[list[idx - 1]] : undefined;
   const next = idx < list.length - 1 ? codex.entries[list[idx + 1]] : undefined;
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (t?.matches?.('input, textarea, select, [contenteditable]') || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'ArrowLeft' && prev) window.location.hash = entryHash(prev.collection, prev.slug);
+      if (e.key === 'ArrowRight' && next) window.location.hash = entryHash(next.collection, next.slug);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [prev, next]);
+
   const related = entry.related.map((s) => codex.entries[s]).filter(Boolean);
   const backlinks = (codex.backlinks[entry.slug] ?? [])
     .filter((s) => !entry.related.includes(s))
@@ -36,60 +55,85 @@ export function EntryPage({ entry }: { entry: Entry }) {
 
   if (sealed) return <SealedEntry entry={entry} remaining={entry.sealed!.after - read.size} />;
 
+  const color = entryColor(entry, (a) => aspectColor(codex, a));
+  const world = worldOf(entry.collection);
+  const plate = entryPlate(entry, (sl) => codex.entries[sl]);
+  const pat = ASPECT_PATTERN[entry.collection === 'aspects' ? entry.slug : entry.aspects[0] ?? ''] ?? 'seigaiha';
+  const heroStyle = {
+    ['--world' as string]: color,
+    ['--world-deep' as string]: world.deep,
+    ['--marble' as string]: `url(textures/${world.marble}.webp)`,
+    ['--pattern' as string]: pattern(pat, color),
+  } as React.CSSProperties;
+  const facts = ledgerRows(entry).filter(([, v]) => v !== null && v !== undefined && v !== '');
+
   return (
-    <article className={`entry entry--${entry.collection}`} key={entry.slug}>
-      <header className="entry__head">
-        <CrackRule seed={entry.slug} animate className="entry__crack" />
-        <div className="entry__head-grid">
-          <div className="entry__titles">
-            <p className="eyebrow">
-              <a href={`#${entry.collection}`} className="eyebrow-link">
-                <Glyph g={COLLECTION_GLYPHS[entry.collection]} size={16} /> {meta.numeral} · {meta.title}
-              </a>
-              <span aria-hidden="true"> — </span>
-              <span>Folio {entry.folio}</span>
-              {entry.status !== 'canon' ? <span className="tag tag--seal status-tag">{STATUS_LABEL[entry.status]}</span> : null}
-            </p>
-            <h1 className="entry__title display">{entry.title}</h1>
-            {entry.epithet ? <p className="entry__epithet epithet">{entry.epithet}</p> : null}
-            {entry.pronunciation ? <p className="entry__pron mono">/{entry.pronunciation}/</p> : null}
-            <p className="entry__summary">{entry.summary}</p>
-            {entry.aspects.length && entry.collection !== 'aspects' ? (
-              <div className="chip-row">
-                {entry.aspects.map((a) => (
-                  <AspectChip key={a} slug={a} />
-                ))}
-              </div>
-            ) : null}
+    <article className={`entry entry--${entry.collection}`} key={entry.slug} style={heroStyle}>
+      <header className="ehero">
+        <div className="ehero__ground craze-overlay" aria-hidden="true" />
+        <div className="ehero__content">
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <a href={`#${entry.collection}`}>
+              <GIcon name={world.icon} size={18} /> {meta.numeral} · {meta.title}
+            </a>
+            <span aria-hidden="true">/</span>
+            <span>Folio {entry.folio}</span>
+            {entry.status !== 'canon' ? <span className="tag tag--seal">{STATUS_LABEL[entry.status]}</span> : null}
+          </nav>
+          <div className="ehero__mark">
+            <span className="medallion" style={{ ['--size' as string]: '74px' } as React.CSSProperties}>
+              <GIcon name={entryIcon(entry)} />
+            </span>
+            <Orn name="ornament60" width={110} ink="world" />
           </div>
-          <div className="entry__sigil">
-            <EntrySigil entry={entry} size={220} />
+          <h1 className="ehero__title">{entry.title}</h1>
+          {entry.epithet ? <p className="ehero__epithet">{entry.epithet}</p> : null}
+          {entry.pronunciation ? <p className="entry__pron mono">/{entry.pronunciation}/</p> : null}
+          <p className="ehero__summary">{entry.summary}</p>
+          {entry.aspects.length && entry.collection !== 'aspects' ? (
+            <div className="chip-row">
+              {entry.aspects.map((a) => (
+                <AspectChip key={a} slug={a} />
+              ))}
+            </div>
+          ) : null}
+        </div>
+        <div className="ehero__art">
+          <Plate plate={plate} tint={color} eager />
+          <div className="ehero__sigil">
+            <EntrySigil entry={entry} size={150} />
           </div>
         </div>
       </header>
 
       <Feature entry={entry} />
 
-      <div className="entry__grid">
-        <div className="entry__main">
-          {entry.collection === 'characters' && str(entry.data.quote) ? (
-            <figure className="entry__quote">
-              <blockquote>“{str(entry.data.quote)}”</blockquote>
-            </figure>
-          ) : null}
-          <div className="prose" ref={bodyRef} dangerouslySetInnerHTML={{ __html: entry.html }} />
-        </div>
-        <aside className="entry__aside" aria-label="Ledger">
-          {entry.toc.length >= 3 ? (
-            <nav className="toc" aria-label="On this page">
+      {facts.length ? (
+        <dl className="facts" aria-label="Ledger">
+          {facts.map(([k, v]) => (
+            <div className={`fact ${k === 'Techniques' || k === 'Titles' || k === 'The pair' || k === 'Wielders' ? 'fact--wide' : ''}`} key={k}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+          <div className="fact">
+            <dt>Folio</dt>
+            <dd className="mono">
+              {entry.folio} · {entry.words.toLocaleString()} words
+            </dd>
+          </div>
+        </dl>
+      ) : null}
+
+      <div className="ebody">
+        <aside className="ebody__rail" aria-label="On this page">
+          {entry.toc.length >= 2 ? (
+            <nav className="toc">
               <p className="eyebrow">On this page</p>
               <ol>
                 {entry.toc.map((t) => (
                   <li key={t.id}>
-                    <button
-                      type="button"
-                      onClick={() => document.getElementById(t.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                    >
+                    <button type="button" onClick={() => document.getElementById(t.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
                       {t.text}
                     </button>
                   </li>
@@ -97,17 +141,34 @@ export function EntryPage({ entry }: { entry: Entry }) {
               </ol>
             </nav>
           ) : null}
-          <p className="eyebrow">Ledger</p>
-          <Ledger entry={entry} />
+          {entry.tags.length ? (
+            <div className="tag-row">
+              {entry.tags.slice(0, 8).map((t) => (
+                <span key={t} className="tag">
+                  {t}
+                </span>
+              ))}
+            </div>
+          ) : null}
         </aside>
+        <div className="ebody__text">
+          {entry.collection === 'characters' && str(entry.data.quote) ? (
+            <figure className="entry__quote">
+              <blockquote>“{str(entry.data.quote)}”</blockquote>
+            </figure>
+          ) : null}
+          <div className={`prose ${entry.data.kind === 'sealed' ? 'prose--witness' : ''}`} ref={bodyRef} dangerouslySetInnerHTML={{ __html: entry.html }} />
+        </div>
       </div>
 
       {related.length ? (
         <section className="entry__more">
           <h2 className="section-title">
+            <Orn name="ornament29" width={46} ink="world" />
             <span className="display">Related shards</span>
+            <span className="mono muted">{related.length}</span>
           </h2>
-          <div className="card-grid">
+          <div className="card-strip">
             {related.map((e) => (
               <EntryCard key={e.slug} entry={e} />
             ))}
@@ -125,7 +186,7 @@ export function EntryPage({ entry }: { entry: Entry }) {
             {backlinks.map((e) => (
               <li key={e.slug}>
                 <a href={entryHash(e.collection, e.slug)}>
-                  <Glyph g={COLLECTION_GLYPHS[e.collection]} size={16} />
+                  <GIcon name={entryIcon(e)} size={18} />
                   <span>{e.title}</span>
                   <span className="mono muted">{e.folio}</span>
                 </a>
@@ -140,7 +201,7 @@ export function EntryPage({ entry }: { entry: Entry }) {
           <a className="pager__link" href={entryHash(prev.collection, prev.slug)}>
             <Icon name="left" />
             <span>
-              <span className="eyebrow">Previous</span>
+              <span className="eyebrow">Previous · ←</span>
               <span className="pager__title">{prev.title}</span>
             </span>
           </a>
@@ -150,7 +211,7 @@ export function EntryPage({ entry }: { entry: Entry }) {
         {next ? (
           <a className="pager__link pager__link--next" href={entryHash(next.collection, next.slug)}>
             <span>
-              <span className="eyebrow">Next</span>
+              <span className="eyebrow">Next · →</span>
               <span className="pager__title">{next.title}</span>
             </span>
             <Icon name="right" />

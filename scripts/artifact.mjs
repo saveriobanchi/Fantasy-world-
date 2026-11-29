@@ -1,7 +1,7 @@
 /**
  * npm run artifact — build with React from cdnjs into dist-artifact/, then turn it into artifact/ for publishing as a hosted page:
  * the HTML loses its document skeleton (the host adds one) and the bundle,
- * styles and codex data sit beside it as separate files.
+ * styles, codex data and the asset folders sit beside it as separate files.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,4 +23,12 @@ const rest = head
 html = `${title}\n${rest.trim()}\n${body.trim()}\n`;
 fs.writeFileSync(path.join(out, 'index.html'), html);
 for (const f of ['app.js', 'app.css', 'codex.json']) fs.copyFileSync(path.join(dist, f), path.join(out, f));
-console.log('artifact/ ready:', fs.readdirSync(out).map((f) => `${f} ${(fs.statSync(path.join(out, f)).size / 1024).toFixed(0)}KB`).join(', '));
+// the illumination: plates, textures, ornaments and initials, served beside the page
+const ASSET_DIRS = ['plates', 'textures', 'ornaments', 'initials'];
+for (const d of ASSET_DIRS) fs.cpSync(path.join(dist, d), path.join(out, d), { recursive: true });
+
+// files.json lists every published path, for the publish step's file map
+const files = ['app.js', 'app.css', 'codex.json', ...ASSET_DIRS.flatMap((d) => fs.readdirSync(path.join(out, d)).sort().map((f) => `${d}/${f}`))];
+fs.writeFileSync(path.join(root, 'dist-artifact', 'files.json'), JSON.stringify(files, null, 1));
+const bytes = files.reduce((t, f) => t + fs.statSync(path.join(out, f)).size, 0);
+console.log(`artifact/ ready: index.html + ${files.length} files, ${(bytes / 1048576).toFixed(1)}MB`);

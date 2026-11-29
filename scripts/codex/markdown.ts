@@ -25,6 +25,9 @@ export interface RenderResult {
   missing: string[];
 }
 
+/** letters with an illuminated initial in public/initials */
+const INITIALS = new Set('abcdefghiklmnopqrstvwyz'.split(''));
+
 const WIKI = /\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g;
 
 function escapeHtml(s: string): string {
@@ -118,6 +121,31 @@ export function createRenderer(resolve: (slug: string) => RefTarget | undefined)
         const inline = tokens[i + 1];
         const text = inline.children?.map((c) => c.content).join('') ?? inline.content;
         t.attrSet('id', headingId(text, used));
+      }
+    }
+
+    // Illuminated initial: wrap the first letter of the first paragraph. The letter
+    // stays in the text (readable, selectable); CSS paints the initial over it.
+    const firstP = tokens.findIndex((t) => t.type === 'paragraph_open' && t.level === 0);
+    if (firstP >= 0) {
+      const inline = tokens[firstP + 1];
+      // look through opening tags (a paragraph may start with a [[link]] or *italics*)
+      const kids = inline?.children ?? [];
+      let k = 0;
+      while (k < kids.length && /^(link_open|em_open|strong_open)$/.test(kids[k].type)) k++;
+      const first = kids[k];
+      const m = first && first.type === 'text' ? first.content.match(/^([A-Za-z])/) : null;
+      if (first && m) {
+        const letter = m[1];
+        const l = letter.toLowerCase();
+        const has = INITIALS.has(l);
+        const open = new (first.constructor as any)('html_inline', '', 0);
+        open.content = has
+          ? `<span class="dropcap" style="--initial:url(initials/${l}.svg)">${letter}</span>`
+          : `<span class="dropcap dropcap--plain">${letter}</span>`;
+        first.content = first.content.slice(1);
+        // the initial sits before any link or emphasis, so it is never underlined or slanted
+        inline.children!.unshift(open);
       }
     }
 

@@ -1,11 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { useCodex } from '../lib/codex';
-import type { Route } from '../lib/router';
-import { Icon, UI_GLYPHS } from '../art/glyphs';
+import { entryHash } from '../lib/codex-types';
+import { go, type Route } from '../lib/router';
 import { Sigil } from '../art/Sigil';
+import { GIcon, UIcon } from '../art/Icons';
+import { Orn } from '../art/Ornament';
 import { SearchPalette } from './SearchPalette';
 import { applyTheme, getTheme, type ThemePref } from '../lib/store';
 import { useReadSet } from '../lib/reading';
+import { useTrail } from '../lib/trail';
+import { WORLDS, entryIcon } from '../lib/worlds';
 
 const SHORT: Record<string, string> = {
   concords: 'Concords',
@@ -16,23 +20,32 @@ const SHORT: Record<string, string> = {
   veins: 'The Ten Veins',
 };
 
-const SECTIONS: { hash: string; label: string; icon: keyof typeof UI_GLYPHS; page?: string }[] = [
-  { hash: '#', label: 'Frontispiece', icon: 'home' },
-  { hash: '#codex', label: 'The Codex', icon: 'codex', page: 'codex' },
-  { hash: '#atlas', label: 'Atlas', icon: 'atlas', page: 'atlas' },
-  { hash: '#grimoire', label: 'Grimoire', icon: 'grimoire', page: 'grimoire' },
-  { hash: '#chronicle', label: 'Chronicle', icon: 'chronicle', page: 'chronicle' },
-  { hash: '#forge', label: 'The Forge', icon: 'forge', page: 'forge' },
-  { hash: '#lexicon', label: 'Lexicon', icon: 'lexicon', page: 'lexicon' },
+const SECTIONS: { hash: string; label: string; icon: string; page?: string }[] = [
+  { hash: '#', label: 'Frontispiece', icon: 'house' },
+  { hash: '#codex', label: 'The Codex', icon: 'books', page: 'codex' },
+  { hash: '#web', label: 'The Web', icon: 'graph', page: 'web' },
+  { hash: '#atlas', label: 'Atlas', icon: 'map-trifold', page: 'atlas' },
+  { hash: '#grimoire', label: 'Grimoire', icon: 'sparkle', page: 'grimoire' },
+  { hash: '#chronicle', label: 'Chronicle', icon: 'hourglass-medium', page: 'chronicle' },
+  { hash: '#forge', label: 'The Forge', icon: 'hammer', page: 'forge' },
+  { hash: '#lexicon', label: 'Lexicon', icon: 'book-open-text', page: 'lexicon' },
 ];
 
 export function Shell({ route, children }: { route: Route; children: React.ReactNode }) {
   const codex = useCodex();
   const read = useReadSet();
+  const trail = useTrail();
   const [menu, setMenu] = useState(false);
   const [searching, setSearching] = useState(false);
   const [theme, setTheme] = useState<ThemePref>(getTheme);
   const total = Object.keys(codex.entries).length;
+
+  const drawShard = () => {
+    const unread = Object.values(codex.entries).filter((e) => !read.has(e.slug) && !e.sealed);
+    const pool = unread.length ? unread : Object.values(codex.entries).filter((e) => !e.sealed);
+    const e = pool[Math.floor(Math.random() * pool.length)];
+    if (e) go(entryHash(e.collection, e.slug));
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -56,7 +69,9 @@ export function Shell({ route, children }: { route: Route; children: React.React
 
   const activePage = route.name === 'page' ? route.page : route.name === 'home' ? '' : undefined;
   const activeCollection = route.name === 'collection' || route.name === 'entry' ? route.collection : undefined;
+  const currentSlug = route.name === 'entry' ? route.slug : undefined;
   const themeLabel = theme === 'system' ? 'Theme: follows your system' : theme === 'dark' ? 'Theme: lacquer (dark)' : 'Theme: washi (light)';
+  const trailShown = trail.filter((s) => s !== currentSlug && codex.entries[s]).slice(0, 4);
 
   return (
     <div className={`app ${menu ? 'menu-open' : ''}`}>
@@ -67,7 +82,7 @@ export function Shell({ route, children }: { route: Route; children: React.React
         <a className="spine__brand" href="#">
           <Sigil seed="eskar" kind="veins" aspects={[{ slug: 'sunder', color: '#F0B43C' }]} size={46} />
           <span>
-            <span className="spine__word display">Eskar</span>
+            <span className="spine__word display gold-leaf">Eskar</span>
             <span className="spine__sub">The Vey Codex</span>
           </span>
         </a>
@@ -76,12 +91,15 @@ export function Shell({ route, children }: { route: Route; children: React.React
             const active = s.page === undefined ? activePage === '' : activePage === s.page;
             return (
               <a key={s.hash} href={s.hash} className={active ? 'is-active' : ''} aria-current={active ? 'page' : undefined}>
-                <Icon name={s.icon} size={18} />
+                <UIcon name={s.icon} size={20} />
                 <span>{s.label}</span>
               </a>
             );
           })}
         </nav>
+        <div className="spine__orn" aria-hidden="true">
+          <Orn name="divider40" ink="gold" />
+        </div>
         <p className="spine__label eyebrow">Collections</p>
         <nav className="spine__collections" aria-label="Collections">
           {codex.collections.map((c) => (
@@ -90,8 +108,11 @@ export function Shell({ route, children }: { route: Route; children: React.React
               href={`#${c.id}`}
               className={activeCollection === c.id ? 'is-active' : ''}
               aria-current={activeCollection === c.id ? 'page' : undefined}
+              style={{ ['--world' as string]: WORLDS[c.id].color } as React.CSSProperties}
             >
-              <span className="spine__num mono">{c.numeral}</span>
+              <span className="spine__gi">
+                <GIcon name={WORLDS[c.id].icon} size={18} />
+              </span>
               <span className="spine__ctitle">{SHORT[c.id] ?? c.title}</span>
               <span className="spine__count mono">{codex.order[c.id].length}</span>
             </a>
@@ -107,7 +128,7 @@ export function Shell({ route, children }: { route: Route; children: React.React
             </span>
           </div>
           <a href="#colophon" className="spine__colophon">
-            Colophon
+            Colophon &amp; credits
           </a>
         </div>
       </aside>
@@ -115,28 +136,54 @@ export function Shell({ route, children }: { route: Route; children: React.React
       <div className="stage">
         <header className="topbar">
           <button className="icon-btn topbar__menu" aria-label={menu ? 'Close navigation' : 'Open navigation'} aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
-            <Icon name={menu ? 'close' : 'menu'} />
+            <UIcon name={menu ? 'x' : 'list'} size={22} />
           </button>
-          <a className="topbar__brand display" href="#">
+          <a className="topbar__brand display gold-leaf" href="#">
             Eskar
           </a>
+          {trailShown.length ? (
+            <nav className="trail" aria-label="Your trail">
+              <span className="trail__label mono">
+                <UIcon name="footprints" size={16} /> Trail
+              </span>
+              {trailShown.map((s) => {
+                const e = codex.entries[s];
+                return (
+                  <a key={s} href={entryHash(e.collection, e.slug)} style={{ ['--world' as string]: WORLDS[e.collection].color } as React.CSSProperties}>
+                    <GIcon name={entryIcon(e)} size={14} />
+                    <span>{e.title}</span>
+                  </a>
+                );
+              })}
+            </nav>
+          ) : (
+            <span className="trail trail--empty mono">Year 1312 of the Mended Count</span>
+          )}
+          <button className="icon-btn draw-btn" onClick={drawShard} aria-label="Draw a shard: open a random entry you have not read" title="Draw a shard">
+            <UIcon name="shuffle" size={20} />
+          </button>
           <button className="searchbox" onClick={() => setSearching(true)} aria-label="Search the codex (Ctrl K)">
-            <Icon name="search" size={18} />
+            <UIcon name="magnifying-glass" size={18} />
             <span>Search the codex</span>
             <kbd className="mono">⌘K</kbd>
           </button>
           <button className="icon-btn" onClick={cycleTheme} aria-label={themeLabel} title={themeLabel}>
-            <Icon name={theme === 'system' ? 'system' : theme === 'dark' ? 'moon' : 'sun'} />
+            <UIcon name={theme === 'system' ? 'circle-half' : theme === 'dark' ? 'moon' : 'sun'} size={20} />
           </button>
         </header>
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>
         <footer className="foot">
-          <p className="mono">
-            The Vey Codex · {total} entries · {codex.meta.words.toLocaleString()} words · compiled for the year {codex.meta.year} MC
-          </p>
-          <p className="foot__motto brush">Kai, ora.</p>
+          <div className="foot__orn" aria-hidden="true">
+            <Orn name="divider37" ink="gold" />
+          </div>
+          <div className="foot__row">
+            <p className="mono">
+              The Vey Codex · {total} entries · {codex.meta.words.toLocaleString()} words · compiled for the year {codex.meta.year} MC
+            </p>
+            <p className="foot__motto brush">Kai, ora.</p>
+          </div>
         </footer>
       </div>
       <button className="scrim" aria-hidden="true" tabIndex={-1} onClick={() => setMenu(false)} />

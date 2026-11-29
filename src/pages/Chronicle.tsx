@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useCodex, entriesOf, str, num, formatYear } from '../lib/codex';
 import { entryHash } from '../lib/codex-types';
 import { CrackRule } from '../art/Crack';
+import { PageHero } from '../components/PageHero';
 
 const ERAS: { id: string; title: string; span: string; note: string }[] = [
   { id: 'spill', title: 'The Spill', span: 'Before years', note: 'The First Cut, the nine days of the Sunderings, the waking of the Paired.' },
@@ -19,7 +20,7 @@ export function Chronicle() {
   const eras = ERAS.filter((e) => !era || e.id === era);
   return (
     <div className="chronicle">
-      <header className="page-head">
+      <PageHero page="chronicle">
         <p className="eyebrow">
           <b>XIV</b> · The Chronicle
         </p>
@@ -28,7 +29,7 @@ export function Chronicle() {
           {events.length} events across six ages. Years before the founding of the Mended Throne are counted backward as BM; years after, as MC.
           The present is {codex.meta.year} MC.
         </p>
-      </header>
+      </PageHero>
       <div className="filters__row chronicle__filter" aria-label="Filter by era">
         <button type="button" className={`tag filter-tag ${era === null ? 'is-on' : ''}`} aria-pressed={era === null} onClick={() => setEra(null)}>
           All ages

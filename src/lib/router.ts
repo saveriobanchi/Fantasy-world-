@@ -15,7 +15,7 @@ export type Route =
   | { name: 'entry'; collection: CollectionId; slug: string }
   | { name: 'missing'; hash: string };
 
-export const PAGES = ['codex', 'atlas', 'grimoire', 'forge', 'chronicle', 'lexicon', 'colophon'] as const;
+export const PAGES = ['codex', 'atlas', 'grimoire', 'forge', 'chronicle', 'lexicon', 'colophon', 'web'] as const;
 export type PageName = (typeof PAGES)[number];
 
 const COLLECTION_IDS: CollectionId[] = [

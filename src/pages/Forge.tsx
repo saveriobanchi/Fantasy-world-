@@ -23,6 +23,7 @@ import {
   type AspectId,
   type HandId,
 } from '../lib/workings';
+import { PageHero } from '../components/PageHero';
 
 type Target = 'self' | 'touch' | 'one' | 'many' | 'place';
 type Duration = 'instant' | 'sustained' | 'lasting';
@@ -210,7 +211,7 @@ export function Forge() {
 
   return (
     <div className="forge">
-      <header className="page-head forge__head">
+      <PageHero page="forge" className="forge__head">
         <p className="eyebrow">
           <b>The Forge</b> · a game of the Gilded Art
         </p>
@@ -227,7 +228,7 @@ export function Forge() {
             Find your Grip
           </button>
         </div>
-      </header>
+      </PageHero>
       <CrackRule seed="forge" animate />
 
       {tab === 'awaken' ? (

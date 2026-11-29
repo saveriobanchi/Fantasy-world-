@@ -13,6 +13,7 @@ import { Chronicle } from './pages/Chronicle';
 import { Forge } from './pages/Forge';
 import { Lexicon } from './pages/Lexicon';
 import { Colophon } from './pages/Colophon';
+import { Web } from './pages/Web';
 import { Sigil } from './art/Sigil';
 
 function Loading({ error }: { error?: string }) {
@@ -52,6 +53,7 @@ function Routes() {
         chronicle: <Chronicle />,
         lexicon: <Lexicon />,
         colophon: <Colophon />,
+        web: <Web />,
       }[route.page];
       title = `${route.page.charAt(0).toUpperCase()}${route.page.slice(1)} · Eskar`;
       break;

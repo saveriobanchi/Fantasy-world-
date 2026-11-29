@@ -5,6 +5,64 @@ import { Glyph, ASPECT_GLYPHS } from '../art/glyphs';
 import { Crazing } from '../art/Crazing';
 import { CrackRule } from '../art/Crack';
 import { resetReading, useReadSet } from '../lib/reading';
+import { PageHero } from '../components/PageHero';
+import { Plate } from '../components/Plate';
+import { GIcon, UIcon } from '../art/Icons';
+import { Orn } from '../art/Ornament';
+import { PLATES } from '../lib/worlds';
+
+/** Every borrowed image in the codex, with its maker and licence. Kept in step with docs/ASSETS.md. */
+const CREDITS: { what: string; who: string; licence: string; href: string; art: React.ReactNode }[] = [
+  {
+    what: 'Plates of living forms',
+    who: 'Ernst Haeckel, lithographs by Adolf Giltsch, Kunstformen der Natur (1904). Scans from Wikimedia Commons, gathered by the haeckel-pokedex project.',
+    licence: 'Public domain',
+    href: 'https://commons.wikimedia.org/wiki/Kunstformen_der_Natur',
+    art: <Plate plate={PLATES['h-golden-star']} />,
+  },
+  {
+    what: 'Etchings',
+    who: 'Gustave Doré, The Doré Bible Gallery, Project Gutenberg eBook 8710.',
+    licence: 'Public domain',
+    href: 'https://www.gutenberg.org/ebooks/8710',
+    art: <Plate plate={PLATES['d-horses']} tint="#e2ae48" />,
+  },
+  {
+    what: 'Illuminated initials',
+    who: 'Owen Jones, One Thousand and One Initial Letters (1864), Project Gutenberg eBook 22427, traced to vector.',
+    licence: 'Public domain',
+    href: 'https://www.gutenberg.org/ebooks/22427',
+    art: <span className="credits__initial" style={{ ['--initial' as string]: 'url(initials/e.svg)' } as React.CSSProperties} />,
+  },
+  {
+    what: 'Ornaments, frames and dividers',
+    who: 'Public-domain prints of the late 1800s, traced to vector by WelshPixie for the vintageart pack.',
+    licence: 'CC0 1.0',
+    href: 'https://github.com/WelshPixie/vintageart',
+    art: <Orn name="ornament45" ink="gold" />,
+  },
+  {
+    what: 'Emblems and charges',
+    who: 'game-icons.net, by Lorc, Delapouite and contributors.',
+    licence: 'CC BY 3.0',
+    href: 'https://game-icons.net',
+    art: <GIcon name="dragon-head" size={64} />,
+  },
+  {
+    what: 'Interface icons',
+    who: 'Phosphor Icons, light weight, by Helena Zhang and Tobias Fried.',
+    licence: 'MIT',
+    href: 'https://phosphoricons.com',
+    art: <UIcon name="compass" size={56} />,
+  },
+  {
+    what: 'Marbling, washi, lacquer and gold leaf',
+    who: 'Generated for this codex by script (scripts/assets/build_textures.py). The eight Japanese patterns are drawn as vectors when the page loads.',
+    licence: 'Made here',
+    href: '#colophon',
+    art: <span className="credits__marble" />,
+  },
+];
 
 export function Colophon() {
   const codex = useCodex();
@@ -12,7 +70,7 @@ export function Colophon() {
   const aspects = entriesOf(codex, 'aspects');
   return (
     <div className="colophon">
-      <header className="page-head">
+      <PageHero page="colophon">
         <p className="eyebrow">
           <b>Colophon</b> · how this codex is made
         </p>
@@ -21,7 +79,7 @@ export function Colophon() {
           The Vey Codex is a living document. Every entry is a small text file; every link between entries is checked before the book is bound;
           every sigil, crack and map is drawn by rule from the entry it belongs to, so a new entry arrives already illustrated.
         </p>
-      </header>
+      </PageHero>
       <CrackRule seed="colophon" animate />
 
       <section className="colo-stats" aria-label="The codex in numbers">
@@ -106,6 +164,40 @@ export function Colophon() {
             Forget my reading
           </button>
         </div>
+      </section>
+
+      <section className="credits" aria-labelledby="colo-credits">
+        <div className="credits__head">
+          <Orn name="divider27" ink="gold" width="min(320px, 80%)" />
+          <h2 id="colo-credits" className="section-title display">
+            The borrowed hands
+          </h2>
+          <p className="colo-text">
+            Every image in this codex is either older than anyone living or was given away freely. The plates were keyed, inked and gilded for Eskar,
+            but they were drawn by other hands, and this page names them.
+          </p>
+        </div>
+        <ul className="credits__list">
+          {CREDITS.map((c) => (
+            <li key={c.what} className="credit">
+              <span className="credit__art" aria-hidden="true">
+                {c.art}
+              </span>
+              <span className="credit__text">
+                <b>{c.what}</b>
+                <span>{c.who}</span>
+                <span className="mono">
+                  <span className="credit__lic">{c.licence}</span>
+                  {c.href.startsWith('http') ? (
+                    <a href={c.href} target="_blank" rel="noopener noreferrer">
+                      Source <UIcon name="arrow-up-right" size={14} />
+                    </a>
+                  ) : null}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );

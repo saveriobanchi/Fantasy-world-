@@ -3,6 +3,7 @@ import { useCodex } from '../lib/codex';
 import { entryHash } from '../lib/codex-types';
 import { Crazing } from '../art/Crazing';
 import { CrackRule } from '../art/Crack';
+import { PageHero } from '../components/PageHero';
 
 export function Lexicon() {
   const codex = useCodex();
@@ -22,7 +23,7 @@ export function Lexicon() {
 
   return (
     <div className="lexicon">
-      <header className="page-head">
+      <PageHero page="lexicon">
         <p className="eyebrow">
           <b>Lexicon</b> · {codex.lexicon.length} words of Eskar
         </p>
@@ -35,7 +36,7 @@ export function Lexicon() {
           <span className="visually-hidden">Filter the lexicon</span>
           <input type="search" id="lexicon-q" placeholder="Find a word…" value={q} onChange={(e) => setQ(e.target.value)} />
         </label>
-      </header>
+      </PageHero>
       <nav className="lexicon__letters" aria-label="Jump to letter">
         {groups.map(([L]) => (
           <button key={L} type="button" onClick={() => document.getElementById(`lx-${L}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>

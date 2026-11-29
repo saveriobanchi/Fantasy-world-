@@ -14,12 +14,14 @@ The world is written by two voices: **Mehren Vey**, an archivist in the year 131
 |---------|--------------|
 | **Frontispiece** | A generative kintsugi vessel, dispatches from 1312 MC, the Ten Veins, the fourteen collections |
 | **The Codex** | 14 collections: treatises, Veins, aspects, Hands, Concords & Paradoxes, techniques, persons, places, houses & orders, peoples, bestiary, relics, the Paired gods, chronicle |
+| **The Web** | Every entry as a star and every citation as a thread: a force-drawn constellation map, one colour per collection, with search, pinning, pan and zoom |
 | **Atlas** | A procedurally drawn continent: the Gash, the Pale, the lantern line (one bead per hundred lanterns, lit or dark), every region clickable |
 | **Grimoire** | The magic system made interactive: the wheel of Veins, a sentence builder, the Tempo Law chart, the Concord matrix, the Firings scale |
 | **Chronicle** | 35 events across six ages, from the First Cut to the Lantern Count |
 | **The Forge** | The game: choose aspects, a Hand, a target, a duration and Stitches. It returns the technique's Law, Limit and Price, its grade, weight, tempo and chance of unravelling, and keeps the ones you gild. Includes the *Awakening*, a five-question test that finds your aspect and Grip. |
 | **Lexicon** | 90 terms, with Old Tongue words drawn in the Crazing script |
 | **Search** | `Ctrl/⌘ K` or `/` from anywhere |
+| **Trail & shards** | The last entries you read follow you in the top bar; *Draw a shard* opens a random entry you have not read yet; ← and → turn the page inside a collection |
 
 ---
 
@@ -83,10 +85,17 @@ scripts/
   codex/build.ts         compile + validate content into codex.json
   codex/markdown.ts      Markdown with [[wiki links]], ::: witness, ::: account, ::: chant
   validate.ts            npm run validate
+  icons.ts               npm run icons: bundles only the game-icons and Phosphor icons the codex names
+  assets/                plate keying, texture generation and SVG optimisation (see docs/ASSETS.md)
+public/
+  plates/                52 Haeckel and Doré plates, keyed or prepared for ink blending
+  textures/              marbling, washi, lacquer, gold leaf, crazing
+  ornaments/ initials/   vector ornaments and illuminated initials
 src/
-  art/                   generative art: sigils, kintsugi cracks, the Crazing script, the vessel
-  components/            shell, entry page, ledger, cards, search, world map
-  pages/                 home, codex, collections, atlas, grimoire, chronicle, forge, lexicon, colophon
+  art/                   generative art (sigils, cracks, the Crazing, the vessel), icons, ornaments, patterns
+  components/            shell, entry page, ledger, cards, plates, page heroes, search, world map
+  lib/worlds.ts          the illumination registry: colour worlds, plates, icons and patterns per collection and entry
+  pages/                 home, codex, collections, web, atlas, grimoire, chronicle, forge, lexicon, colophon
   styles/                tokens (dark lacquer / light washi), base, layout, components, pages
 ```
 
@@ -115,7 +124,8 @@ To add a whole new kind of entry, add the collection id to `src/lib/codex-types.
 
 - Type: Castoro and Castoro Titling (Tiro Typeworks), Literata (TypeTogether), DM Mono (Colophon), Yuji Syuku (Kinuta Font Factory) — all via Google Fonts under the SIL Open Font License.
 - Built with React, Vite, markdown-it, gray-matter and Zod.
-- All world content, iconography and generative art are original to this project.
+- All world content and generative art are original to this project.
+- Plates by Ernst Haeckel (*Kunstformen der Natur*, 1904) and Gustave Doré (*The Doré Bible Gallery*), and initials by Owen Jones (*One Thousand and One Initial Letters*, 1864): public domain. Ornaments traced by WelshPixie ([vintageart](https://github.com/WelshPixie/vintageart)): CC0. Emblems from [game-icons.net](https://game-icons.net) by Lorc, Delapouite and contributors: CC BY 3.0. Interface icons from [Phosphor](https://phosphoricons.com): MIT. The full register, with how each file was processed, is in `docs/ASSETS.md`.
 - Touchstones (named here, never in the world): the political weight of *A Song of Ice and Fire*, the mythic depth of Tolkien, the rule-precise techniques of *Jujutsu Kaisen*, the underdog fire and grimoires of *Black Clover*, the vows and restrictions of *Hunter × Hunter*, the philosophy of kintsugi and wabi-sabi, and mythology from everywhere.
 
 *Kai, ora.* — Broken, golden.

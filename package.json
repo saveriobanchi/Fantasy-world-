@@ -11,13 +11,16 @@
     "validate": "tsx scripts/validate.ts",
     "typecheck": "tsc --noEmit",
     "artifact": "npm run validate && ESKAR_CDN=1 vite build --outDir dist-artifact --emptyOutDir && node scripts/artifact.mjs",
-    "new": "tsx scripts/new-entry.ts"
+    "new": "tsx scripts/new-entry.ts",
+    "icons": "tsx scripts/icons.ts"
   },
   "dependencies": {
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },
   "devDependencies": {
+    "@iconify-json/game-icons": "^1.2.4",
+    "@iconify-json/ph": "^1.2.2",
     "@types/js-yaml": "^4.0.9",
     "@types/markdown-it": "14.1.2",
     "@types/markdown-it-container": "^4.0.1",
@@ -30,6 +33,7 @@
     "markdown-it": "14.1.0",
     "markdown-it-container": "4.0.0",
     "rollup-plugin-external-globals": "0.13.0",
+    "svgo": "^3.3.2",
     "tsx": "4.19.4",
     "typescript": "5.8.3",
     "vite": "6.3.5",

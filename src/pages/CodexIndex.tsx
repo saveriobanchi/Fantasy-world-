@@ -5,6 +5,7 @@ import { Glyph, COLLECTION_GLYPHS } from '../art/glyphs';
 import { CrackRule } from '../art/Crack';
 import { useReadSet } from '../lib/reading';
 import { isSealed } from '../components/bits';
+import { PageHero } from '../components/PageHero';
 
 export function CodexIndex() {
   const codex = useCodex();
@@ -12,7 +13,7 @@ export function CodexIndex() {
   const total = Object.keys(codex.entries).length;
   return (
     <div className="index">
-      <header className="page-head">
+      <PageHero page="codex">
         <p className="eyebrow">
           <b>The Vey Codex</b> · index of shards
         </p>
@@ -32,7 +33,7 @@ export function CodexIndex() {
             Meet Kaia
           </a>
         </div>
-      </header>
+      </PageHero>
       <CrackRule seed="codex-index" animate />
       <div className="index__list">
         {codex.collections.map((c) => {

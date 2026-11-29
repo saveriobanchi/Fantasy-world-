@@ -69,6 +69,11 @@ All glyphs live in `src/art/glyphs.tsx`, drawn on a **24×24 grid with one strok
 - **Collection glyphs** — 14.
 - **UI glyphs** — navigation and controls. No emoji anywhere.
 
+Alongside the hand-drawn glyphs, two icon families carry emblems and interface:
+
+- **Emblems** (game-icons.net, CC BY 3.0): one per collection, one per notable entry, one per technique kind. They are the charges on house banners, the relics in the cabinet, the medallions on bestiary plates and the stars in the trail. Chosen in `src/lib/worlds.ts`; bundled by `npm run icons`.
+- **Interface** (Phosphor, light weight): navigation, search, theme, the Web's controls. Thin lines, so they never compete with the gold.
+
 ---
 
 ## Generative systems
@@ -96,6 +101,18 @@ Every generator is seeded (`src/lib/rng.ts`), so art is unique per entry and ide
 Polish first, play second. One hero entrance (rise + blur, staggered), cracks that draw themselves in, a floating shard, embers from the pool, a hover crack along card tops, a gilding flash when a technique is saved. Nothing loops for attention except the ambient embers, and all of it switches off under `prefers-reduced-motion`.
 
 ---
+
+## Illumination (second edition)
+
+The codex is now *illuminated*: real historical plates, gold leaf and ornament, held together by strict treatments so sources a century apart read as one book.
+
+- **Colour worlds.** Each collection, and each feature page, has a colour, a deep ground, a marbled paper and a plate (`WORLDS` in `src/lib/worlds.ts`, `PAGE_WORLDS` in `src/components/PageHero.tsx`). An entry inherits its first aspect's pigment (techniques, persons, Concords, Veins) or its collection's colour. That colour tints the header, the medallion, the threads of the Web and the hover states.
+- **Plates, three treatments.** Haeckel's specimens are keyed to alpha and *float* on the page. Dense paintings are shown *framed* in a gilt frame at a slight tilt. Doré's etchings are greyscale and *inked* in the world colour through blend modes (screen on lacquer, multiply on washi), then vignetted. Never show a plate raw.
+- **Gold leaf.** Display words, primary buttons, illuminated initials and ornaments are filled with a generated gold-leaf texture through `background-clip: text` or CSS masks. Gold is a material, never a flat yellow.
+- **Initials and ornaments.** The first paragraph of every entry opens with an Owen Jones initial in gold leaf. Victorian dividers and frames are masks, so they take gold, ink or the world colour.
+- **Grounds.** Lacquer (dark) and washi (light) carry a fine fibre texture; headers lay suminagashi marbling and glaze crazing over the world colour.
+- **Patterns.** Each aspect owns a Japanese pattern (seigaiha, asanoha, kikko, shippo, uroko, yagasuri, ichimatsu, same) drawn as SVG in its pigment.
+- **A layout per collection.** Persons hang as framed portraits, houses as heraldic banners, relics in a velvet cabinet, treatises as book spines on a shelf, aspects as pigment swatches, techniques as a ledger grouped by kind, places and beasts as plate cards. A new collection should get a layout of its own, not the default grid.
 
 ## Commissioning or generating illustrations later
 

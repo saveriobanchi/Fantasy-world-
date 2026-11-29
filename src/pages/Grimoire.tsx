@@ -7,6 +7,7 @@ import { ConeIcon } from '../components/bits';
 import { ASPECT_ORDER, HAND_ORDER, WORKINGS, type AspectId, type HandId } from '../lib/workings';
 import { EntryCard } from '../components/EntryCard';
 import { go } from '../lib/router';
+import { PageHero } from '../components/PageHero';
 
 const SURFACE = ASPECT_ORDER.filter((a) => a !== 'seam' && a !== 'sunder');
 
@@ -14,7 +15,7 @@ export function Grimoire() {
   const codex = useCodex();
   return (
     <div className="grimoire">
-      <header className="page-head">
+      <PageHero page="grimoire">
         <p className="eyebrow">
           <b>The Grimoire</b> · the Gilded Art, interactively
         </p>
@@ -31,7 +32,7 @@ export function Grimoire() {
             Forge your own technique <Icon name="right" />
           </a>
         </div>
-      </header>
+      </PageHero>
       <CrackRule seed="grimoire" animate />
 
       <section className="g-section" aria-labelledby="g-wheel">
