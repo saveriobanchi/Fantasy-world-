@@ -5,7 +5,7 @@ summary: "The whole of magic in Eskar, explained from the ground up: the vessel 
 kind: primer
 order: 3
 tags: [magic, primer, grammar, aspects, hands]
-related: [ichor, awakening, sigils-and-laws, stitches, the-craze, gilding, grades-and-firings, veinsight]
+related: [ichor, awakening, sigils-and-laws, stitches, the-craze, gilding, grades-and-firings, veinsight, vesselbooks, on-ardour, the-banners, on-the-named, stitch-of-two]
 ---
 
 Every child in Aurel who shows a Mark is sat down in the first week of the Collegium and told the same thing: *ichor speaks in sentences.* An aspect is a noun. A Hand is a verb. Everything else is grammar. I have watched the masters of seven colleges spend their lives proving that this sentence is too simple, and I have never seen one of them prove it wrong.
@@ -114,6 +114,15 @@ Gilders and creatures alike are graded by **Firings**, named for kiln heats and 
 ::: account Collegium of Veins, first-week examination, question one
 A Torpor-gilder and a Frost-gilder each stop a waterfall. Describe the difference. *(The Frost-gilder's waterfall is ice. The Torpor-gilder's is still water, still warm, and waiting to fall.)*
 :::
+
+## 10. What the primer leaves for later
+
+Four things sit on top of the grammar, and each has a chapter of its own.
+
+- **Books.** In Aurel every Marked gilder carries a [[vesselbooks|Vesselbook]] bound from their own first gold, which writes their mastered workings onto its pages and halves the cost of any working read from it aloud. Its cover cracks as they grow.
+- **Banners.** Aurel's knights of the Art serve in [[the-banners|seven Banners]] ranked each year by the Lantern Tally, under a Throne's Edge who may never sit down.
+- **Want.** Ichor leans toward what the gilder desires. [[on-ardour|Ardour]] widens a vessel; two gilders bound by a [[stitch-of-two|Stitch of Two]] can share ichor skin to skin and cast Concords together that neither could cast alone.
+- **The Named.** Feelings great enough leak and wake as Grudges; a few wake with a name, a will and a voice, and want a body. See [[on-the-named|On the Named]].
 
 ::: witness
 Every sentence in this grammar is a way of making two things different that were the same, or the same that were different. That is all ichor is, and all it has ever been. The rest is vocabulary. Mehren knows this. She has not yet asked herself who spoke first.

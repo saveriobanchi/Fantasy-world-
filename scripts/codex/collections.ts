@@ -113,6 +113,7 @@ export const SCHEMAS = {
         'stitch',
         'covenant',
         'forbidden',
+        'twinned',
       ]),
       wielders: refs,
       school: ref.optional(),
@@ -145,6 +146,8 @@ export const SCHEMAS = {
       titles: z.array(z.string()).default([]),
       quote: z.string().optional(),
       appearance: z.string(),
+      /** cracks in the cover of the gilder's Vesselbook (0 = an uncracked book) */
+      book: z.number().int().min(0).max(5).optional(),
     })
     .strict(),
 
@@ -177,6 +180,7 @@ export const SCHEMAS = {
         'council',
         'government',
         'monarchy',
+        'banner',
       ]),
       seat: ref.optional(),
       founded: year.optional(),
@@ -184,6 +188,8 @@ export const SCHEMAS = {
       words: z.string().optional(),
       arms: z.string().optional(),
       colors: z.array(hex).max(3).default([]),
+      /** lanterns won in the Lantern Tally of 1311 MC (the Banners only) */
+      tally: z.number().int().min(0).optional(),
     })
     .strict(),
 

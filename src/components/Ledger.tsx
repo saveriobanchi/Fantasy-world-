@@ -18,6 +18,7 @@ const KIND_LABEL: Record<string, string> = {
   hereditary: 'Hereditary sigil',
   gilding: 'Gilding',
   stitch: 'Stitch',
+  twinned: 'Twinned working',
   covenant: 'Covenant',
   forbidden: 'Forbidden rite',
 };
@@ -40,6 +41,7 @@ export function ledgerRows(entry: Entry): Row[] {
         ['Grip', str(d.grip) ? <HandChip slug={str(d.grip)!} /> : null],
         ['Grade', <GradeBadge grade={d.grade} />],
         ['Sigil', str(d.sigil) ? <Ref slug={str(d.sigil)} /> : null],
+        ['Vesselbook', num(d.book) !== undefined ? <BookCracks n={num(d.book)!} /> : null],
         ['Techniques', strs(d.techniques).length ? <RefList slugs={strs(d.techniques)} /> : null],
       ];
     case 'techniques':
@@ -96,6 +98,7 @@ export function ledgerRows(entry: Entry): Row[] {
         ['Seat', str(d.seat) ? <Ref slug={str(d.seat)} /> : null],
         ['Founded', num(d.founded) !== undefined ? formatYear(num(d.founded)) : null],
         ['Leader', str(d.leader) ? <Ref slug={str(d.leader)} /> : null],
+        ['Tally of 1311', num(d.tally) !== undefined ? <span>{num(d.tally)} lanterns</span> : null],
         [
           'Colours',
           strs(d.colors).length ? (
@@ -202,5 +205,30 @@ export function Ledger({ entry }: { entry: Entry }) {
         </div>
       ) : null}
     </dl>
+  );
+}
+
+const CRACK_WORDS = ['uncracked', 'one crack', 'two cracks', 'three cracks', 'four cracks', 'five cracks'];
+
+/** A Vesselbook's cover, drawn with as many cracks as the gilder's book carries. */
+export function BookCracks({ n }: { n: number }) {
+  const cracks = [
+    'M30 4 L27 14 L31 22 L26 34 L29 44',
+    'M14 6 L18 15 L13 24 L17 30',
+    'M44 8 L40 18 L45 27 L41 36',
+    'M22 46 L25 38 L20 31',
+    'M38 46 L35 39 L39 33 L36 26',
+  ];
+  return (
+    <span className="bookcracks">
+      <svg viewBox="0 0 58 50" width="46" height="40" aria-hidden="true">
+        <rect x="3" y="3" width="52" height="44" rx="2" className="bookcracks__board" />
+        <rect x="7" y="7" width="44" height="36" rx="1" className="bookcracks__panel" />
+        {cracks.slice(0, n).map((d, i) => (
+          <path key={i} d={d} className="bookcracks__crack" />
+        ))}
+      </svg>
+      <span>{CRACK_WORDS[n] ?? `${n} cracks`}</span>
+    </span>
   );
 }

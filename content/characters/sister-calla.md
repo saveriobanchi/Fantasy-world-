@@ -18,6 +18,7 @@ techniques: [still-water, blanching]
 titles: ["Sister of the Still Hand", "the Quiet Confessor of Lowmere"]
 quote: "You think I lost something. I put it down. There is a difference, and you will feel it, if you let me show you."
 appearance: "A small, straight-backed woman of thirty-three in Mender grey. The left half of her is colourless: hair white, iris pale as milk-glass, skin the grey of old paper, divided from her living right side by a line that runs down the middle of her face. Her voice has no rise or fall. Her Mark, once a symmetrical fold of silver, is now silver on one side and nothing on the other."
+book: 1
 ---
 
 I interviewed Sister Calla in the Mender house at Lowmere on the eighth of Rimefall, 1311 MC, for three hours. She was courteous throughout, answered every question, and asked me only one: whether I was afraid of her. I said yes. She said that was sensible, and that it would pass. It has not.

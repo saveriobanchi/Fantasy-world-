@@ -18,6 +18,7 @@ techniques: [unlying-eye, stitch-of-the-lidded-eye, the-naming, veinsight]
 titles: ["Archivist of the Glass Archive", "Certifier of the Gilt Conclave", "Compiler of the Vey Codex"]
 quote: "I am not neutral. I am honest. They are different virtues, and only one of them is possible."
 appearance: "A small, upright woman of seventy-one with cropped white hair, ink-stained fingers and a pair of reading lenses on a chain. Her left eye has been closed for forty-one years; the lid is crossed by a fine white Etching like a scribe's ruled line. Her right eye is grey and unnervingly still. She dresses in Vey white and is never without a pencil."
+book: 1
 ---
 
 I am told that a codex which omits its compiler is either modest or hiding something. I am not modest. Since I am also not hiding anything, I have written this entry myself, and kept it short, and asked my under-archivist, Brother Ansel, to check it for vanity. He removed two adjectives.

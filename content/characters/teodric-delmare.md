@@ -4,7 +4,7 @@ epithet: Lord Admiral of Aurel
 summary: "Head of House Delmare and Lord Admiral, a Brine-and-Echo gilder who hears what the sea remembers. A cool-headed pragmatist and contender for the throne, he wants the debts paid, the trade routes open and the lantern line shortened."
 tags: [aurel, house-delmare, contender, navy]
 aspects: [brine, echo]
-related: [house-delmare, tidememory, the-salt-synod, the-drowned-reach, aldemar-castellane, torvik-ironlantern, morwen-saltgrave]
+related: [house-delmare, tidememory, the-salt-synod, the-drowned-reach, aldemar-castellane, torvik-ironlantern, morwen-saltgrave, rhoswen-delmare, the-tide-banner]
 born: 1254
 age: "58"
 alive: living
@@ -18,6 +18,7 @@ techniques: [the-sea-remembers]
 titles: ["Lord Admiral of Aurel", "Lord of House Delmare", "Warden of the Seren Mouth"]
 quote: "I do not dislike the North. I dislike paying for a wall that loses a league a year and calling it a strategy."
 appearance: "A lean, weather-cut man of fifty-eight with close-cropped white hair, a clipped grey beard and pale blue eyes that look past people as if checking the horizon. His Mark is a set of curling indigo lines across the palms and wrists, wet-looking when worked. He wears a plain naval coat, two plugs of beeswax on a cord around his neck, and no rings."
+book: 2
 ---
 
 If the Gilt Conclave elected its kings by arithmetic, Teodric Delmare would have been crowned a year ago.

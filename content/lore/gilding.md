@@ -5,7 +5,7 @@ summary: "How a master pours their inner world through their Mark into a bounded
 kind: essay
 order: 8
 tags: [magic, gilding, apex, ashveil]
-related: [sigils-and-laws, grades-and-firings, ashveil, the-craze, bowl-without-a-seam, hall-of-hung-bells, ten-thousand-lanterns]
+related: [sigils-and-laws, grades-and-firings, ashveil, the-craze, bowl-without-a-seam, hall-of-hung-bells, ten-thousand-lanterns, orsolya-vantreux, the-well-beneath-every-floor, the-well-and-the-bells, the-thin-bowl]
 ---
 
 Every art has a summit. In ichorcraft it is called **Gilding**, after the goldmenders who fill the cracks of broken bowls, because that is what a Gilding does: it fills the cracks of a space with the gilder's own gold until the space is, for a time, theirs.
@@ -43,7 +43,8 @@ The Collegium describes three moments.
 A Gilding is not unbeatable, merely close.
 
 - **Ashveil.** A small personal field of stillness, taught to the Lanternwatch and the Collegium's senior students, that dulls a Law where it touches the wearer. It does not stop a Gilding; it lets a defender survive one for a while. See [[ashveil]].
-- **Counter-Gilding.** A second Gilding raised inside the first. Two Laws contest the space and the more refined one wins. Such clashes are rare, short and remembered for centuries.
+- **Counter-Gilding.** A second Gilding raised inside the first. Two Laws contest the space and the more refined one wins. Such clashes are rare, short and remembered for centuries, and the most recent showed that they need not be short: at [[the-well-and-the-bells|the Salt Gate]] in 1305 MC two Laws of equal refinement held each other for forty-one heartbeats and neither broke.
+- **The Thin Bowl.** A Black Kettle working that seals a space no wider than an arm's reach, too small to carry a Law, in which the defender's own working lands first. It lets a Fourth Fire knight stand for a minute inside a Gilding. The Collegium does not teach it. See [[the-thin-bowl|the Thin Bowl]].
 - **Escape before sealing.** Hence the closing breath.
 - **The Hollowborn.** Laws grip by difference, and the Hollowborn offer almost none. A Gilding's Law still reaches them, but late and weakly. A Hollowborn with an ashsteel blade inside a Gilding is the most dangerous thing a Gilded can face.
 
@@ -55,6 +56,7 @@ A Gilding ends when the gilder releases it or their ichor runs dry. Afterward th
 
 Fewer than twenty living people in Eskar are known to Gild. Some keep it secret. Those I can name with confidence:
 
+- [[orsolya-vantreux|Orsolya Vantreux]], the Throne's Edge: [[the-well-beneath-every-floor|the Well Beneath Every Floor]].
 - [[torvik-ironlantern|Torvik Ironlantern]], Lord Commander of the Lanternwatch: [[ten-thousand-lanterns|Ten Thousand Lanterns]].
 - [[kuragane-jinsei|Kuragane Jinsei]] of the Vermilion Seal: [[hall-of-hung-bells|Hall of Hung Bells]].
 - [[ilse-lunarre|Ilse Lunarre]], the Moon-Queen: [[night-garden|the Night Garden]].

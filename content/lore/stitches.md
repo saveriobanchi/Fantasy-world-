@@ -5,7 +5,7 @@ summary: "Why a gilder grows stronger by binding themselves: self-Stitches, mutu
 kind: essay
 order: 6
 tags: [magic, stitch, vow, covenant, unravelling]
-related: [sigils-and-laws, the-grammar-of-ichor, lantern-vow, let-the-water-laugh, the-sunken, the-cauterists]
+related: [sigils-and-laws, the-grammar-of-ichor, lantern-vow, let-the-water-laugh, the-sunken, the-cauterists, stitch-of-two, speaking-the-leaf]
 ---
 
 The first paradox every student of the Art must swallow is this: **you become stronger by making yourself less free**. A gilder who forbids themselves something, and keeps the prohibition, finds their ichor flowing harder through what remains. The Collegium calls such a prohibition a **Stitch**.

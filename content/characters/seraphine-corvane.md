@@ -4,7 +4,7 @@ epithet: the Velvet Crow
 summary: "Head of House Corvane and for thirty years the Crown's spymistress, a Seventh Fire gilder of Gloam and Veil whose shadow walks and listens on its own. Kingmaker in the coming election, perhaps a candidate. She cannot see her own reflection."
 tags: [aurel, house-corvane, spymistress, contender, covenant]
 aspects: [gloam, veil]
-related: [house-corvane, shade, the-sunken, aldemar-castellane, isavel-castellane, morwen-saltgrave, tessara]
+related: [house-corvane, shade, the-sunken, aldemar-castellane, isavel-castellane, morwen-saltgrave, tessara, ysolde-corvane, the-violet-hour, vesselbooks]
 born: 1260
 age: "52"
 alive: living
@@ -18,6 +18,7 @@ techniques: [second-shadow, shade-walk, the-unwritten-name]
 titles: ["Head of House Corvane", "Keeper of the Unlit Room", "the Velvet Crow"]
 quote: "Everyone has a shadow, my dear. Mine simply has better manners than most people."
 appearance: "A tall, elegant woman of fifty-two with silver-streaked black hair, a face that was never beautiful and is now extremely memorable, and a fondness for dove-grey and black lace. She wears a veil indoors. Her shadow is a fraction darker than it should be and occasionally faces the wrong way. There are no mirrors in any house she owns, only old mirrors that have been broken and mended with gold."
+book: 5
 ---
 
 I have known Seraphine Corvane for twenty-six years. In that time I have caught her in exactly four lies, by the Unlying Eye, and she has been graceful about every one. I record this because the reader should know that the Velvet Crow does not, as a rule, need to lie. She lets people tell her things.

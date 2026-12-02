@@ -4,7 +4,7 @@ epithet: the Mortar King
 summary: "King of Aurel since 1281 MC, a builder-king of House Castellane whose blood hardens into stone. He is dying of the Grey Cough, and when he dies the seven Gilt Houses will elect his successor."
 tags: [aurel, king, house-castellane, dying]
 aspects: [bone]
-related: [house-castellane, the-mended-throne, isavel-castellane, the-grey-cough, tessara, mortar-blood, seraphine-corvane, torvik-ironlantern]
+related: [house-castellane, the-mended-throne, isavel-castellane, the-grey-cough, tessara, mortar-blood, seraphine-corvane, torvik-ironlantern, orsolya-vantreux, the-mortar-guard]
 born: 1244
 age: "68"
 alive: living
@@ -18,6 +18,7 @@ techniques: [mortar-blood]
 titles: ["King of Aurel", "Keeper of the Mended Throne", "the Mortar King", "Fourth of the Name"]
 quote: "Walls do not care who paid for them. That is the only thing I like about walls."
 appearance: "A once-massive man wasted by illness, with a square grey beard, a builder's scarred hands and the Castellane jaw. His Mark, angular and raised like old mortar joints, runs from the backs of his hands to his shoulders. Since 1311 MC it has paled from ochre to the colour of ash, and he coughs a fine grey dust into linen that his physicians burn."
+book: 2
 ---
 
 His Majesty has granted the Archive leave to describe him "plainly, since no one else will." I have taken him at his word.

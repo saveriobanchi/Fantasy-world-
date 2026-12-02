@@ -4,7 +4,7 @@ epithet: the Salt Doge
 summary: "Pirate-queen and elected ruler of the Salt Synod, who wears a crown of whirlpools at sea, funds the canal-orphanages of Mirevast, and has been quietly selling the Lanternwatch's weepstone to the highest bidder."
 tags: [reachfolk, pirate, ruler, smuggler]
 aspects: [tempest, brine]
-related: [the-salt-synod, mirevast, the-drowned-reach, maelstrom, seraphine-corvane, weepstone, the-lanternwatch]
+related: [the-salt-synod, mirevast, the-drowned-reach, maelstrom, seraphine-corvane, weepstone, the-lanternwatch, iskra-valen, the-house-of-unlit-lamps, the-masque]
 born: 1268
 age: "44"
 alive: living
@@ -18,6 +18,7 @@ techniques: [maelstrom-crown]
 titles: ["Salt Doge of the Synod", "Captain of the Wexe's Bane", "Mother of the Canal Houses"]
 quote: "Everything floats, my lord, if you push the sea hard enough beneath it."
 appearance: "Weathered, broad-shouldered, black hair streaked white at the temples and worn in a sailor's tarred queue. A drowned-silver mask pushed up on her forehead when she is not wearing it. Salt crusts her eyelashes after any working, and she does not wipe it away."
+book: 2
 ---
 
 Every Doge of the [[the-salt-synod|Salt Synod]] has been a pirate. Morwen Saltgrave is the first in a century to be a competent one, and the Synod's forty captains have never been more frightened or more profitable.

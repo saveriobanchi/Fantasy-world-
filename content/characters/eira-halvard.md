@@ -4,7 +4,7 @@ epithet: the Lampless
 summary: "Hollowborn ranger of the Lanternwatch, born without a drop of ichor, who walks into the Pale where no gilder can follow. She raised Kaia like a sister and has gone deeper past the lantern line than anyone living."
 tags: [lanternwatch, hollowborn, ranger, marchfolk]
 aspects: []
-related: [kaia-unmended, hollowborn, quietus, ashsteel, the-cicatrix, the-fall-of-greyhallow, the-blanched, torvik-ironlantern]
+related: [kaia-unmended, hollowborn, quietus, ashsteel, the-cicatrix, the-fall-of-greyhallow, the-blanched, torvik-ironlantern, the-open-seam, kaias-vesselbook]
 born: 1281
 age: "31"
 alive: living

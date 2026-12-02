@@ -96,7 +96,7 @@ export function EntryPage({ entry }: { entry: Entry }) {
             </dl>
           ) : null}
 
-          {entry.aspects.length && entry.collection !== 'aspects' ? (
+          {entry.aspects.length && !['aspects', 'concords', 'veins'].includes(entry.collection) ? (
             <div className="chip-row verso__aspects" aria-label="Aspects">
               {entry.aspects.map((a) => (
                 <AspectChip key={a} slug={a} />

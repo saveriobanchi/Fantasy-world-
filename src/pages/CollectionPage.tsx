@@ -304,8 +304,50 @@ function PlateList({ entries }: { entries: Entry[] }) {
 }
 
 /** An armorial: each house's shield in its own tinctures. */
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+
+/** The Lantern Tally: the Banners ranked by the lanterns their deeds won, printed as a ruled chart. */
+function Tally({ entries }: { entries: Entry[] }) {
+  const banners = entries.filter((e) => num(e.data.tally) !== undefined).sort((a, b) => (num(b.data.tally) ?? 0) - (num(a.data.tally) ?? 0));
+  if (banners.length < 2) return null;
+  const max = Math.max(...banners.map((e) => num(e.data.tally) ?? 0));
+  return (
+    <section className="tally" aria-labelledby="tally-h">
+      <header className="tally__head">
+        <h3 id="tally-h" className="tally__title">
+          The Lantern Tally of 1311
+        </h3>
+        <p className="tally__note">
+          Read from the Glass Archive steps on the Far Night of Ashfall. One lantern for a week&apos;s duty, fifty for a deed the realm will remember. One deed was not
+          counted. <a href={entryHash('events', 'the-tally-of-1311')}>Read why</a>.
+        </p>
+      </header>
+      <ol className="tally__rows">
+        {banners.map((e, i) => {
+          const n = num(e.data.tally) ?? 0;
+          const cols = strs(e.data.colors);
+          return (
+            <li key={e.slug}>
+              <a href={entryHash('factions', e.slug)} className="tally__row" style={{ ['--c' as string]: cols[0] ?? '#7a1f1c', ['--w' as string]: `${(n / max) * 100}%` } as React.CSSProperties}>
+                <span className="tally__rank">{ROMAN[i]}</span>
+                <span className="tally__name">{e.title}</span>
+                <span className="tally__bar" aria-hidden="true">
+                  <span />
+                </span>
+                <span className="tally__n mono">{n}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
 function Armorial({ entries }: { entries: Entry[] }) {
   return (
+    <>
+    <Tally entries={entries} />
     <ol className="armorial heraldry">
       {entries.map((e) => {
         const cols = strs(e.data.colors);
@@ -342,6 +384,7 @@ function Armorial({ entries }: { entries: Entry[] }) {
         );
       })}
     </ol>
+    </>
   );
 }
 
@@ -421,7 +464,7 @@ function Nomenclature({ entries }: { entries: Entry[] }) {
   );
 }
 
-const KIND_ORDER = ['sigil', 'gilding', 'hereditary', 'covenant', 'forbidden', 'school', 'martial', 'common', 'stitch'];
+const KIND_ORDER = ['sigil', 'gilding', 'twinned', 'hereditary', 'covenant', 'forbidden', 'school', 'martial', 'common', 'stitch'];
 const KIND_TITLE: Record<string, string> = {
   sigil: 'Sigils',
   gilding: 'Gildings',
@@ -432,6 +475,7 @@ const KIND_TITLE: Record<string, string> = {
   martial: 'Martial forms',
   common: 'Common workings',
   stitch: 'Stitches',
+  twinned: 'Twinned workings',
 };
 
 /** The ledger of workings, grouped by kind, with each Law quoted. */

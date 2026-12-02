@@ -587,3 +587,30 @@
     hyphens: manual;
   }
 }
+
+/* a Vesselbook's cover, with its cracks */
+.bookcracks {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bookcracks__board {
+  fill: #2a1a14;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.bookcracks__panel {
+  fill: none;
+  stroke: color-mix(in oklab, var(--seam) 70%, transparent);
+  stroke-width: 0.8;
+}
+
+.bookcracks__crack {
+  fill: none;
+  stroke: var(--seam-hi);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

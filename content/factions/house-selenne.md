@@ -10,7 +10,7 @@ arms: A lantern on violet
 colors: ["#ECCB5E", "#4B3473", "#F2EEE4"]
 tags: [gilt-house, aurel, light, north]
 aspects: [gleam]
-related: [aveline-selenne, lantern-blood, the-lanternwatch, the-first-lantern, the-lighting-of-the-lanterns, aurel]
+related: [aveline-selenne, lantern-blood, the-lanternwatch, the-first-lantern, the-lighting-of-the-lanterns, aurel, lisandro-selenne, the-gilt-lance]
 ---
 
 Every Gilt House has its pride. House Selenne's is that, if it had not existed, there would be no north.

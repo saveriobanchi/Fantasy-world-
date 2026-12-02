@@ -4,7 +4,7 @@
  * the proem, and a colour plate of the Ten Veins.
  */
 import React from 'react';
-import { useCodex, entriesOf, aspectColor, str, strs } from '../lib/codex';
+import { useCodex, entriesOf, aspectColor, str, strs, num } from '../lib/codex';
 import { entryHash } from '../lib/codex-types';
 import { Cover } from '../components/Cover';
 import { Spread } from '../components/Spread';
@@ -13,6 +13,8 @@ import { Contents } from '../components/Contents';
 import { Vessel } from '../art/Vessel';
 import { Orn } from '../art/Ornament';
 import { Glyph, ASPECT_GLYPHS } from '../art/glyphs';
+import { GIcon } from '../art/Icons';
+import { entryIcon } from '../lib/worlds';
 import { pattern } from '../art/patterns';
 
 export function Home() {
@@ -160,6 +162,66 @@ export function Home() {
           <a href="#grimoire">Turn the wheel of Veins in the Grimoire</a>
         </p>
       </section>
+
+      <BannersPlate />
     </div>
+  );
+}
+
+/** Plate iii: the seven Banners hung from one rod, each as long as the lanterns its deeds won. */
+function BannersPlate() {
+  const codex = useCodex();
+  const banners = entriesOf(codex, 'factions')
+    .filter((e) => num(e.data.tally) !== undefined)
+    .sort((a, b) => (num(b.data.tally) ?? 0) - (num(a.data.tally) ?? 0));
+  if (!banners.length) return null;
+  const max = Math.max(...banners.map((e) => num(e.data.tally) ?? 0));
+  const edge = codex.entries['orsolya-vantreux'];
+  return (
+    <section className="colorplate pennants-plate cloth" style={{ ['--cloth' as string]: '#3a1410' } as React.CSSProperties} aria-labelledby="banners-plate-h">
+      <header className="colorplate__head">
+        <p className="colorplate__num sc">Plate iii</p>
+        <h2 id="banners-plate-h" className="colorplate__title">
+          The Seven Banners, hung by the Tally of 1311
+        </h2>
+        <p className="colorplate__note">
+          Each Banner hangs as long as the lanterns its deeds won in the Crown&apos;s service. The shortest held a village for three days that nobody
+          counted.
+        </p>
+      </header>
+      <div className="pennants">
+        <span className="pennants__rod" aria-hidden="true" />
+        <ol className="pennants__row">
+          {banners.map((e) => {
+            const n = num(e.data.tally) ?? 0;
+            const cols = strs(e.data.colors);
+            return (
+              <li key={e.slug}>
+                <a
+                  href={entryHash('factions', e.slug)}
+                  className="pennant"
+                  style={{ ['--f' as string]: cols[0] ?? '#7a1f1c', ['--o' as string]: cols[1] ?? '#e3c06a', ['--h' as string]: (0.3 + 0.7 * (n / max)).toFixed(3) } as React.CSSProperties}
+                >
+                  <span className="pennant__cloth" aria-hidden="true">
+                    <GIcon name={entryIcon(e)} size={40} />
+                  </span>
+                  <span className="pennant__name">{e.title.replace(/^The /, '')}</span>
+                  <span className="pennant__n mono">{n} lanterns</span>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+      <p className="colorplate__foot">
+        <a href={entryHash('lore', 'the-banners')}>Read On the Seven Banners</a>
+        {edge ? (
+          <>
+            {' '}
+            · <a href={entryHash('characters', edge.slug)}>meet the Throne&apos;s Edge, who may never sit down</a>
+          </>
+        ) : null}
+      </p>
+    </section>
   );
 }

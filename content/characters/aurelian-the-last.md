@@ -18,6 +18,7 @@ techniques: [throne-of-nine-shards, rite-of-the-golden-repair]
 titles: ["Seventeenth Gilt Emperor of Orrun", "Lord of the Nine Houses", "the Unbroken", "the Last Emperor"]
 quote: "It is only a cut, and a stitch. Every physician in my empire does as much before breakfast."
 appearance: "In the last portrait, painted the year before the Cracking: a slight man with white-gold hair cut short, a gentle face and very tired eyes, every visible inch of skin crossed by fine, unhealed lines like the crazing on old glaze. Contemporaries said that in the last year he was more line than man."
+book: 5
 ---
 
 He is the reason the south is glass, the west is drowned and the north is going white. He was also, by every account that survived the burning of his records, kind. I have found no way to make those two facts sit comfortably together and have stopped trying.

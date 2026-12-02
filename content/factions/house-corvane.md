@@ -11,7 +11,7 @@ arms: A crow over a crescent moon
 colors: ["#1B1424", "#A774D6", "#C8B9EA"]
 tags: [gilt-house, aurel, spies, gloam, veil]
 aspects: [gloam, veil]
-related: [seraphine-corvane, shade-walk, second-shadow, the-black-lacquer, echo-crow, tessara]
+related: [seraphine-corvane, shade-walk, second-shadow, the-black-lacquer, echo-crow, tessara, ysolde-corvane, the-violet-hour]
 ---
 
 There is a saying in Tessara that a secret told in a room with a lamp in it is told to House Corvane. The House does not deny this. The House does not confirm anything.

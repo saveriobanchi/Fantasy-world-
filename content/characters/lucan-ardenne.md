@@ -4,13 +4,13 @@ epithet: Seven-Craze
 summary: "Head of House Ardenne and hero of the Steppe Wars, who landed seven consecutive Crazes at seventeen. His Sigil burns only the guilty. Once it turned on him, and he has argued for peace with the Kharrani ever since. A populist contender for the throne."
 tags: [aurel, house-ardenne, contender, steppe-wars, craze]
 aspects: [flame, verity]
-related: [house-ardenne, pyre, the-craze, the-battle-of-the-burning-grass, the-steppe-wars, aldemar-castellane, the-kharran-steppe]
+related: [house-ardenne, pyre, the-craze, the-battle-of-the-burning-grass, the-steppe-wars, aldemar-castellane, the-kharran-steppe, the-burning-banner, the-banners, orsolya-vantreux]
 born: 1277
 age: "35"
 alive: living
 people: humans
 region: aurel
-factions: [house-ardenne]
+factions: [house-ardenne, the-burning-banner]
 grip: loose
 grade: sixth
 sigil: pyre-oath
@@ -18,6 +18,7 @@ techniques: [pyre-oath, ardent-wake, stitch-of-the-open-palm]
 titles: ["Lord of House Ardenne", "Knight of the Mended Throne", "Seven-Craze", "the Ember Lord"]
 quote: "I'll tell you my Law before we start. It's only fair, and it makes me stronger, so it's also smart."
 appearance: "A big, sunburned, red-haired man of thirty-five with a broken nose, an easy grin and the Ardenne habit of standing too close. His Mark forks up both arms in cinnabar lines that glow when he is angry, which is often, and briefly. His left forearm, from wrist to elbow, is a shiny map of old burn scar he refuses to have healed."
+book: 2
 ---
 
 The common folk of Tessara call him *our Lucan*. The great Houses call him *that Ardenne*. He answers cheerfully to both.
@@ -51,6 +52,10 @@ He is brave, generous, quick to anger and quicker to apologise, and a far shrewd
 ::: witness
 He has never let a healer touch that arm. He looks at it every morning before he dresses. It is the only declaration he has ever made that he is still sure of.
 :::
+
+## The Burning Banner
+
+Since 1302 MC Lucan has also been captain of [[the-burning-banner|the Burning Banner]], the war Banner of Aurel, which he leads from the front and in the Brand's first rank. He took it from second place in the Tally to second place in the Tally, and from the fourth-largest Banner to the largest, because every Flame-gilder in the lower city wants to stand next to him. A Banner captain may stand for the throne; none ever has. He has not asked his knights for their votes. He knows that a Banner that crowns its captain is a House again.
 
 ::: witness
 The King cannot look at him for long because Lucan carried Ottavio home. Lucan cannot look at the King for long because Ottavio's last words were an order to retreat, and Lucan disobeyed it, and that is why there were seven.

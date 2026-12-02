@@ -18,6 +18,7 @@ techniques: [cornerstone, mortar-blood, ashveil]
 titles: ["Princess of Aurel", "Heir-Presumptive of House Castellane", "the Cornerstone of Lowmere"]
 quote: "A wall is only a promise that holds still. I can hold still for a very long time."
 appearance: "Tall, square-shouldered and plain-faced in the Castellane way, with heavy dark brows, ochre-brown eyes and hair she wears in a soldier's knot. Her Mark runs in thick straight bands like stone strata down both forearms. She walks with a slight stiffness in the left hip from a bone that healed badly, and she dresses so simply that petitioners mistake her for a secretary."
+book: 2
 ---
 
 There are two kinds of Aureline royalty, the saying goes: the kind that is carried and the kind that carries. Isavel Castellane has been the second kind since she was sixteen.

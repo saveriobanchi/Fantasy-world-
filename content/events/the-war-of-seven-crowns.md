@@ -8,7 +8,7 @@ yearEnd: 619
 regions: [the-riven-fields, aurel, tessara]
 factions: [house-castellane, house-vey, house-ardenne, house-selenne, house-corvane, house-delmare, house-ashgrove]
 aspects: [flame, bone]
-related: [the-mended-throne, house-vey, the-riven-fields, the-founding-of-the-mended-throne]
+related: [the-mended-throne, house-vey, the-riven-fields, the-founding-of-the-mended-throne, the-founding-of-the-banners, the-eighth-claimant, the-banners]
 ---
 
 The Concord of Shards says no one House shall sit on all the shards. In 611 MC, all seven tried to sit on the throne at once.

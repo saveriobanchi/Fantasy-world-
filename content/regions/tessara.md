@@ -11,7 +11,7 @@ peoples: [humans, kilnborn, beastsworn, hollowborn]
 population: "About 640,000 within the walls, and as many again in the suburbs and river-towns."
 aspects: [bone, verity]
 tags: [city, capital, aurel]
-related: [aurel, the-mended-throne, the-collegium-of-veins, the-church-of-the-golden-wound, house-vey, mehren-vey, mortar-blood, the-grey-cough]
+related: [aurel, the-mended-throne, the-collegium-of-veins, the-church-of-the-golden-wound, house-vey, mehren-vey, mortar-blood, the-grey-cough, the-banners, the-black-kettle, the-silent-shelf, the-eighth-claimant]
 landmarks:
   - name: The Throne-Dome
     text: "A dome of seven thousand panes of gold-tinted glass over the Mended Throne. At noon on Founding Day its light falls in seven colours, one on each of the Throne's seven shards."

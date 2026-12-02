@@ -157,8 +157,10 @@ Hands: `kindle loose bend forge ward etch`
 
 Write only these slugs, and link only to these (or to slugs you add to this registry first).
 
-### lore (14)
+### lore (18)
 `the-vey-codex` (frame) · `cosmology` · `ichor` · `the-grammar-of-ichor` (primer) · `awakening` · `sigils-and-laws` · `stitches` · `the-craze` · `gilding` · `grades-and-firings` · `the-pale-and-the-raw` · `reckoning-of-years` · `languages-and-the-crazing` · `the-witness` (sealed, after 12)
+
+Added with the Banners, the books and the Velvet Arts: `vesselbooks on-ardour the-banners on-the-named`
 
 ### veins (10) — written
 `vein-of-light vein-of-heat vein-of-motion vein-of-matter vein-of-distance vein-of-time vein-of-life vein-of-self vein-of-word the-hidden-vein`
@@ -173,7 +175,7 @@ see §5
 Concords: `storm magma sunfire cinder fever pyre stasis maelstrom windsight quickening vacuum bulwark lull thornwood lodestone blood venom tidememory truesight sunsight moonbloom shade abyss wither flesh revenance remembrance augury glamour haunting ironhide`
 Paradoxes: `eclipse equinox momentum quicksilver horizon stillpoint seasonturn changeling the-true-lie the-golden-repair`
 
-### techniques (51)
+### techniques (62)
 | Slug | Title | Kind | Wielders / school | Aspects · hand |
 |------|-------|------|-------------------|----------------|
 | `veinsight` | Veinsight | common | — | verity · kindle |
@@ -228,30 +230,40 @@ Paradoxes: `eclipse equinox momentum quicksilver horizon stillpoint seasonturn c
 | `rite-of-the-golden-repair` | Rite of the Golden Repair | forbidden | aurelian-the-last | seam+sunder · etch |
 | `blanching` | Blanching | forbidden | caelen-ashgrove, sister-calla (via relic) | seam · etch |
 
-### characters (23)
+Added with the Banners, the books and the Velvet Arts: `the-weight-of-elsewhere the-well-beneath-every-floor last-orders the-thin-bowl the-unasked-question clean-light the-weather-between-us stitch-of-two the-shared-cup speaking-the-leaf the-open-seam`
+
+### characters (29)
 `kaia-unmended eira-halvard torvik-ironlantern caelen-ashgrove sister-calla aldemar-castellane isavel-castellane seraphine-corvane lucan-ardenne teodric-delmare mehren-vey amaori-sayo kuragane-jinsei oru-seven-seams ilse-lunarre ayrrun-kesh-taran thalwen morwen-saltgrave hadrun-vesh maiset vesper-quill aurelian-the-last aveline-selenne`
+
+Added with the Banners, the books and the Velvet Arts: `orsolya-vantreux brannoch-mourne ysolde-corvane lisandro-selenne rhoswen-delmare iskra-valen`
 
 ### regions (18)
 `the-cicatrix the-lanternmarch vigil the-mothwood aurel tessara lowmere the-drowned-reach mirevast the-kiln-peaks the-kharran-steppe the-tsugane-isles amarune the-open-vein the-riven-fields the-sunscar orrun the-underflow`
 - `lowmere`: city in aurel (x 280, y 410), plague city of 1304 MC, now half-empty, Mender stronghold.
 - `amarune`: capital of the Tsugane Isles (x 915, y 350), seat of the Paper Court; Grudge surge.
 
-### factions (23)
+### factions (31)
 `the-lanternwatch house-castellane house-vey house-ardenne house-selenne house-corvane house-delmare house-ashgrove house-orrery the-nameless-house the-collegium-of-veins the-vermilion-seal the-delvers-compact the-order-of-the-still-hand the-church-of-the-golden-wound the-church-of-the-knife the-cauterists the-salt-synod the-moot-of-hooves the-paper-court the-kiln-conclave the-moon-court the-black-lacquer`
+
+Added with the Banners, the books and the Velvet Arts: `the-gilt-lance the-burning-banner the-tide-banner the-green-mantle the-mortar-guard the-violet-hour the-black-kettle the-house-of-unlit-lamps`
 
 ### peoples (7)
 `humans kilnborn phalaen nerai grael beastsworn hollowborn`
 
-### creatures (21)
+### creatures (25)
 `thunderhorn glasswing vael-wyrm echo-crow drowned-choir kiln-salamander veilfox grudge the-unwept the-bride-of-the-well lamplighters-sorrow rawling drift-leviathan the-weeping-host the-blanched husher lacquered-dead kiln-colossus the-sunken ul-vathra the-gilt-leech`
 
-### artifacts (13)
+Added with the Banners, the books and the Velvet Arts: `the-masque longings ammathe the-eighth-claimant`
+
+### artifacts (16)
 `the-mended-throne crown-of-nine-shards the-hourglass-shard the-wound-shard the-first-lantern ashsteel weepstone the-book-of-cracks the-unbroken-bowl quietus hairline memory-pearls the-paper-edicts`
+
+Added with the Banners, the books and the Velvet Arts: `kaias-vesselbook the-silent-shelf lantern-pins`
 
 ### deities (10)
 `ilune-and-morvath ashkar-and-nivelle vhorr-and-sethe ummar-and-nerith okhmar-and-ylle hesh-and-auguren verdane-and-corrow issa-and-ane rhen-and-velune the-knife-and-the-thread`
 
-### events (35)
+### events (39)
 | Slug | Era | Year |
 |------|-----|------|
 | `the-first-cut` | spill | — (order 1) |
@@ -291,6 +303,8 @@ Paradoxes: `eclipse equinox momentum quicksilver horizon stillpoint seasonturn c
 | `the-lantern-count` | mended | 1312 |
 
 ---
+
+Added with the Banners, the books and the Velvet Arts: `the-founding-of-the-banners the-forty-nights-of-mirevast the-well-and-the-bells the-tally-of-1311`
 
 ## 7. Length and shape
 

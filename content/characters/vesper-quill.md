@@ -18,6 +18,7 @@ techniques: [wayless-step]
 titles: ["Captain of the Long Rope", "First Mapper of the Sixth Ledge", "the Woman Who Came Back"]
 quote: "There are handholds below the Seventh Ledge. Fresh ones. Cut going up."
 appearance: "Wiry and rope-scarred, sun-dark, with cropped sandy hair and a delver's harness she never fully takes off. Since her return, fine lines of gold show under the skin of her left arm and throat, and her left eye has turned the colour of veinlight. Her shadow sometimes falls toward the Gash no matter where the sun is."
+book: 2
 ---
 
 In the Compact's Hall of Ropes at Rimhold there is a board on which delvers who do not come back have their names painted in gold. In the spring of 1312 MC, a clerk had already begun painting Vesper Quill's when she walked in through the door.

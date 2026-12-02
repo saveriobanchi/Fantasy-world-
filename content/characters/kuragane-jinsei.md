@@ -4,7 +4,7 @@ epithet: the Lacquered Saint
 summary: "Headmaster of the Vermilion Seal and the strongest sorcerer of the Tsugane Isles: a Gilded master of the Stillpoint who, by Stitch, speaks only in the past tense, and so cannot tell anyone the future he has seen."
 tags: [tsugane, gilded, paradox, time, headmaster]
 aspects: [echo, omen]
-related: [the-vermilion-seal, amaori-sayo, stillpoint, vein-of-time, house-orrery, hesh-and-auguren, amarune]
+related: [the-vermilion-seal, amaori-sayo, stillpoint, vein-of-time, house-orrery, hesh-and-auguren, amarune, the-well-and-the-bells, orsolya-vantreux, on-the-named]
 born: 1266
 age: "46"
 alive: living

@@ -4,7 +4,7 @@ epithet: the Unmended
 summary: "A nineteen-year-old ward of the Lanternwatch, found in the snow outside Vigil as an infant, whose Mark is a raw red crack that has never turned gold. Registered Hollow. Probably not Hollow."
 tags: [lanternwatch, foundling, hidden-vein, protagonist]
 aspects: [sunder]
-related: [eira-halvard, torvik-ironlantern, hairline, the-foundling-in-the-snow, the-nameless-house, sunder, oru-seven-seams]
+related: [eira-halvard, torvik-ironlantern, hairline, the-foundling-in-the-snow, the-nameless-house, sunder, oru-seven-seams, kaias-vesselbook, lisandro-selenne, the-open-seam, the-black-kettle]
 status: contested
 born: 1293
 age: "19"
@@ -15,10 +15,11 @@ factions: [the-lanternwatch]
 grip: loose
 grade: third
 sigil: severance
-techniques: [severance, veinsight, lantern-vow]
+techniques: [severance, veinsight, lantern-vow, the-open-seam]
 titles: ["Ward of the Lanternwatch", "Kaia of Vigil", "the Unmended"]
 quote: "If it stays cut, it was always two things. I just showed it."
 appearance: "Small, quick and sharp-featured, with black hair hacked short with a knife and grey Marchfolk eyes she did not inherit from any Marchfolk. Her left palm and forearm carry a jagged crack that looks a minute old and always has. Her arms, neck and collarbones are crossed with hundreds of fine pale lines, like a plate that has been dropped and not quite broken."
+book: 0
 ---
 
 The Lanternwatch does not keep a register of foundlings, so I record what the gate-sergeant at [[vigil|Vigil]] told me: that on a night in the deep of winter, 1293 MC, a girl of twelve came in from the Ember Gate carrying an infant inside her own coat, and that the girl was [[eira-halvard|Eira Halvard]] and the infant was this one. The infant was not crying. The sergeant remembered that particularly. It was minus forty outside the walls and the child was watching the lanterns.
@@ -49,6 +50,16 @@ Her grip is **Loose**: she throws her cuts with a flick of the fingers or, more 
 Every cut she makes opens a matching hairline on her own skin. They close when she lets the cut go and leave a pale line behind. She has made thousands. She assumed, until she was fourteen, that everyone who used the Art paid this way, and no one at Vigil was in a position to tell her otherwise.
 
 At her Third Fire examination in 1311 MC the witness cones placed around her did not slump. They split, each of them, cleanly down the middle. The examiner recorded Third Fire because nothing in the manual covered it.
+
+## Her book
+
+At the Lantern Rite of 1309 MC the Watch bound her a [[vesselbooks|Vesselbook]], as it binds one for each of its Marked. She had no first spill of gold to give, so the binder took three drops of blood from the hairline wounds that Severance leaves on her. The cover has never cracked. Its one written page, *Severance*, is in red and has never dried, and since Thaw-month of this year a line of gold has been creeping down its margin. See [[kaias-vesselbook|the Book with the Wet Page]].
+
+## The Clean Light
+
+The Selenne heir sent north to witness that Rite, [[lisandro-selenne|Lisandro Selenne]], watched her book not crack and swore aloud to be the first to see it crack. She told him he would be the first to see something. They have written to each other every month since: his letters on Selenne paper, very correct, very long; hers on the backs of Watch requisition slips, one line each. [[eira-halvard|Eira]] reads both sides aloud in the barracks. The rangers have opened a book on how it ends.
+
+In the spring of 1310 MC Kaia went south to Tessara with Eira, carrying the Lord Commander's letters to a court that did not read them, and on her last evening she knocked on the door of [[the-black-kettle|the Black Kettle]]'s brewery and asked its captain to take her. He looked at her for a long time and said *not yet*.
 
 ## Now
 

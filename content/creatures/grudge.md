@@ -12,7 +12,7 @@ signs:
   - "A smell that belongs to a feeling: grief smells of wet ash, terror of hot copper, shame of old paper"
 tags: [grudge, exorcism, emotion, general]
 aspects: [mirror, echo]
-related: [the-vermilion-seal, vermilion-sealing, ichor, the-unwept, the-bride-of-the-well, lamplighters-sorrow, the-order-of-the-still-hand, amarune]
+related: [the-vermilion-seal, vermilion-sealing, ichor, the-unwept, the-bride-of-the-well, lamplighters-sorrow, the-order-of-the-still-hand, amarune, on-the-named, longings, the-masque, the-eighth-claimant]
 ---
 
 Every person carries ichor, and every person feels. When a feeling is strong enough, it widens the inner wound for a moment and a little ichor leaks out, imprinted with that feeling. Usually it disperses. Where many people feel the same thing in the same place, for long enough, it does not. It pools. And pooled ichor, given time, wakes.

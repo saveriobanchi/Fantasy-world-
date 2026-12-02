@@ -389,3 +389,101 @@
   def: "The Tsugane reckoning, counted from the founding of the Paper Court. 1312 MC is the 1,162nd Year of Paper."
   see: reckoning-of-years
   lang: Tsugane
+
+# ── added with the Banners, the books and the Velvet Arts ─────────────────
+
+- term: Ardour
+  def: "The leaning of a vessel toward what its gilder wants. Answered ardour widens flow and quickens grain; refused ardour flares and gutters."
+  see: on-ardour
+
+- term: Ash book
+  def: "The blank grey book a Hollowborn Ashwalker carries in place of a Vesselbook, filled by hand with the numbers of the lanterns they have relit."
+  see: vesselbooks
+
+- term: Banner
+  def: "One of the seven royal companies of gilder-knights sworn to the Mended Throne since 620 MC, mixed by law so that no House may hold more than a third of one."
+  see: the-banners
+
+- term: Binding
+  def: "The Equinox Night ceremony at which the Collegium binds a Vesselbook for each newly Marked gilder from the gold of their first spill."
+  see: vesselbooks
+
+- term: Calling time
+  def: "Kettle slang for ending any working at once, after Brannoch Mourne's Sigil. 'Call time on it' means stop, now, whatever it costs."
+  see: last-orders
+
+- term: Five-crack
+  def: "A Vesselbook whose fifth crack was made from the inside, by something that has begun to write in it. In Aurel, evidence of a Covenant."
+  see: vesselbooks
+
+- term: Gilt hunger
+  def: "The craving that follows the Shared Cup taken outside a Stitch of Two: first for one giver's ichor, then for anyone's, then without asking."
+  see: the-shared-cup
+
+- term: Gold-flush
+  def: "The warming and brightening of a gilder's Mark when they desire someone. Hence the gloved Marks of the Aureline court."
+  see: on-ardour
+
+- term: Heart-theft
+  def: "The crime of kindling desire by working where none existed. The only crime for which the House of Unlit Lamps hunts its own."
+  see: on-ardour
+
+- term: Lamp
+  def: "A graduate of the House of Unlit Lamps in Mirevast: a courtesan-scholar of the Velvet Arts, sworn to the Velvet Code."
+  see: the-house-of-unlit-lamps
+
+- term: Lantern Tally
+  def: "The yearly count of the Banners' deeds in gold lantern pins, read aloud from the Glass Archive steps on the Far Night of Ashfall. More than a ceremony."
+  see: the-banners
+
+- term: Mourner
+  def: "One of the eighty-four people the Collegium pays to read the books of the great dead once a month and remember them, so their pages stay written."
+  see: the-silent-shelf
+
+- term: Named
+  def: "A Grudge with a name of its own, a will and a voice, always of Calamity grade, that wants a body to wear."
+  see: on-the-named
+
+- term: Night of Masks
+  def: "The last night of Mist in Mirevast, when the Masque is let out and the whole city goes masked and unlit so it cannot find the faces it wants."
+  see: the-masque
+
+- term: Shared Cup
+  def: "Ichor passed from one vessel to another, bare Mark to bare Mark. Healing, intimate and, outside a Stitch of Two, called gold-theft and punished with the brand."
+  see: the-shared-cup
+
+- term: Speaking the leaf
+  def: "Reading a working's name aloud from one's own open Vesselbook before casting it, which roughly halves its cost."
+  see: speaking-the-leaf
+
+- term: Standing Sword
+  def: "The Stitch sworn by every Throne's Edge: never to sit before the Throne, nor in the Conclave, nor on any throne at all."
+  see: the-banners
+
+- term: Stitch of Two
+  def: "A Stitch sworn by two gilders to each other. Their Marks share a veinline; they may share ichor and cast Twinned Workings. If either breaks it, it unravels on both."
+  see: stitch-of-two
+
+- term: Thin Bowl
+  def: "The Black Kettle's working: a space sealed no wider than an arm's reach, in which the defender's own working always lands first."
+  see: the-thin-bowl
+
+- term: Throne's Edge
+  def: "The Crown's sword: the champion above the seven Banners, chosen by trial, answerable only to the monarch, and sworn never to sit."
+  see: orsolya-vantreux
+
+- term: Twinned Working
+  def: "A Concord cast by two gilders bound by a Stitch of Two, each speaking half, the Concord forming between their vessels."
+  see: the-weather-between-us
+
+- term: Velvet Code
+  def: "The three lines every Lamp swears: no working on an unwilling heart; what is told in the flush stays in the flush; leave the door open."
+  see: the-house-of-unlit-lamps
+
+- term: Vesselbook
+  def: "The lacquered book bound from a gilder's first gold, which writes their mastered workings on its pages and cracks as they grow."
+  see: vesselbooks
+
+- term: Worn
+  def: "Said of a person a Named Grudge has entered and settled in. The first sign is that they speak of themselves as 'we'."
+  see: on-the-named

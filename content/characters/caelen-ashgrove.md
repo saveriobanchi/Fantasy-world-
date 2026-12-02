@@ -4,7 +4,7 @@ epithet: the Serene
 summary: "Once the finest Root-gilder of his century and High Healer of the Collegium, now the first Seam-aspected gilder since the Cracking and the gentle leader of the Menders, who believe the world's wound should be allowed to close."
 tags: [menders, gilded, hidden-vein, antagonist, healer]
 aspects: [seam, root]
-related: [the-order-of-the-still-hand, seam, the-first-seam, the-lowmere-plague, sister-calla, the-unbroken-bowl, house-ashgrove, lowmere]
+related: [the-order-of-the-still-hand, seam, the-first-seam, the-lowmere-plague, sister-calla, the-unbroken-bowl, house-ashgrove, lowmere, the-green-mantle]
 status: contested
 born: 1265
 age: "47"
@@ -19,6 +19,7 @@ techniques: [mercy, bowl-without-a-seam, blanching]
 titles: ["the Serene", "Hand of the Still Hand", "former High Healer of the Collegium of Veins"]
 quote: "I am not asking the world to die. I am asking it to stop hurting."
 appearance: "A slender man of forty-seven who looks sixty, in undyed grey wool. His hair, once Ashgrove chestnut, is the colour of cold ash; his skin is cool and slightly too smooth, as if healed from something. His Mark, which branched green across both hands, is now grey, and the lines have begun to close at the edges like healing cuts."
+book: 4
 ---
 
 I knew Caelen Ashgrove for twenty years before he became the Serene. He set my wrist in 1298 MC after a fall on the Archive stairs and spent the half-hour asking about my tortoise. I mention this so that the reader knows I am not a neutral witness, and so that no one reading this entry imagines the man described in it is a monster. He is something more difficult.

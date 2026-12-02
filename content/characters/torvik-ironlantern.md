@@ -4,7 +4,7 @@ epithet: Lord Commander of the Lanternwatch
 summary: "The sixty-four-year-old Lord Commander of the Lanternwatch, a Gilded Flame-and-Gleam gilder who keeps hundreds of lanterns burning by his own ichor and has not slept in darkness for forty years. His letters to the court go unanswered."
 tags: [lanternwatch, gilded, marchfolk, commander]
 aspects: [gleam, flame]
-related: [the-lanternwatch, vigil, the-lantern-count, kaia-unmended, eira-halvard, the-first-lantern, aveline-selenne]
+related: [the-lanternwatch, vigil, the-lantern-count, kaia-unmended, eira-halvard, the-first-lantern, aveline-selenne, kaias-vesselbook, lisandro-selenne]
 born: 1248
 age: "64"
 alive: living
@@ -18,6 +18,7 @@ techniques: [hearthlight, ten-thousand-lanterns, lantern-ward, ashveil, lantern-
 titles: ["Lord Commander of the Lanternwatch", "Keeper of the First Lantern", "the Ironlantern"]
 quote: "Every lamp on that line is a word in a sentence that says 'we are still here.' I'm running out of words."
 appearance: "A broad, stooped Marchfolk giant gone grey at sixty-four, with a beard he trims with a knife and the fingertips of both hands blackened by old frostbite. His Mark spreads across his chest and down both arms like lit windows in a night city. He is never without a lamp, and he is always, visibly, cold."
+book: 4
 ---
 
 There is a joke on the northern line that the Lord Commander is the only Flame-gilder in Eskar who needs a coat. It is not a joke. I have shaken his hand, in Tessara in 1309 MC, when he came south to address the Gilt Conclave and was kept waiting nine days. His hand was colder than the Archive's cellar.

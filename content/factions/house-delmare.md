@@ -11,7 +11,7 @@ arms: A gold wave on indigo
 colors: ["#5D7FE0", "#E3B04B", "#14213D"]
 tags: [gilt-house, aurel, navy, brine]
 aspects: [brine, echo]
-related: [teodric-delmare, the-sea-remembers, the-salt-synod, the-drowned-reach, the-drowning-of-the-west, aurel]
+related: [teodric-delmare, the-sea-remembers, the-salt-synod, the-drowned-reach, the-drowning-of-the-west, aurel, rhoswen-delmare, the-tide-banner]
 ---
 
 When the west drowned in 3 BM, House Delmare lost two-thirds of its lands and all of its ancestral seat under eighty fathoms of water. It took the House three centuries to stop mourning and another five to become the richest House in Aurel.

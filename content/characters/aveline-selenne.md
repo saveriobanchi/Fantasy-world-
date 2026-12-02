@@ -18,6 +18,7 @@ techniques: [the-first-line, lantern-blood, lantern-ward, lantern-vow]
 titles: ["the First Lamplighter", "First Lord Commander of the Lanternwatch", "She Who Gave Up Her Name"]
 quote: "No name but the Light."
 appearance: "Known from a single portrait painted at Vigil in 60 MC and from the Watch's descriptions: a tall, lean woman with Selenne violet eyes and white hair worn loose, a long jaw, and a Mark that spread in fine radiant lines from her breastbone, like a lamp seen through frost. She is always shown carrying a lantern in her left hand and nothing in her right."
+book: 4
 ---
 
 There is a paradox at the root of the Lanternwatch, and the Watch is fond of it. Its founder wrote the vow by which every watchman surrenders their family name, swore it first, and is remembered by hers anyway.

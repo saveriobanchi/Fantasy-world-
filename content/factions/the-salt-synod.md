@@ -11,7 +11,7 @@ arms: A silver mask over crossed oars, on sea-green
 colors: ["#3FC2A7", "#C9D3DE", "#0E2A2A"]
 tags: [reach, republic, pirates, trade, smuggling]
 aspects: [brine, tempest]
-related: [morwen-saltgrave, mirevast, the-drowned-reach, nerai, memory-pearls, house-delmare]
+related: [morwen-saltgrave, mirevast, the-drowned-reach, nerai, memory-pearls, house-delmare, iskra-valen, the-house-of-unlit-lamps, the-forty-nights-of-mirevast]
 ---
 
 In Mirevast, every captain who sits in the Synod wears a mask in chamber, so that a vote cannot be bought from a face. It has never stopped a vote being bought.
